@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sindu's Matcha Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Tan & Beige Surfaces */
+      --bg: #F4EFE6;
+      --surface: #FAF6EE;
+      --surface-tan: #EBE2D3;
+      --surface-sand: #E3D7C3;
+      --border: #D6C8B2;
+
+      /* Shades of Matcha Green Text & Accents */
+      --green-deep: #1D3319;     /* Primary headings & titles */
+      --green-body: #2C4726;     /* Body copy & ingredients */
+      --green-mid: #43663B;      /* Buttons, active pills, section headers */
+      --green-sage: #5E7D55;     /* Subtitles, ratios, helper labels */
+      --green-muted: #758F6D;    /* Placeholders & subtle metadata */
+      --green-tint: #DCE5D5;     /* Soft matcha highlight */
+
+      --shadow: 0 8px 24px rgba(44, 71, 38, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--green-body);
+      padding-bottom: 92px;
+    }
+
+    /* Warm Tan Header with Deep Green Text */
+    header {
+      background: linear-gradient(135deg, #EAE0CF 0%, #DFD2BC 100%);
+      color: var(--green-deep);
+      padding: 28px 20px 24px;
+      border-bottom: 1px solid var(--border);
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 6px 20px rgba(44, 71, 38, 0.07);
+    }
+    .header-top {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .badge-gift {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--green-mid);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      margin: 0;
+      font-size: 29px;
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--green-deep);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--green-sage);
+      font-weight: 500;
+    }
+    .btn-surprise {
+      background: var(--green-deep);
+      color: var(--surface);
+      border: none;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(29, 51, 25, 0.16);
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+    .btn-surprise:active { transform: scale(0.96); }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* Search & Mood Selector */
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--green-deep);
+      margin-bottom: 16px;
+      outline: none;
+    }
+    .search-box::placeholder { color: var(--green-muted); }
+    .search-box:focus { border-color: var(--green-mid); }
+
+    .mood-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .mood-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .mood-title {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--green-deep);
+    }
+    .btn-clear {
+      background: var(--surface-tan);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      color: var(--green-deep);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+    }
+    .tag-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green-sage);
+      margin: 11px 0 6px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .sticker-pill {
+      border: 1.5px solid var(--border);
+      background: var(--surface-tan);
+      color: var(--green-body);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .sticker-pill.active {
+      background: var(--green-mid);
+      color: var(--surface);
+      border-color: var(--green-mid);
+      box-shadow: 0 3px 10px rgba(67, 102, 59, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Section Bar */
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--green-sage);
+      font-weight: 600;
+    }
+
+    /* Recipe Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease;
+    }
+    .card:active { transform: scale(0.985); }
+    .card-img {
+      height: 175px;
+      width: 100%;
+      background: linear-gradient(135deg, #E5DCCB 0%, #D7CCB7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-placeholder {
+      font-size: 46px;
+    }
+    .temp-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(250, 246, 238, 0.94);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green-deep);
+    }
+    .card-body {
+      padding: 15px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-title {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--green-deep);
+    }
+    .card-ratio {
+      font-size: 12.5px;
+      color: var(--green-sage);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+    }
+    .mini-sticker {
+      background: var(--surface-tan);
+      border: 1px solid var(--border);
+      color: var(--green-body);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .syrup-indicator {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-mid);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Floating Add Button */
+    .fab {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      background: var(--green-deep);
+      color: var(--surface);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(29, 51, 25, 0.28);
+      cursor: pointer;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29, 51, 25, 0.48);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: var(--bg);
+      width: 100%;
+      max-width: 680px;
+      max-height: 91vh;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 22px 20px 34px;
+      box-shadow: 0 -10px 30px rgba(29, 51, 25, 0.16);
+      animation: slideUp 0.22s ease;
+    }
+    @media (min-width: 680px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+      .modal-sheet { border-radius: 24px; max-height: 88vh; border: 1px solid var(--border); }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .btn-close {
+      background: var(--surface-tan);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--green-deep);
+    }
+    .detail-hero {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .detail-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .detail-section h4 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green-sage);
+    }
+    .detail-text {
+      margin: 0;
+      white-space: pre-line;
+      line-height: 1.55;
+      font-size: 14.5px;
+      color: var(--green-body);
+    }
+    .syrup-box {
+      background: var(--surface-tan);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-top: 12px;
+    }
+    .syrup-box h4 {
+      margin: 0 0 6px;
+      color: var(--green-deep);
+      font-family: 'Fraunces', serif;
+      font-size: 17px;
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--green-deep);
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--green-deep);
+      font-family: inherit;
+      font-size: 14.5px;
+    }
+    .form-control::placeholder { color: var(--green-muted); }
+    .form-control:focus { outline: none; border-color: var(--green-mid); }
+    textarea.form-control { min-height: 82px; resize: vertical; }
+    .btn-submit {
+      width: 100%;
+      background: var(--green-mid);
+      color: var(--surface);
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green-deep);
+      color: var(--surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 8px 20px rgba(29, 51, 25, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <header>
+    <div class="header-top">
+      <div>
+        <span class="badge-gift">🍵 Custom Matcha Library</span>
+        <h1>Sindu's Matcha Book</h1>
+        <p class="subtitle">Match your binder stickers to your mood today.</p>
+      </div>
+      <button class="btn-surprise" onclick="surpriseMe()">🎲 Surprise Me</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <input type="text" id="searchInput" class="search-box" placeholder="Search drinks, syrups, or ingredients..." oninput="renderRecipes()" />
+
+    <section class="mood-card">
+      <div class="mood-header">
+        <h2 class="mood-title">What are you feeling today?</h2>
+        <button id="clearFiltersBtn" class="btn-clear" onclick="clearFilters()">Reset Stickers</button>
+      </div>
+
+      <div class="tag-group-label">Seasons</div>
+      <div class="tag-row" id="seasonTags"></div>
+
+      <div class="tag-group-label">Temp & Texture</div>
+      <div class="tag-row" id="tempTags"></div>
+
+      <div class="tag-group-label">Flavor & Vibe</div>
+      <div class="tag-row" id="flavorTags"></div>
+    </section>
+
+    <div class="results-bar">
+      <span id="recipeCount">Loading recipes...</span>
+      <span id="syncStatus">● Live Sheet Sync</span>
+    </div>
+
+    <div id="recipeGrid" class="grid"></div>
+  </main>
+
+  <button class="fab" onclick="openAddModal()">＋ Add Drink</button>
+
+  <!-- Recipe Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'detailModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span id="detailTemp" class="mini-sticker"></span>
+        <button class="btn-close" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Add Recipe Modal -->
+  <div id="addModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'addModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="mood-title">Add New Matcha Creation</h2>
+        <button class="btn-close" onclick="closeModal('addModal')">✕</button>
+      </div>
+
+      <form id="recipeForm" onsubmit="submitRecipe(event)">
+        <div class="form-group">
+          <label>Drink Name *</label>
+          <input type="text" id="fName" class="form-control" placeholder="e.g., Roasted Kinako Maple Cloud Latte" required />
+        </div>
+
+        <div class="form-group">
+          <label>Drink Photo (Snap or Upload)</label>
+          <input type="file" id="fPhoto" class="form-control" accept="image/*" />
+        </div>
+
+        <div class="form-group">
+          <label>Tap Matching Binder Stickers</label>
+          <div class="tag-row" id="formTagSelector"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Serving Style *</label>
+          <select id="fTemp" class="form-control">
+            <option value="Iced">🧊 Iced</option>
+            <option value="Hot">☕ Hot</option>
+            <option value="Cloud / Foam">☁️ Cloud / Foam</option>
+            <option value="Fizzy">🫧 Fizzy</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Matcha Ratio & Whisk Notes</label>
+          <input type="text" id="fRatio" class="form-control" placeholder="e.g., 3g ceremonial matcha + 35ml 175°F water" />
+        </div>
+
+        <div class="form-group">
+          <label>Drink Ingredients *</label>
+          <textarea id="fIngredients" class="form-control" placeholder="• 3g ceremonial matcha&#10;• 120ml oat milk&#10;• 15ml house syrup&#10;• Ice" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Preparation Steps *</label>
+          <textarea id="fSteps" class="form-control" placeholder="1. Sift and whisk matcha until micro-foam forms.&#10;2. Pour milk and syrup over ice, then float matcha on top." required></textarea>
+        </div>
+
+        <div class="syrup-box">
+          <h4>🍯 Optional: House Syrup Recipe</h4>
+          <p style="font-size:12px; color:var(--green-sage); margin:0 0 10px;">Attach a custom syrup so it displays alongside this drink.</p>
+          <div class="form-group">
+            <label>Syrup Name</label>
+            <input type="text" id="sName" class="form-control" placeholder="e.g., Toasted Brown Sugar & Ginger Syrup" />
+          </div>
+          <div class="form-group">
+            <label>Yield & Storage</label>
+            <input type="text" id="sYield" class="form-control" placeholder="e.g., Makes 1 cup • Keeps 2 weeks refrigerated" />
+          </div>
+          <div class="form-group">
+            <label>Syrup Ingredients</label>
+            <textarea id="sIngredients" class="form-control" placeholder="• 1/2 cup dark brown sugar&#10;• 1/2 cup water&#10;• 4 slices fresh ginger"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Syrup Steps</label>
+            <textarea id="sSteps" class="form-control" placeholder="Simmer for 6 minutes until glossy, cool completely, and strain into a glass bottle."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">Save to Sindu's Matcha Book</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwVsG63euCbUFbB5kWSLnRLtoJOfsXOnUU_by7jrmLgDRrNYurYPjbT3SSNh3PLGHL6/exec";
+
+    const TAG_GROUPS = {
+      seasons: ["🌸 Spring", "☀️ Summer", "🍂 Fall", "❄️ Winter"],
+      temp: ["🧊 Iced", "☕ Hot", "☁️ Cloud / Foam", "🫧 Fizzy"],
+      flavor: ["🍯 Sweet", "🧂 Savory", "🌶️ Spicy", "🍵 Umami", "🍋 Tangy", "🍓 Fruity", "🌰 Nutty", "🌿 Herbal"]
+    };
+
+    const STARTER_RECIPES = [
+      {
+        id: "starter-1",
+        name: "Spiced Maple Pecan Matcha Cloud",
+        tags: "🍂 Fall, ❄️ Winter, 🧊 Iced, ☁️ Cloud / Foam, 🍯 Sweet, 🌰 Nutty",
+        temp: "Iced",
+        matcha_ratio: "3.5g Uji ceremonial matcha + 35ml water (175°F)",
+        ingredients: "• 3.5g ceremonial matcha\n• 35ml warm water\n• 15ml Toasted Maple Pecan Syrup\n• 110ml oat milk\n• 30ml cold heavy cream (for micro-foam)\n• Ice cubes",
+        steps: "1. Whisk matcha and warm water in a chawan until velvety.\n2. Froth heavy cream with 5ml of the maple pecan syrup until thick and pourable.\n3. Add remaining syrup, ice, and oat milk to a glass, pour matcha over, and spoon the pecan cloud on top.",
+        syrup_name: "Toasted Maple Pecan Syrup",
+        photo_url: ""
+      },
+      {
+        id: "starter-2",
+        name: "Yuzu Honey Ginger Fizz",
+        tags: "🌸 Spring, ☀️ Summer, 🧊 Iced, 🫧 Fizzy, 🍋 Tangy, 🌶️ Spicy, 🍓 Fruity",
+        temp: "Fizzy",
+        matcha_ratio: "3g vibrant first-harvest matcha + 40ml water",
+        ingredients: "• 3g ceremonial matcha\n• 40ml water (170°F)\n• 20ml Yuzu Ginger Honey Cordial\n• 130ml chilled sparkling mineral water\n• Fresh yuzu or lemon peel twist",
+        steps: "1. Stir Yuzu Ginger Honey Cordial into the bottom of a tall glass filled with ice.\n2. Slowly pour in chilled sparkling water.\n3. Whisk matcha until frothy and gently float over the sparkling base. Express citrus peel on top.",
+        syrup_name: "Yuzu Ginger Honey Cordial",
+        photo_url: ""
+      },
+      {
+        id: "starter-3",
+        name: "Salted Black Sesame & Miso Umami Latte",
+        tags: "🍂 Fall, ❄️ Winter, ☕ Hot, 🧂 Savory, 🍵 Umami, 🌰 Nutty",
+        temp: "Hot",
+        matcha_ratio: "4g rich, low-astringency matcha + 40ml water",
+        ingredients: "• 4g ceremonial matcha\n• 40ml water (175°F)\n• 15ml Black Sesame White Miso Paste Syrup\n• 150ml steamed whole or soy milk\n• Pinch of flaky sea salt",
+        steps: "1. Stir the Black Sesame White Miso Syrup into warm steamed milk until silky.\n2. Whisk matcha briskly until smooth and pour into the mug.\n3. Finish with a light pinch of flaky sea salt to amplify the savory umami notes.",
+        syrup_name: "Black Sesame White Miso Syrup",
+        photo_url: ""
+      },
+      {
+        id: "starter-4",
+        name: "Roasted Strawberry Balsamic Matcha",
+        tags: "🌸 Spring, ☀️ Summer, 🧊 Iced, 🍯 Sweet, 🍋 Tangy, 🍓 Fruity",
+        temp: "Iced",
+        matcha_ratio: "3g ceremonial matcha + 35ml water",
+        ingredients: "• 3g ceremonial matcha\n• 35ml water (175°F)\n• 25ml Roasted Strawberry Balsamic Compote\n• 120ml cold milk of choice\n• Ice cubes",
+        steps: "1. Spoon Roasted Strawberry Balsamic Compote into the bottom of a glass.\n2. Fill with ice and pour cold milk over the berry layer.\n3. Top with freshly whisked matcha for a three-layer gradient.",
+        syrup_name: "Roasted Strawberry Balsamic Compote",
+        photo_url: ""
+      },
+      {
+        id: "starter-5",
+        name: "Cardamom Rose Pistachio Warm Matcha",
+        tags: "🌸 Spring, ❄️ Winter, ☕ Hot, 🍯 Sweet, 🌿 Herbal, 🌰 Nutty",
+        temp: "Hot",
+        matcha_ratio: "3.5g ceremonial matcha + 40ml water",
+        ingredients: "• 3.5g ceremonial matcha\n• 40ml water (175°F)\n• 15ml Cardamom Rosewater Syrup\n• 140ml steamed oat or whole milk\n• Crushed roasted pistachios",
+        steps: "1. Whisk matcha and water until completely lump-free.\n2. Steam milk together with Cardamom Rosewater Syrup.\n3. Pour steamed milk over matcha and garnish with crushed pistachios.",
+        syrup_name: "Cardamom Rosewater Syrup",
+        photo_url: ""
+      }
+    ];
+
+    const STARTER_SYRUPS = [
+      {
+        syrup_name: "Toasted Maple Pecan Syrup",
+        yield_storage: "Makes ~3/4 cup • Keeps 3 weeks refrigerated",
+        ingredients: "• 1/2 cup pure maple syrup\n• 1/4 cup water\n• 1/3 cup toasted pecans, roughly chopped\n• 1/4 tsp cinnamon\n• Pinch of salt",
+        steps: "Toast pecans in a dry skillet for 3 minutes until fragrant. Simmer maple syrup, water, pecans, cinnamon, and salt for 5 minutes. Cool 15 minutes and strain."
+      },
+      {
+        syrup_name: "Yuzu Ginger Honey Cordial",
+        yield_storage: "Makes ~1 cup • Keeps 3 weeks refrigerated",
+        ingredients: "• 1/2 cup raw honey\n• 1/3 cup yuzu juice (or 1/2 lemon + 1/2 lime)\n• 1/4 cup water\n• 5 thin coins fresh ginger",
+        steps: "Simmer water and ginger for 5 minutes. Remove from heat, stir in honey until dissolved, cool slightly, and stir in yuzu juice. Strain into a glass jar."
+      },
+      {
+        syrup_name: "Black Sesame White Miso Syrup",
+        yield_storage: "Makes ~3/4 cup • Keeps 2 weeks refrigerated",
+        ingredients: "• 2 tbsp roasted black sesame paste (neri goma)\n• 1.5 tsp sweet white miso paste\n• 1/3 cup raw cane sugar\n• 1/3 cup warm water",
+        steps: "Whisk sugar and warm water until dissolved. Smoothly whisk in black sesame paste and white miso until glossy and unified."
+      },
+      {
+        syrup_name: "Roasted Strawberry Balsamic Compote",
+        yield_storage: "Makes ~1 cup • Keeps 10 days refrigerated",
+        ingredients: "• 1.5 cups hulled, halved strawberries\n• 3 tbsp cane sugar\n• 1.5 tsp aged balsamic vinegar\n• 1 tsp lemon juice",
+        steps: "Toss berries with sugar and roast at 375°F for 18 minutes until jammy. Mash lightly with a fork and stir in aged balsamic vinegar and lemon juice."
+      },
+      {
+        syrup_name: "Cardamom Rosewater Syrup",
+        yield_storage: "Makes ~1 cup • Keeps 1 month refrigerated",
+        ingredients: "• 1/2 cup cane sugar\n• 1/2 cup water\n• 6 green cardamom pods, lightly crushed\n• 1 tsp culinary rosewater",
+        steps: "Simmer sugar, water, and crushed cardamom pods for 6 minutes. Remove from heat, steep 10 minutes, strain, and stir in rosewater once cooled."
+      }
+    ];
+
+    let allRecipes = [...STARTER_RECIPES];
+    let allSyrups = [...STARTER_SYRUPS];
+    let activeTags = new Set();
+    let formSelectedTags = new Set();
+
+    function initTags() {
+      renderPillRow('seasonTags', TAG_GROUPS.seasons, activeTags, toggleFilterTag);
+      renderPillRow('tempTags', TAG_GROUPS.temp, activeTags, toggleFilterTag);
+      renderPillRow('flavorTags', TAG_GROUPS.flavor, activeTags, toggleFilterTag);
+
+      const allTagList = [...TAG_GROUPS.seasons, ...TAG_GROUPS.temp, ...TAG_GROUPS.flavor];
+      renderPillRow('formTagSelector', allTagList, formSelectedTags, (tag) => {
+        if (formSelectedTags.has(tag)) formSelectedTags.delete(tag);
+        else formSelectedTags.add(tag);
+        initTags();
+      });
+    }
+
+    function renderPillRow(containerId, list, selectedSet, onClickFn) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      list.forEach(tag => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sticker-pill' + (selectedSet.has(tag) ? ' active' : '');
+        btn.textContent = tag;
+        btn.onclick = () => onClickFn(tag);
+        el.appendChild(btn);
+      });
+    }
+
+    function toggleFilterTag(tag) {
+      if (activeTags.has(tag)) activeTags.delete(tag);
+      else activeTags.add(tag);
+      initTags();
+      renderRecipes();
+    }
+
+    function clearFilters() {
+      activeTags.clear();
+      document.getElementById('searchInput').value = '';
+      initTags();
+      renderRecipes();
+    }
+
+    async function loadFromSheet() {
+      const statusEl = document.getElementById('syncStatus');
+      statusEl.textContent = '↻ Syncing Sheet...';
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (data.recipes && data.recipes.length > 0) {
+          allRecipes = [...data.recipes.reverse(), ...STARTER_RECIPES];
+        }
+        if (data.syrups && data.syrups.length > 0) {
+          allSyrups = [...data.syrups, ...STARTER_SYRUPS];
+        }
+        statusEl.textContent = '● Live Sheet Synced';
+      } catch (err) {
+        statusEl.textContent = '● Offline / Starter Mode';
+      }
+      renderRecipes();
+    }
+
+    function renderRecipes() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const clearBtn = document.getElementById('clearFiltersBtn');
+      clearBtn.style.display = (activeTags.size > 0 || q.length > 0) ? 'inline-block' : 'none';
+
+      const filtered = allRecipes.filter(r => {
+        const tagStr = (r.tags || '').toLowerCase();
+        const matchesTags = [...activeTags].every(t => {
+          const clean = t.replace(/^[^\w]+/, '').toLowerCase();
+          return tagStr.includes(clean);
+        });
+        const haystack = `${r.name} ${r.tags} ${r.ingredients} ${r.syrup_name}`.toLowerCase();
+        const matchesSearch = !q || haystack.includes(q);
+        return matchesTags && matchesSearch;
+      });
+
+      document.getElementById('recipeCount').textContent =
+        `${filtered.length} ${filtered.length === 1 ? 'Recipe' : 'Recipes'}`;
+
+      const grid = document.getElementById('recipeGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:36px 16px; color:var(--green-sage);">
+          No matcha recipes match that exact sticker combo yet—tap <strong>+ Add Drink</strong> to invent one!
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((r, idx) => {
+        const tagsArr = (r.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+        return `
+          <article class="card" onclick="openRecipe(${idx})">
+            <div class="card-img">
+              ${r.photo_url
+                ? `<img src="${r.photo_url}" alt="${r.name}" loading="lazy" />`
+                : `<div class="card-placeholder">🍵</div>`}
+              <span class="temp-badge">${r.temp || 'Matcha'}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${r.name}</h3>
+              <div class="card-ratio">${r.matcha_ratio || 'Ceremonial Matcha'}</div>
+              <div class="card-tags">
+                ${tagsArr.map(t => `<span class="mini-sticker">${t}</span>`).join('')}
+              </div>
+              ${r.syrup_name ? `<div class="syrup-indicator">🍯 House Syrup: ${r.syrup_name}</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      window._currentFiltered = filtered;
+    }
+
+    function openRecipe(idx) {
+      const r = window._currentFiltered[idx];
+      if (!r) return;
+      document.getElementById('detailTemp').textContent = r.temp || 'Matcha';
+
+      const syrup = r.syrup_name
+        ? allSyrups.find(s => (s.syrup_name || '').toLowerCase().trim() === r.syrup_name.toLowerCase().trim())
+        : null;
+
+      const tagsArr = (r.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+
+      document.getElementById('detailContent').innerHTML = `
+        ${r.photo_url ? `<img class="detail-hero" src="${r.photo_url}" alt="${r.name}" />` : ''}
+        <h2 style="font-family:'Fraunces',serif; color:var(--green-deep); margin:0 0 8px; font-size:24px;">${r.name}</h2>
+        <div class="card-tags" style="margin-bottom:14px;">
+          ${tagsArr.map(t => `<span class="mini-sticker">${t}</span>`).join('')}
+        </div>
+
+        <div class="detail-section">
+          <h4>🍵 Matcha Ratio</h4>
+          <p class="detail-text">${r.matcha_ratio || '3g ceremonial matcha + 35ml warm water'}</p>
+        </div>
+
+        <div class="detail-section">
+          <h4>🥣 Ingredients</h4>
+          <p class="detail-text">${r.ingredients}</p>
+        </div>
+
+        <div class="detail-section">
+          <h4>✨ Method</h4>
+          <p class="detail-text">${r.steps}</p>
+        </div>
+
+        ${r.syrup_name ? `
+          <div class="syrup-box">
+            <h4>🍯 House Syrup: ${r.syrup_name}</h4>
+            ${syrup ? `
+              <div style="font-size:12px; font-weight:700; color:var(--green-sage); margin-bottom:8px;">${syrup.yield_storage || ''}</div>
+              <p class="detail-text" style="margin-bottom:8px;"><strong>Ingredients:</strong>\n${syrup.ingredients}</p>
+              <p class="detail-text"><strong>Steps:</strong>\n${syrup.steps}</p>
+            ` : `<p class="detail-text" style="color:var(--green-sage);">Check the binder syrup section for ${r.syrup_name}.</p>`}
+          </div>
+        ` : ''}
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function surpriseMe() {
+      const pool = (window._currentFiltered && window._currentFiltered.length) ? window._currentFiltered : allRecipes;
+      if (!pool.length) return;
+      const pickIdx = Math.floor(Math.random() * pool.length);
+      window._currentFiltered = pool;
+      openRecipe(pickIdx);
+    }
+
+    function openAddModal() {
+      formSelectedTags.clear();
+      initTags();
+      document.getElementById('recipeForm').reset();
+      document.getElementById('addModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = reader.result.split(',')[1];
+          resolve({ base64, mime: file.type });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitRecipe(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving to Google Sheet...';
+
+      try {
+        const photoFile = document.getElementById('fPhoto').files[0];
+        let photoData = { base64: '', mime: '' };
+        if (photoFile) {
+          photoData = await fileToBase64(photoFile);
+        }
+
+        const syrupName = document.getElementById('sName').value.trim();
+        const payload = {
+          type: 'recipe',
+          name: document.getElementById('fName').value.trim(),
+          tags: [...formSelectedTags].join(', '),
+          temp: document.getElementById('fTemp').value,
+          matcha_ratio: document.getElementById('fRatio').value.trim(),
+          ingredients: document.getElementById('fIngredients').value.trim(),
+          steps: document.getElementById('fSteps').value.trim(),
+          syrup_name: syrupName,
+          photo_base64: photoData.base64,
+          photo_mime: photoData.mime,
+          syrup: syrupName ? {
+            syrup_name: syrupName,
+            yield_storage: document.getElementById('sYield').value.trim(),
+            ingredients: document.getElementById('sIngredients').value.trim(),
+            steps: document.getElementById('sSteps').value.trim()
+          } : null
+        };
+
+        await fetch(API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify(payload)
+        });
+
+        closeModal('addModal');
+        showToast("🍵 Saved to Sindu's Matcha Book!");
+        setTimeout(loadFromSheet, 1200);
+      } catch (err) {
+        showToast('Error saving recipe—please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save to Sindu's Matcha Book";
+      }
+    }
+
+    initTags();
+    loadFromSheet();
+  </script>
+</body>
+</html>
