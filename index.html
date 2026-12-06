@@ -923,16 +923,18 @@
           } : null
         };
 
+        const formBody = new URLSearchParams();
+        formBody.append('payload', JSON.stringify(payload));
+
         await fetch(API_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify(payload)
+          body: formBody
         });
 
         closeModal('addModal');
         showToast("🍵 Saved to Sindu's Matcha Book!");
-        setTimeout(loadFromSheet, 1200);
+        setTimeout(loadFromSheet, 1500);
       } catch (err) {
         showToast('Error saving recipe—please try again.');
       } finally {
