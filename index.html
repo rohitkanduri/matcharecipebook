@@ -13,20 +13,24 @@
       --bg: #F7F4EE;
       --surface: #FCFBF8;
       --surface-tint: #EFECE4;
-      --cover-bg: #F3EFE6;
+      --cover-bg: #F4F0E7;
       --border: #DDD6C8;
       --border-strong: #C5BBAE;
 
-      /* Ceremonial Ink & Antique Brass */
+      /* Ceremonial Ink, Matcha Pigment & Antique Brass */
       --ink-deep: #18291E;
       --ink-body: #2B3D31;
       --ink-sage: #5A6E60;
       --ink-muted: #849287;
+      --matcha-light: #9AB388;
+      --matcha-mid: #6E8F5C;
+      --matcha-deep: #4A6B3E;
       --brass: #9A7B4F;
       --brass-soft: rgba(154, 123, 79, 0.14);
 
       --radius: 6px;
       --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bloom: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -45,6 +49,155 @@
       overflow-x: hidden;
     }
 
+    /* Hidden SVG Filter Defs */
+    .svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       MATCHA WATERCOLOR BLOOMS & SPILLED POWDER LAYER
+       ========================================================= */
+    .matcha-bloom {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform, opacity;
+      transform: scale(0.76);
+      opacity: 0;
+      transition:
+        transform 1.5s var(--ease-bloom),
+        opacity 1.2s var(--ease-editorial);
+      z-index: 1;
+    }
+    .matcha-bloom.bloomed {
+      opacity: 1;
+      transform: scale(var(--scroll-scale, 1)) translateY(var(--scroll-y, 0px)) rotate(var(--base-rot, 0deg));
+    }
+    .matcha-bloom svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+    .bloom-wash {
+      filter: url(#matcha-watercolor);
+      mix-blend-mode: multiply;
+    }
+    .bloom-rim {
+      filter: url(#matcha-rim);
+      mix-blend-mode: multiply;
+    }
+    .powder-dust {
+      mix-blend-mode: multiply;
+    }
+
+    /* Cover Splotch Placements (Scattered & Expressive) */
+    .cover-bloom-1 {
+      top: -45px;
+      left: -35px;
+      width: clamp(230px, 34vw, 390px);
+      height: clamp(230px, 34vw, 390px);
+      --base-rot: -12deg;
+      --spread-rate: 0.24;
+    }
+    .cover-bloom-2 {
+      top: 12%;
+      right: -55px;
+      width: clamp(210px, 30vw, 350px);
+      height: clamp(210px, 30vw, 350px);
+      --base-rot: 24deg;
+      --spread-rate: 0.28;
+      transition-delay: 140ms;
+    }
+    .cover-bloom-3 {
+      bottom: -50px;
+      left: 14%;
+      width: clamp(250px, 36vw, 420px);
+      height: clamp(220px, 30vw, 340px);
+      --base-rot: 8deg;
+      --spread-rate: 0.22;
+      transition-delay: 260ms;
+    }
+    .cover-bloom-4 {
+      bottom: 14%;
+      right: 8%;
+      width: clamp(145px, 21vw, 240px);
+      height: clamp(145px, 21vw, 240px);
+      --base-rot: -19deg;
+      --spread-rate: 0.32;
+      transition-delay: 340ms;
+    }
+    .cover-bloom-5 {
+      top: 38%;
+      left: 4%;
+      width: clamp(115px, 16vw, 185px);
+      height: clamp(115px, 16vw, 185px);
+      --base-rot: 15deg;
+      --spread-rate: 0.3;
+      transition-delay: 200ms;
+    }
+
+    /* Interior Page Splotch Field */
+    .interior-blooms {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .page-bloom-1 {
+      top: 40px;
+      right: -70px;
+      width: clamp(270px, 38vw, 460px);
+      height: clamp(270px, 38vw, 460px);
+      --base-rot: 16deg;
+      --spread-rate: 0.22;
+    }
+    .page-bloom-2 {
+      top: 290px;
+      left: -85px;
+      width: clamp(280px, 40vw, 470px);
+      height: clamp(280px, 40vw, 470px);
+      --base-rot: -22deg;
+      --spread-rate: 0.25;
+    }
+    .page-bloom-3 {
+      top: 620px;
+      right: 4%;
+      width: clamp(220px, 32vw, 380px);
+      height: clamp(220px, 32vw, 380px);
+      --base-rot: 31deg;
+      --spread-rate: 0.26;
+    }
+    .page-bloom-4 {
+      top: 940px;
+      left: 12%;
+      width: clamp(260px, 35vw, 420px);
+      height: clamp(240px, 32vw, 390px);
+      --base-rot: -11deg;
+      --spread-rate: 0.24;
+    }
+    .page-bloom-5 {
+      bottom: 80px;
+      right: -50px;
+      width: clamp(290px, 42vw, 480px);
+      height: clamp(290px, 42vw, 480px);
+      --base-rot: 19deg;
+      --spread-rate: 0.22;
+    }
+    .page-bloom-6 {
+      bottom: 340px;
+      left: -40px;
+      width: clamp(190px, 26vw, 310px);
+      height: clamp(190px, 26vw, 310px);
+      --base-rot: 42deg;
+      --spread-rate: 0.28;
+    }
+
     /* =========================================================
        FULL-SCREEN BOOK COVER ENTRANCE
        ========================================================= */
@@ -53,7 +206,7 @@
       min-height: 100svh;
       width: 100%;
       background:
-        radial-gradient(circle at 50% 38%, rgba(252, 251, 248, 0.85) 0%, rgba(243, 239, 230, 0.96) 72%),
+        radial-gradient(circle at 50% 42%, rgba(252, 251, 248, 0.72) 0%, rgba(244, 240, 231, 0.94) 76%),
         var(--cover-bg);
       border-bottom: 1px solid var(--border-strong);
       display: flex;
@@ -81,16 +234,19 @@
         transparent 100%
       );
       pointer-events: none;
-      z-index: 3;
+      z-index: 4;
     }
 
     /* Double Hairline Binding Frame */
     .cover-frame {
       position: relative;
+      z-index: 3;
       width: 100%;
       max-width: 920px;
       flex: 1;
       border: 1px solid var(--border-strong);
+      background: rgba(252, 251, 248, 0.32);
+      backdrop-filter: blur(0.5px);
       padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px);
       display: flex;
       flex-direction: column;
@@ -105,7 +261,7 @@
       content: "";
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(154, 123, 79, 0.38);
+      border: 1px solid rgba(154, 123, 79, 0.42);
       pointer-events: none;
     }
 
@@ -256,7 +412,10 @@
 
     /* Editorial Masthead (Page I) */
     header {
-      background: var(--surface);
+      position: relative;
+      z-index: 2;
+      background: rgba(252, 251, 248, 0.86);
+      backdrop-filter: blur(4px);
       border-bottom: 1px solid var(--border);
       padding: 36px 20px 30px;
     }
@@ -331,7 +490,7 @@
       flex-wrap: wrap;
     }
     .btn-editorial {
-      background: transparent;
+      background: rgba(252, 251, 248, 0.8);
       color: var(--ink-deep);
       border: 1px solid var(--ink-deep);
       border-radius: 3px;
@@ -357,6 +516,8 @@
     }
 
     .container {
+      position: relative;
+      z-index: 2;
       max-width: 820px;
       margin: 0 auto;
       padding: 28px 18px;
@@ -383,12 +544,12 @@
       padding: 12px 14px 12px 36px;
       border: none;
       border-bottom: 1px solid var(--border-strong);
-      background: transparent;
+      background: rgba(252, 251, 248, 0.55);
       font-size: 14.5px;
       font-family: inherit;
       color: var(--ink-deep);
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
     .search-box::placeholder {
       color: var(--ink-muted);
@@ -398,6 +559,7 @@
     }
     .search-box:focus {
       border-bottom-color: var(--ink-deep);
+      background: rgba(252, 251, 248, 0.9);
     }
     .search-icon {
       position: absolute;
@@ -411,7 +573,8 @@
 
     /* Apothecary Mood Selector */
     .mood-panel {
-      background: var(--surface);
+      background: rgba(252, 251, 248, 0.92);
+      backdrop-filter: blur(4px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
@@ -473,7 +636,7 @@
     }
     .sticker-pill {
       border: 1px solid var(--border);
-      background: transparent;
+      background: rgba(252, 251, 248, 0.75);
       color: var(--ink-body);
       border-radius: 3px;
       padding: 5px 11px;
@@ -525,7 +688,8 @@
       gap: 20px;
     }
     .card {
-      background: var(--surface);
+      background: rgba(252, 251, 248, 0.95);
+      backdrop-filter: blur(3px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
@@ -873,7 +1037,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .cover-frame, .card, .reveal-up {
+      .cover-frame, .card, .reveal-up, .matcha-bloom {
         transition: none !important;
         animation: none !important;
         opacity: 1 !important;
@@ -884,10 +1048,103 @@
 </head>
 <body>
 
+  <!-- Shared Organic Watercolor & Matcha Powder SVG Filters -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <!-- Soft feathered watercolor edge bleed -->
+      <filter id="matcha-watercolor" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="4" seed="14" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+        <feGaussianBlur in="displaced" stdDeviation="2.2" result="softened" />
+      </filter>
+
+      <!-- Darker concentrated pigment rim where water droplet pools -->
+      <filter id="matcha-rim" x="-25%" y="-25%" width="150%" height="150%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" seed="29" result="rimNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="rimNoise" scale="18" xChannelSelector="G" yChannelSelector="B" />
+      </filter>
+
+      <!-- Radial gradient simulating water dilution in the center & rich matcha rim -->
+      <radialGradient id="matcha-pool-a" cx="48%" cy="46%" r="52%">
+        <stop offset="0%" stop-color="#A7BF94" stop-opacity="0.16" />
+        <stop offset="64%" stop-color="#7E9E6B" stop-opacity="0.22" />
+        <stop offset="88%" stop-color="#587A49" stop-opacity="0.30" />
+        <stop offset="100%" stop-color="#4A6B3E" stop-opacity="0.0" />
+      </radialGradient>
+
+      <radialGradient id="matcha-pool-b" cx="52%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#B5C9A3" stop-opacity="0.13" />
+        <stop offset="68%" stop-color="#739461" stop-opacity="0.20" />
+        <stop offset="91%" stop-color="#4E7041" stop-opacity="0.27" />
+        <stop offset="100%" stop-color="#4E7041" stop-opacity="0.0" />
+      </radialGradient>
+    </defs>
+  </svg>
+
   <div id="toast" class="toast"></div>
 
   <!-- FULL-SCREEN BOOK COVER ENTRANCE -->
   <section id="bookCover" class="book-cover" aria-label="Book Cover">
+
+    <!-- Scattered Matcha Watercolor Blooms & Spilled Powder on Cover -->
+    <div class="matcha-bloom cover-bloom-1" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <path class="bloom-wash" fill="url(#matcha-pool-a)" d="M152,32 C205,28 258,66 266,118 C275,172 244,234 190,256 C136,278 66,254 42,202 C18,150 38,84 84,52 C108,36 128,34 152,32 Z" />
+        <path class="bloom-rim" fill="none" stroke="#537544" stroke-opacity="0.18" stroke-width="2.5" d="M154,40 C201,37 248,71 256,119 C264,168 236,224 186,245 C137,265 74,243 52,196 C30,148 48,88 90,59 Z" />
+        <g class="powder-dust" fill="#4A6B3E">
+          <circle cx="242" cy="58" r="2.2" opacity="0.32"/><circle cx="256" cy="72" r="1.4" opacity="0.28"/>
+          <circle cx="268" cy="64" r="1.1" opacity="0.24"/><circle cx="215" cy="248" r="2.4" opacity="0.28"/>
+          <circle cx="229" cy="260" r="1.5" opacity="0.22"/><circle cx="62" cy="236" r="1.9" opacity="0.25"/>
+          <circle cx="48" cy="222" r="1.2" opacity="0.22"/><circle cx="195" cy="30" r="1.6" opacity="0.26"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="matcha-bloom cover-bloom-2" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <path class="bloom-wash" fill="url(#matcha-pool-b)" d="M140,42 C192,34 246,72 258,124 C270,178 234,238 180,254 C124,270 62,240 44,186 C26,132 54,68 106,48 C118,43 128,44 140,42 Z" />
+        <circle class="bloom-wash" fill="url(#matcha-pool-a)" cx="76" cy="84" r="34" />
+        <g class="powder-dust" fill="#4A6B3E">
+          <circle cx="52" cy="62" r="2.3" opacity="0.3"/><circle cx="38" cy="76" r="1.4" opacity="0.25"/>
+          <circle cx="64" cy="48" r="1.2" opacity="0.22"/><circle cx="92" cy="248" r="2.1" opacity="0.26"/>
+          <circle cx="78" cy="262" r="1.3" opacity="0.2"/><circle cx="246" cy="212" r="1.8" opacity="0.24"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="matcha-bloom cover-bloom-3" aria-hidden="true">
+      <svg viewBox="0 0 340 280">
+        <path class="bloom-wash" fill="url(#matcha-pool-a)" d="M168,28 C232,24 294,64 304,122 C314,180 272,236 210,250 C148,264 72,242 46,188 C20,134 48,68 106,42 C128,32 146,30 168,28 Z" />
+        <path class="bloom-rim" fill="none" stroke="#587A49" stroke-opacity="0.16" stroke-width="2" d="M170,38 C226,35 282,70 291,122 C300,174 262,225 206,238 C150,250 82,230 58,182 C34,134 60,74 112,50 Z" />
+        <g class="powder-dust" fill="#4A6B3E">
+          <circle cx="286" cy="76" r="2.5" opacity="0.3"/><circle cx="302" cy="88" r="1.5" opacity="0.24"/>
+          <circle cx="314" cy="70" r="1.1" opacity="0.2"/><circle cx="66" cy="48" r="2.2" opacity="0.28"/>
+          <circle cx="50" cy="60" r="1.3" opacity="0.22"/><circle cx="144" cy="22" r="1.7" opacity="0.24"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="matcha-bloom cover-bloom-4" aria-hidden="true">
+      <svg viewBox="0 0 220 220">
+        <path class="bloom-wash" fill="url(#matcha-pool-b)" d="M112,26 C156,24 192,58 194,104 C196,150 162,190 116,194 C70,198 28,164 26,118 C24,72 62,28 112,26 Z" />
+        <circle class="bloom-wash" fill="url(#matcha-pool-a)" cx="174" cy="168" r="22" />
+        <g class="powder-dust" fill="#4A6B3E">
+          <circle cx="188" cy="150" r="1.9" opacity="0.3"/><circle cx="196" cy="184" r="1.5" opacity="0.25"/>
+          <circle cx="44" cy="48" r="1.6" opacity="0.24"/><circle cx="32" cy="64" r="1.1" opacity="0.2"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="matcha-bloom cover-bloom-5" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <path class="bloom-wash" fill="url(#matcha-pool-a)" d="M98,28 C138,24 172,56 174,96 C176,138 144,172 102,174 C60,176 26,144 26,102 C26,60 58,32 98,28 Z" />
+        <g class="powder-dust" fill="#4A6B3E">
+          <circle cx="164" cy="46" r="1.8" opacity="0.28"/><circle cx="176" cy="58" r="1.2" opacity="0.22"/>
+          <circle cx="38" cy="158" r="1.6" opacity="0.25"/>
+        </g>
+      </svg>
+    </div>
+
     <div id="coverFrame" class="cover-frame">
       <div class="cover-top-meta">Edition I &nbsp;•&nbsp; Private Tea Compendium</div>
 
@@ -914,6 +1171,75 @@
 
   <!-- BOOK INTERIOR (PAGE I) -->
   <div id="bookInterior" class="book-interior">
+
+    <!-- Scattered Matcha Watercolor Blooms Behind Index Pages -->
+    <div class="interior-blooms" aria-hidden="true">
+      <div class="matcha-bloom page-bloom-1">
+        <svg viewBox="0 0 320 320">
+          <path class="bloom-wash" fill="url(#matcha-pool-a)" d="M162,30 C222,26 278,68 286,126 C294,186 254,248 194,270 C134,292 64,264 40,206 C16,148 44,78 100,48 C122,36 140,32 162,30 Z" />
+          <path class="bloom-rim" fill="none" stroke="#537544" stroke-opacity="0.16" stroke-width="2" d="M164,42 C216,38 266,76 274,128 C282,180 246,236 190,256 C134,276 72,250 50,198 C28,146 54,84 104,56 Z" />
+          <g class="powder-dust" fill="#4A6B3E">
+            <circle cx="54" cy="64" r="2.4" opacity="0.3"/><circle cx="38" cy="80" r="1.5" opacity="0.24"/>
+            <circle cx="70" cy="48" r="1.2" opacity="0.2"/><circle cx="114" cy="278" r="2.1" opacity="0.26"/>
+            <circle cx="96" cy="290" r="1.4" opacity="0.22"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="matcha-bloom page-bloom-2">
+        <svg viewBox="0 0 320 320">
+          <path class="bloom-wash" fill="url(#matcha-pool-b)" d="M150,36 C208,28 268,68 280,126 C292,184 252,248 192,266 C132,284 62,252 42,194 C22,136 52,66 110,44 C124,38 136,38 150,36 Z" />
+          <circle class="bloom-wash" fill="url(#matcha-pool-a)" cx="252" cy="82" r="36" />
+          <g class="powder-dust" fill="#4A6B3E">
+            <circle cx="276" cy="60" r="2.3" opacity="0.28"/><circle cx="290" cy="76" r="1.4" opacity="0.24"/>
+            <circle cx="264" cy="46" r="1.2" opacity="0.2"/><circle cx="222" cy="264" r="2.0" opacity="0.25"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="matcha-bloom page-bloom-3">
+        <svg viewBox="0 0 280 280">
+          <path class="bloom-wash" fill="url(#matcha-pool-a)" d="M142,28 C196,24 244,64 250,118 C256,172 216,226 162,240 C108,254 48,224 32,170 C16,116 48,56 102,36 C116,30 128,29 142,28 Z" />
+          <g class="powder-dust" fill="#4A6B3E">
+            <circle cx="46" cy="54" r="2.1" opacity="0.28"/><circle cx="32" cy="68" r="1.3" opacity="0.22"/>
+            <circle cx="228" cy="218" r="1.9" opacity="0.25"/><circle cx="242" cy="204" r="1.2" opacity="0.2"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="matcha-bloom page-bloom-4">
+        <svg viewBox="0 0 320 280">
+          <path class="bloom-wash" fill="url(#matcha-pool-b)" d="M158,32 C218,26 276,66 286,122 C296,178 256,232 196,246 C136,260 66,236 42,182 C18,128 46,66 102,42 C122,34 138,34 158,32 Z" />
+          <path class="bloom-rim" fill="none" stroke="#587A49" stroke-opacity="0.15" stroke-width="2" d="M160,42 C212,37 264,72 273,122 C282,172 246,220 192,233 C138,245 76,224 54,176 C32,128 58,72 108,50 Z" />
+          <g class="powder-dust" fill="#4A6B3E">
+            <circle cx="278" cy="64" r="2.2" opacity="0.28"/><circle cx="292" cy="78" r="1.4" opacity="0.22"/>
+            <circle cx="52" cy="216" r="1.8" opacity="0.25"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="matcha-bloom page-bloom-5">
+        <svg viewBox="0 0 320 320">
+          <path class="bloom-wash" fill="url(#matcha-pool-a)" d="M160,34 C218,28 274,70 282,128 C290,186 250,246 192,266 C134,286 64,258 42,200 C20,142 48,74 104,46 C124,36 140,36 160,34 Z" />
+          <circle class="bloom-wash" fill="url(#matcha-pool-b)" cx="68" cy="86" r="32" />
+          <g class="powder-dust" fill="#4A6B3E">
+            <circle cx="46" cy="64" r="2.2" opacity="0.3"/><circle cx="34" cy="78" r="1.4" opacity="0.24"/>
+            <circle cx="84" cy="48" r="1.3" opacity="0.22"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="matcha-bloom page-bloom-6">
+        <svg viewBox="0 0 240 240">
+          <path class="bloom-wash" fill="url(#matcha-pool-b)" d="M122,26 C170,22 210,60 214,108 C218,156 180,202 132,208 C84,214 36,178 30,130 C24,82 66,30 122,26 Z" />
+          <g class="powder-dust" fill="#4A6B3E">
+            <circle cx="196" cy="52" r="2.0" opacity="0.28"/><circle cx="208" cy="66" r="1.3" opacity="0.22"/>
+            <circle cx="44" cy="182" r="1.7" opacity="0.24"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
     <header>
       <div class="masthead reveal-up">
         <button type="button" class="cover-return" onclick="returnToCover()">↑ Front Cover</button><br>
@@ -1161,19 +1487,23 @@
     let formSelectedTags = new Set();
 
     /* =========================================================
-       CUSTOM BOOK-OPENING & SCROLL CHOREOGRAPHY
+       CUSTOM BOOK-OPENING, WATERCOLOR BLOOM & SCROLL MOTION
        ========================================================= */
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
+          if (entry.target.classList.contains('matcha-bloom')) {
+            entry.target.classList.add('bloomed');
+          } else {
+            entry.target.classList.add('in-view');
+          }
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 
     function observeReveals() {
-      document.querySelectorAll('.reveal-up:not(.in-view), .card:not(.in-view)').forEach(el => {
+      document.querySelectorAll('.reveal-up:not(.in-view), .card:not(.in-view), .matcha-bloom:not(.bloomed)').forEach(el => {
         revealObserver.observe(el);
       });
     }
@@ -1183,26 +1513,41 @@
       const cover = document.getElementById('bookCover');
       const frame = document.getElementById('coverFrame');
       const fab = document.getElementById('floatingAddBtn');
-      if (!cover || !frame) return;
-
-      const coverHeight = cover.offsetHeight || window.innerHeight;
+      const vh = window.innerHeight || 800;
       const scrollY = window.scrollY;
-      const progress = Math.min(Math.max(scrollY / coverHeight, 0), 1);
 
-      // Gentle book-cover swing & receding depth as user scrolls down
-      const scale = 1 - progress * 0.055;
-      const translateY = progress * 55;
-      const rotateY = progress * -6;
-      const opacity = 1 - progress * 0.85;
+      if (cover && frame) {
+        const coverHeight = cover.offsetHeight || vh;
+        const progress = Math.min(Math.max(scrollY / coverHeight, 0), 1);
 
-      frame.style.transform = `translateY(${translateY}px) scale(${scale}) rotateY(${rotateY}deg)`;
-      frame.style.opacity = opacity;
+        // Gentle book-cover swing & receding depth as user scrolls down
+        const scale = 1 - progress * 0.055;
+        const translateY = progress * 55;
+        const rotateY = progress * -6;
+        const opacity = 1 - progress * 0.85;
 
-      // Show floating "+ New Entry" button once past 55% of the front cover
-      if (fab) {
-        if (progress > 0.55) fab.classList.add('visible');
-        else fab.classList.remove('visible');
+        frame.style.transform = `translateY(${translateY}px) scale(${scale}) rotateY(${rotateY}deg)`;
+        frame.style.opacity = opacity;
+
+        // Show floating "+ New Entry" button once past 55% of the front cover
+        if (fab) {
+          if (progress > 0.55) fab.classList.add('visible');
+          else fab.classList.remove('visible');
+        }
       }
+
+      // Expanding water-spread animation on every matcha watercolor splash as you scroll
+      document.querySelectorAll('.matcha-bloom.bloomed').forEach((bloom, i) => {
+        const rect = bloom.getBoundingClientRect();
+        // Progress from 0 (entering bottom) to 1 (scrolling past top)
+        const viewProgress = Math.min(Math.max((vh - rect.top) / (vh + rect.height), 0), 1);
+        const rate = parseFloat(getComputedStyle(bloom).getPropertyValue('--spread-rate')) || 0.24;
+        const spreadScale = (0.94 + viewProgress * rate).toFixed(3);
+        const parallaxY = ((viewProgress - 0.5) * (i % 2 === 0 ? 28 : -22)).toFixed(1);
+
+        bloom.style.setProperty('--scroll-scale', spreadScale);
+        bloom.style.setProperty('--scroll-y', `${parallaxY}px`);
+      });
 
       scrollTicking = false;
     }
