@@ -9,23 +9,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Faint Matcha-Green Paper & Botanical Surfaces */
-      --bg: #EAF1E7;
-      --bg-sidebar: #E1EBDD;
-      --surface: #FAFDF9;
-      --surface-tint: #DFEAD9;
-      --cover-bg: #E6EFE2;
-      --border: #C9D8C3;
-      --border-strong: #AFC3A8;
+      /* Faint Matcha-Green Canvas + Warm Cream & Parchment Surfaces */
+      --bg: #EBF0E6;
+      --bg-sidebar: #F3ECE0;
+      --surface: #FCF8F1;
+      --surface-tint: #EFE6D8;
+      --cover-bg: #E9EFE3;
+      --border: #DFD3C3;
+      --border-strong: #C7B59E;
 
-      /* Ceremonial Ink, Matcha Pigment & Antique Brass */
-      --ink-deep: #18291E;
-      --ink-body: #2A3D30;
-      --ink-sage: #516857;
-      --ink-muted: #768B7B;
+      /* Roasted Espresso Brown, Bamboo Caramel & Ceremonial Matcha */
+      --ink-deep: #3B2B20;
+      --ink-body: #523F32;
+      --ink-sage: #6E5D4F;
+      --ink-muted: #8E7D6E;
+      --matcha-soft: #DCE7D5;
       --matcha-mid: #638752;
       --matcha-deep: #436638;
-      --brass: #947548;
+      --brass: #9C7042;
+      --amber-soft: #F5E7CE;
+      --rose-soft: #F3E0DC;
 
       --radius: 6px;
       --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -47,7 +50,6 @@
       overflow-x: hidden;
     }
 
-    /* Hidden SVG Filter Defs for Cover Plant */
     .svg-defs {
       position: absolute;
       width: 0;
@@ -64,7 +66,7 @@
       min-height: 100svh;
       width: 100%;
       background:
-        radial-gradient(circle at 50% 42%, rgba(250, 253, 249, 0.72) 0%, rgba(230, 239, 226, 0.96) 78%),
+        radial-gradient(circle at 50% 44%, rgba(252, 248, 241, 0.9) 0%, rgba(243, 236, 224, 0.74) 52%, rgba(233, 239, 227, 0.96) 100%),
         var(--cover-bg);
       border-bottom: 1px solid var(--border-strong);
       display: flex;
@@ -77,7 +79,7 @@
       z-index: 2;
     }
 
-    /* Left Book-Spine Crease & Shadow */
+    /* Left Book-Spine Crease & Warm Leather Shadow */
     .book-cover::before {
       content: "";
       position: absolute;
@@ -85,24 +87,23 @@
       width: clamp(22px, 4vw, 46px);
       background: linear-gradient(
         90deg,
-        rgba(24, 41, 30, 0.14) 0%,
-        rgba(24, 41, 30, 0.04) 38%,
-        rgba(255, 255, 255, 0.42) 54%,
-        rgba(24, 41, 30, 0.05) 72%,
+        rgba(59, 43, 32, 0.16) 0%,
+        rgba(59, 43, 32, 0.05) 38%,
+        rgba(255, 252, 246, 0.48) 54%,
+        rgba(59, 43, 32, 0.06) 72%,
         transparent 100%
       );
       pointer-events: none;
       z-index: 4;
     }
 
-    /* Double Hairline Binding Frame */
     .cover-frame {
       position: relative;
       z-index: 3;
       width: 100%;
       flex: 1;
       border: 1px solid var(--border-strong);
-      background: rgba(250, 253, 249, 0.42);
+      background: rgba(252, 248, 241, 0.56);
       padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px);
       display: flex;
       flex-direction: column;
@@ -116,7 +117,7 @@
       content: "";
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(148, 117, 72, 0.42);
+      border: 1px solid rgba(156, 112, 66, 0.42);
       pointer-events: none;
     }
 
@@ -176,7 +177,7 @@
     .cover-title em {
       font-style: italic;
       font-weight: 400;
-      color: var(--ink-body);
+      color: var(--matcha-deep);
     }
 
     .cover-rule {
@@ -196,7 +197,7 @@
       line-height: 1.5;
       color: var(--ink-sage);
       margin: 0 auto;
-      max-width: 420px;
+      max-width: 430px;
       opacity: 0;
       transform: translateY(10px);
       animation: coverRise 1s var(--ease-editorial) 0.75s forwards;
@@ -266,23 +267,23 @@
       min-height: 100vh;
       background: var(--bg);
       z-index: 3;
-      box-shadow: 0 -16px 36px rgba(24, 41, 30, 0.06);
+      box-shadow: 0 -16px 36px rgba(59, 43, 32, 0.08);
       display: grid;
       grid-template-columns: 1fr;
     }
 
     @media (min-width: 900px) {
       .book-interior {
-        grid-template-columns: 280px minmax(0, 1fr);
+        grid-template-columns: 285px minmax(0, 1fr);
       }
     }
     @media (min-width: 1280px) {
       .book-interior {
-        grid-template-columns: 310px minmax(0, 1fr);
+        grid-template-columns: 315px minmax(0, 1fr);
       }
     }
 
-    /* Left Indexed Table of Contents Sidebar */
+    /* Left Indexed Table of Contents Sidebar (Warm Cream) */
     .toc-sidebar {
       background: var(--bg-sidebar);
       border-bottom: 1px solid var(--border-strong);
@@ -337,7 +338,7 @@
 
     .toc-book-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
+      font-size: 25px;
       line-height: 1.1;
       font-weight: 600;
       color: var(--ink-deep);
@@ -350,6 +351,7 @@
     .toc-book-title em {
       font-style: italic;
       font-weight: 500;
+      color: var(--matcha-deep);
     }
 
     .toc-eyebrow {
@@ -397,14 +399,14 @@
       white-space: nowrap;
     }
     .toc-item:hover {
-      background: rgba(250, 253, 249, 0.55);
+      background: rgba(252, 248, 241, 0.75);
       border-color: var(--border);
     }
     .toc-item.active {
       background: var(--surface);
       border-color: var(--border-strong);
       color: var(--ink-deep);
-      box-shadow: 0 2px 8px rgba(24, 41, 30, 0.04);
+      box-shadow: 0 2px 8px rgba(59, 43, 32, 0.06);
     }
     .toc-item-left {
       display: flex;
@@ -417,7 +419,7 @@
       font-size: 15px;
       font-weight: 600;
       color: var(--brass);
-      min-width: 22px;
+      min-width: 24px;
     }
     .toc-label {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -429,8 +431,8 @@
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.08em;
-      color: var(--ink-sage);
-      background: var(--bg);
+      color: var(--ink-deep);
+      background: var(--surface-tint);
       border: 1px solid var(--border);
       padding: 1px 7px;
       border-radius: 2px;
@@ -454,7 +456,7 @@
       gap: 6px;
     }
     .toc-season-btn {
-      background: rgba(250, 253, 249, 0.5);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 3px;
       padding: 6px 10px;
@@ -486,7 +488,7 @@
       }
     }
 
-    /* Right Reading Canvas (Full Bleed) */
+    /* Right Reading Canvas (Full Width) */
     .book-canvas {
       min-width: 0;
       padding: clamp(22px, 3.5vw, 42px) clamp(20px, 4vw, 48px) 96px;
@@ -524,6 +526,7 @@
     .chapter-title em {
       font-style: italic;
       font-weight: 500;
+      color: var(--matcha-deep);
     }
     .chapter-subtitle {
       margin: 6px 0 0;
@@ -561,7 +564,7 @@
       color: var(--surface);
     }
     .btn-editorial.primary:hover {
-      background: #243C2C;
+      background: #4E392B;
     }
 
     /* Chapter Views */
@@ -677,7 +680,7 @@
     }
     .sticker-pill {
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--bg-sidebar);
       color: var(--ink-body);
       border-radius: 3px;
       padding: 5px 11px;
@@ -704,7 +707,7 @@
       align-items: center;
       margin-bottom: 18px;
       padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-strong);
       font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -720,7 +723,7 @@
       margin-right: 6px;
       vertical-align: middle;
     }
-    .sync-dot.live { background: #3B6E4C; }
+    .sync-dot.live { background: var(--matcha-deep); }
 
     /* Full-Width Fluid Recipe Grid */
     .grid {
@@ -744,7 +747,7 @@
     .card:hover {
       border-color: var(--ink-deep);
       transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(24, 41, 30, 0.07);
+      box-shadow: 0 10px 24px rgba(59, 43, 32, 0.09);
     }
     .card-img {
       height: 190px;
@@ -776,7 +779,7 @@
       font-style: italic;
       font-size: 28px;
       color: var(--ink-deep);
-      opacity: 0.5;
+      opacity: 0.55;
     }
     .card-monogram small {
       font-size: 9.5px;
@@ -833,9 +836,9 @@
       margin-top: auto;
     }
     .mini-sticker {
-      background: var(--bg);
+      background: var(--bg-sidebar);
       border: 1px solid var(--border);
-      color: var(--ink-sage);
+      color: var(--ink-body);
       padding: 2px 8px;
       border-radius: 2px;
       font-size: 10.5px;
@@ -855,11 +858,49 @@
       justify-content: space-between;
     }
     .syrup-indicator span {
-      color: var(--brass);
-      font-size: 10px;
+      color: var(--matcha-deep);
+      background: var(--matcha-soft);
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-size: 9.5px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       font-weight: 600;
+    }
+
+    /* Formatted Bulleted & Numbered Lists for Ingredients & Steps */
+    .editorial-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-body);
+    }
+    .editorial-list li {
+      margin-bottom: 7px;
+      padding-left: 4px;
+    }
+    .editorial-list li:last-child {
+      margin-bottom: 0;
+    }
+    ol.editorial-list {
+      list-style-type: decimal;
+    }
+    ol.editorial-list li::marker {
+      color: var(--brass);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    ul.editorial-list {
+      list-style-type: disc;
+    }
+    ul.editorial-list li::marker {
+      color: var(--matcha-mid);
+    }
+    .syrup-card .editorial-list,
+    .syrup-box .editorial-list {
+      font-size: 13.5px;
+      line-height: 1.6;
     }
 
     /* Chapter II: House Syrup Apothecary Grid */
@@ -885,19 +926,12 @@
       border-bottom: 1px solid var(--border);
     }
     .syrup-card h4 {
-      margin: 12px 0 6px;
+      margin: 14px 0 8px;
       font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--brass);
-    }
-    .syrup-card p {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.6;
-      white-space: pre-line;
-      color: var(--ink-body);
     }
     .syrup-paired-link {
       margin-top: 16px;
@@ -909,7 +943,304 @@
       align-items: center;
     }
 
-    /* Chapter III: Whisking & Ratio Guide */
+    /* =========================================================
+       CHAPTER III: BELI-STYLE MATCHA POWDER RANKINGS
+       ========================================================= */
+    .beli-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tier-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tier-tab {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-body);
+      border-radius: 3px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tier-tab.active {
+      background: var(--ink-deep);
+      color: var(--surface);
+      border-color: var(--ink-deep);
+    }
+
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .rank-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 18px;
+      align-items: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .rank-card:hover {
+      border-color: var(--ink-deep);
+      box-shadow: 0 6px 18px rgba(59, 43, 32, 0.06);
+    }
+    @media (max-width: 640px) {
+      .rank-card {
+        grid-template-columns: auto 1fr;
+      }
+      .rank-actions-col {
+        grid-column: 1 / -1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+      }
+    }
+
+    .rank-medal {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rank-medal.tier-loved {
+      background: var(--matcha-soft);
+      border-color: var(--matcha-mid);
+      color: var(--matcha-deep);
+    }
+    .rank-medal.tier-liked {
+      background: var(--amber-soft);
+      border-color: var(--brass);
+      color: var(--ink-deep);
+    }
+    .rank-medal.tier-meh {
+      background: var(--rose-soft);
+      border-color: #C79A8E;
+      color: var(--ink-body);
+    }
+    .rank-score {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .rank-pos {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    .rank-main {
+      min-width: 0;
+    }
+    .rank-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .rank-brand {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .tier-pill {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+    .tier-pill.loved { background: var(--matcha-soft); color: var(--matcha-deep); }
+    .tier-pill.liked { background: var(--amber-soft); color: var(--ink-deep); }
+    .tier-pill.meh { background: var(--rose-soft); color: var(--ink-body); }
+
+    .rank-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--ink-deep);
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+    .rank-note {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .rank-actions-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--bg-sidebar);
+      color: var(--ink-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: 6px 11px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all 0.16s ease;
+    }
+    .link-btn:hover {
+      background: var(--ink-deep);
+      color: var(--surface);
+      border-color: var(--ink-deep);
+    }
+    .nudge-group {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .nudge-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-sage);
+      border-radius: 3px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .nudge-btn:hover:not(:disabled) {
+      border-color: var(--ink-deep);
+      color: var(--ink-deep);
+    }
+    .nudge-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Beli Pairwise Head-to-Head Arena inside Modal */
+    .tier-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .tier-choice-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      color: var(--ink-deep);
+      border-radius: 4px;
+      padding: 11px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .tier-choice-btn small {
+      display: block;
+      font-weight: 400;
+      font-size: 10.5px;
+      color: var(--ink-sage);
+      margin-top: 2px;
+    }
+    .tier-choice-btn.selected-loved {
+      background: var(--matcha-soft);
+      border-color: var(--matcha-deep);
+      color: var(--matcha-deep);
+    }
+    .tier-choice-btn.selected-liked {
+      background: var(--amber-soft);
+      border-color: var(--brass);
+      color: var(--ink-deep);
+    }
+    .tier-choice-btn.selected-meh {
+      background: var(--rose-soft);
+      border-color: #B47B6E;
+      color: var(--ink-deep);
+    }
+
+    .duel-box {
+      text-align: center;
+      padding: 10px 4px;
+    }
+    .duel-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    @media (min-width: 520px) {
+      .duel-cards {
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+    }
+    .duel-pick {
+      background: var(--bg-sidebar);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 20px 16px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+    .duel-pick:hover {
+      background: var(--matcha-soft);
+      border-color: var(--matcha-deep);
+      transform: translateY(-2px);
+    }
+    .duel-pick .brand {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 6px;
+    }
+    .duel-pick .name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink-deep);
+      line-height: 1.15;
+    }
+    .duel-vs {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--brass);
+    }
+
+    /* Chapter IV: Whisking & Ratio Guide */
     .guide-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -958,7 +1289,7 @@
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      box-shadow: 0 8px 24px rgba(24, 41, 30, 0.2);
+      box-shadow: 0 8px 24px rgba(59, 43, 32, 0.22);
       cursor: pointer;
       z-index: 40;
     }
@@ -970,7 +1301,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 41, 30, 0.45);
+      background: rgba(59, 43, 32, 0.45);
       backdrop-filter: blur(2px);
       display: none;
       align-items: flex-end;
@@ -1045,7 +1376,7 @@
       border-top: 1px solid var(--border);
     }
     .detail-section h4 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 10.5px;
       font-weight: 600;
       text-transform: uppercase;
@@ -1060,7 +1391,7 @@
       color: var(--ink-body);
     }
     .syrup-box {
-      background: var(--bg);
+      background: var(--bg-sidebar);
       border: 1px solid var(--border-strong);
       border-radius: 4px;
       padding: 18px;
@@ -1081,6 +1412,14 @@
       font-size: 21px;
       font-weight: 600;
     }
+    .syrup-subhead {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin: 12px 0 6px;
+    }
 
     /* Form Controls */
     .form-group { margin-bottom: 16px; }
@@ -1098,7 +1437,7 @@
       padding: 10px 12px;
       border-radius: 4px;
       border: 1px solid var(--border-strong);
-      background: var(--bg);
+      background: var(--bg-sidebar);
       color: var(--ink-deep);
       font-family: inherit;
       font-size: 14px;
@@ -1161,8 +1500,8 @@
       </filter>
 
       <radialGradient id="plant-halo" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#9EB98B" stop-opacity="0.22" />
-        <stop offset="70%" stop-color="#799D63" stop-opacity="0.12" />
+        <stop offset="0%" stop-color="#D9C5A8" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="#9EB98B" stop-opacity="0.16" />
         <stop offset="100%" stop-color="#4A6B3E" stop-opacity="0.0" />
       </radialGradient>
 
@@ -1211,10 +1550,10 @@
             <path class="plant-wash" fill="url(#leaf-wash-young)" d="M90,54 C84,39 85,22 92,12 C98,23 98,39 92,54 Z" />
             <path class="plant-wash" fill="#9AB388" fill-opacity="0.55" d="M90,52 C79,43 74,31 76,21 C85,27 90,38 91,52 Z" />
 
-            <!-- Fine Botanical Ink Stem & Leaf Veins -->
-            <path class="plant-vein" d="M89,162 C91,134 90,94 91,52" stroke="#36522C" stroke-width="1.35" stroke-linecap="round" />
-            <path class="plant-vein" d="M89,122 C69,115 48,104 31,93" stroke="#2D4624" stroke-width="0.95" stroke-linecap="round" />
-            <path class="plant-vein" d="M91,108 C111,100 132,89 150,78" stroke="#2D4624" stroke-width="0.95" stroke-linecap="round" />
+            <!-- Warm Woody Stem & Botanical Ink Veins -->
+            <path class="plant-vein" d="M89,162 C91,134 90,94 91,52" stroke="#5E4634" stroke-width="1.45" stroke-linecap="round" />
+            <path class="plant-vein" d="M89,122 C69,115 48,104 31,93" stroke="#364E2C" stroke-width="0.95" stroke-linecap="round" />
+            <path class="plant-vein" d="M91,108 C111,100 132,89 150,78" stroke="#364E2C" stroke-width="0.95" stroke-linecap="round" />
             <path class="plant-vein" d="M90,86 C72,76 55,62 42,48" stroke="#3B5D30" stroke-width="0.85" stroke-linecap="round" />
             <path class="plant-vein" d="M91,72 C108,62 124,49 136,36" stroke="#3B5D30" stroke-width="0.85" stroke-linecap="round" />
             <path class="plant-vein" d="M68,113 L59,102 M56,107 L47,97 M112,99 L121,88 M124,93 L133,82 M70,73 L64,61 M110,60 L116,48" stroke="#3B5D30" stroke-opacity="0.65" stroke-width="0.7" stroke-linecap="round" />
@@ -1223,7 +1562,7 @@
 
         <h1 class="cover-title">Sindu’s<br><em>Matcha</em> Book</h1>
         <div class="cover-rule"></div>
-        <p class="cover-dedication">A curated archive of ceremonial whisks, seasonal infusions, and house-reduced syrups.</p>
+        <p class="cover-dedication">A curated archive of ceremonial whisks, house-reduced syrups, and ranked tea tins.</p>
       </div>
 
       <button type="button" class="cover-scroll-cue" onclick="openBookToPageOne()">
@@ -1236,7 +1575,7 @@
   <!-- FULL-SCREEN INTERACTIVE BOOK INTERIOR -->
   <div id="bookInterior" class="book-interior">
 
-    <!-- LEFT INDEXED TABLE OF CONTENTS -->
+    <!-- LEFT INDEXED TABLE OF CONTENTS (CREAM PANEL) -->
     <aside class="toc-sidebar" aria-label="Table of Contents">
       <div>
         <div class="toc-header">
@@ -1262,9 +1601,17 @@
             <span id="tocSyrupCount" class="toc-count">5</span>
           </button>
 
-          <button type="button" class="toc-item" data-chapter="ratios" onclick="switchChapter('ratios')">
+          <button type="button" class="toc-item" data-chapter="rankings" onclick="switchChapter('rankings')">
             <span class="toc-item-left">
               <span class="toc-num">III.</span>
+              <span class="toc-label">Matcha Rankings</span>
+            </span>
+            <span id="tocPowderCount" class="toc-count">4</span>
+          </button>
+
+          <button type="button" class="toc-item" data-chapter="ratios" onclick="switchChapter('ratios')">
+            <span class="toc-item-left">
+              <span class="toc-num">IV.</span>
               <span class="toc-label">Whisking &amp; Ratios</span>
             </span>
             <span class="toc-count">4</span>
@@ -1279,12 +1626,12 @@
       </div>
 
       <div class="toc-footer">
-        <button type="button" class="btn-editorial" style="width:100%;" onclick="surpriseMe()">Curator’s Choice</button>
+        <button type="button" class="btn-editorial" style="width:100%;" onclick="openRankModal()">+ Rank a Matcha Tin</button>
         <button type="button" class="btn-editorial primary" style="width:100%;" onclick="openAddModal()">+ Archive New Drink</button>
       </div>
     </aside>
 
-    <!-- RIGHT READING PANE (FULL WIDTH) -->
+    <!-- RIGHT READING PANE (FULL WIDTH ON FAINT MATCHA GREEN) -->
     <main class="book-canvas">
 
       <!-- CHAPTER I: THE DRINK INDEX -->
@@ -1354,11 +1701,39 @@
         <div id="syrupGrid" class="syrup-grid"></div>
       </section>
 
-      <!-- CHAPTER III: WHISKING & RATIO GUIDE -->
+      <!-- CHAPTER III: BELI-STYLE MATCHA POWDER RANKINGS -->
+      <section id="chapter-rankings" class="chapter-view">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter III &nbsp;•&nbsp; Personal Tea Leaderboard</div>
+            <h2 class="chapter-title">Matcha <em>Rankings</em></h2>
+            <p class="chapter-subtitle">Head-to-head ranked tins, origins, tasting notes, and links to restock favorites.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-editorial primary" onclick="openRankModal()">+ Rank a Matcha</button>
+          </div>
+        </div>
+
+        <div class="beli-toolbar">
+          <div class="tier-tabs" id="powderTierTabs">
+            <button type="button" class="tier-tab active" data-tier="all" onclick="setPowderTierFilter('all')">All Ranked</button>
+            <button type="button" class="tier-tab" data-tier="loved" onclick="setPowderTierFilter('loved')">Loved It</button>
+            <button type="button" class="tier-tab" data-tier="liked" onclick="setPowderTierFilter('liked')">Liked It</button>
+            <button type="button" class="tier-tab" data-tier="meh" onclick="setPowderTierFilter('meh')">Not For Me</button>
+          </div>
+          <span style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-sage); font-weight:600;">
+            Ranked via Pairwise Comparison
+          </span>
+        </div>
+
+        <div id="powderRankingList" class="ranking-list"></div>
+      </section>
+
+      <!-- CHAPTER IV: WHISKING & RATIO GUIDE -->
       <section id="chapter-ratios" class="chapter-view">
         <div class="chapter-header">
           <div>
-            <div class="chapter-kicker">Chapter III &nbsp;•&nbsp; Preparation Reference</div>
+            <div class="chapter-kicker">Chapter IV &nbsp;•&nbsp; Preparation Reference</div>
             <h2 class="chapter-title">Whisking &amp; <em>Ratios</em></h2>
             <p class="chapter-subtitle">Standard water temperatures, gram weights, and chasen techniques for consistent micro-foam.</p>
           </div>
@@ -1460,12 +1835,12 @@
 
         <div class="form-group">
           <label>Ingredients *</label>
-          <textarea id="fIngredients" class="form-control" placeholder="• 3g ceremonial matcha&#10;• 120ml oat milk&#10;• 15ml house syrup&#10;• Ice" required></textarea>
+          <textarea id="fIngredients" class="form-control" placeholder="3g ceremonial matcha&#10;120ml oat milk&#10;15ml house syrup&#10;Ice" required></textarea>
         </div>
 
         <div class="form-group">
-          <label>Method *</label>
-          <textarea id="fSteps" class="form-control" placeholder="1. Sift and whisk matcha until micro-foam forms.&#10;2. Pour milk and syrup over ice, then float matcha on top." required></textarea>
+          <label>Method (one step per line) *</label>
+          <textarea id="fSteps" class="form-control" placeholder="Sift and whisk matcha until micro-foam forms.&#10;Pour milk and syrup over ice, then float matcha on top." required></textarea>
         </div>
 
         <div class="syrup-box">
@@ -1482,11 +1857,11 @@
           </div>
           <div class="form-group">
             <label>Syrup Ingredients</label>
-            <textarea id="sIngredients" class="form-control" placeholder="• 1/2 cup dark brown sugar&#10;• 1/2 cup water&#10;• 4 slices fresh ginger"></textarea>
+            <textarea id="sIngredients" class="form-control" placeholder="1/2 cup dark brown sugar&#10;1/2 cup water&#10;4 slices fresh ginger"></textarea>
           </div>
           <div class="form-group" style="margin-bottom:0;">
             <label>Reduction Steps</label>
-            <textarea id="sSteps" class="form-control" placeholder="Simmer for 6 minutes until glossy, cool completely, and strain into a glass bottle."></textarea>
+            <textarea id="sSteps" class="form-control" placeholder="Simmer for 6 minutes until glossy.&#10;Cool completely and strain into a glass bottle."></textarea>
           </div>
         </div>
 
@@ -1495,8 +1870,96 @@
     </div>
   </div>
 
+  <!-- Beli-Style Rank a Matcha Modal -->
+  <div id="rankModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'rankModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="mood-title" id="rankModalTitle">Rank a Matcha Tin</h2>
+        <button class="btn-close" onclick="closeModal('rankModal')">✕</button>
+      </div>
+
+      <!-- Step 1: Enter Matcha Details & Initial Bucket -->
+      <form id="rankFormStep1" onsubmit="startBeliComparison(event)">
+        <div class="form-group">
+          <label>Matcha Tin / Cultivar Name *</label>
+          <input type="text" id="pName" class="form-control" placeholder="e.g., Sayaka, Isuzu, or Ceremonial First Harvest" required />
+        </div>
+
+        <div class="form-group">
+          <label>Brand / Tea House *</label>
+          <input type="text" id="pBrand" class="form-control" placeholder="e.g., Ippodo Tea, Marukyu Koyamaen, Nami Matcha" required />
+        </div>
+
+        <div class="form-group">
+          <label>Origin / Harvest Notes (Optional)</label>
+          <input type="text" id="pOrigin" class="form-control" placeholder="e.g., Uji, Kyoto • First Harvest" />
+        </div>
+
+        <div class="form-group">
+          <label>Link to the Matcha (Optional)</label>
+          <input type="url" id="pLink" class="form-control" placeholder="https://..." />
+        </div>
+
+        <div class="form-group">
+          <label>How Did You Feel About It? *</label>
+          <div class="tier-choice-grid">
+            <button type="button" class="tier-choice-btn selected-loved" data-tier="loved" onclick="selectInitialTier('loved')">
+              Loved It
+              <small>Top-shelf rotation</small>
+            </button>
+            <button type="button" class="tier-choice-btn" data-tier="liked" onclick="selectInitialTier('liked')">
+              Liked It
+              <small>Solid daily whisk</small>
+            </button>
+            <button type="button" class="tier-choice-btn" data-tier="meh" onclick="selectInitialTier('meh')">
+              Not For Me
+              <small>Too bitter / flat</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Tasting Notes &amp; Thoughts *</label>
+          <textarea id="pNote" class="form-control" placeholder="e.g., Creamy umami, zero astringency, vibrant jade foam—holds up great with oat milk." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Next: Compare &amp; Place Rank →</button>
+      </form>
+
+      <!-- Step 2: Beli Head-to-Head Pairwise Comparison -->
+      <div id="rankDuelStep2" style="display:none;">
+        <div class="duel-box">
+          <div class="chapter-kicker">Head-to-Head Placement</div>
+          <h3 class="detail-title" style="font-size:26px;">Which matcha do you prefer?</h3>
+          <p style="font-size:13px; color:var(--ink-sage); margin:0;">
+            Tap your favorite to place <strong id="duelNewNameLabel"></strong> in your ranked list.
+          </p>
+
+          <div class="duel-cards">
+            <button type="button" class="duel-pick" onclick="resolveDuel('new')">
+              <div class="brand" id="duelNewBrand"></div>
+              <div class="name" id="duelNewName"></div>
+            </button>
+
+            <div class="duel-vs">vs.</div>
+
+            <button type="button" class="duel-pick" onclick="resolveDuel('existing')">
+              <div class="brand" id="duelOldBrand"></div>
+              <div class="name" id="duelOldName"></div>
+            </button>
+          </div>
+
+          <button type="button" class="btn-clear" style="display:inline-block;" onclick="finishBeliPlacement(duelMidIndex)">
+            Skip &amp; Place Here
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwEZvQXlG6MFWZZPWPRcjTvMXijXMXFXJPA-dZhqzqG-oCMxqfzkWQOya7vwH2dutJx/exec";
+    const POWDER_STORAGE_KEY = "sindus_matcha_powder_rankings_v1";
 
     const TAG_GROUPS = {
       seasons: ["Spring", "Summer", "Fall", "Winter"],
@@ -1567,38 +2030,162 @@
         syrup_name: "Toasted Maple Pecan Syrup",
         yield_storage: "Makes ~3/4 cup • Keeps 3 weeks refrigerated",
         ingredients: "• 1/2 cup pure maple syrup\n• 1/4 cup water\n• 1/3 cup toasted pecans, roughly chopped\n• 1/4 tsp cinnamon\n• Pinch of salt",
-        steps: "Toast pecans in a dry skillet for 3 minutes until fragrant. Simmer maple syrup, water, pecans, cinnamon, and salt for 5 minutes. Cool 15 minutes and strain."
+        steps: "1. Toast pecans in a dry skillet for 3 minutes until fragrant.\n2. Simmer maple syrup, water, pecans, cinnamon, and salt for 5 minutes.\n3. Cool 15 minutes and strain into a glass bottle."
       },
       {
         syrup_name: "Yuzu Ginger Honey Cordial",
         yield_storage: "Makes ~1 cup • Keeps 3 weeks refrigerated",
         ingredients: "• 1/2 cup raw honey\n• 1/3 cup yuzu juice (or 1/2 lemon + 1/2 lime)\n• 1/4 cup water\n• 5 thin coins fresh ginger",
-        steps: "Simmer water and ginger for 5 minutes. Remove from heat, stir in honey until dissolved, cool slightly, and stir in yuzu juice. Strain into a glass jar."
+        steps: "1. Simmer water and ginger for 5 minutes.\n2. Remove from heat, stir in honey until dissolved, and cool slightly.\n3. Stir in yuzu juice and strain into a glass jar."
       },
       {
         syrup_name: "Black Sesame White Miso Syrup",
         yield_storage: "Makes ~3/4 cup • Keeps 2 weeks refrigerated",
         ingredients: "• 2 tbsp roasted black sesame paste (neri goma)\n• 1.5 tsp sweet white miso paste\n• 1/3 cup raw cane sugar\n• 1/3 cup warm water",
-        steps: "Whisk sugar and warm water until dissolved. Smoothly whisk in black sesame paste and white miso until glossy and unified."
+        steps: "1. Whisk sugar and warm water until completely dissolved.\n2. Smoothly whisk in black sesame paste and white miso until glossy and unified."
       },
       {
         syrup_name: "Roasted Strawberry Balsamic Compote",
         yield_storage: "Makes ~1 cup • Keeps 10 days refrigerated",
         ingredients: "• 1.5 cups hulled, halved strawberries\n• 3 tbsp cane sugar\n• 1.5 tsp aged balsamic vinegar\n• 1 tsp lemon juice",
-        steps: "Toss berries with sugar and roast at 375°F for 18 minutes until jammy. Mash lightly with a fork and stir in aged balsamic vinegar and lemon juice."
+        steps: "1. Toss berries with sugar and roast at 375°F for 18 minutes until jammy.\n2. Mash lightly with a fork and stir in aged balsamic vinegar and lemon juice."
       },
       {
         syrup_name: "Cardamom Rosewater Syrup",
         yield_storage: "Makes ~1 cup • Keeps 1 month refrigerated",
         ingredients: "• 1/2 cup cane sugar\n• 1/2 cup water\n• 6 green cardamom pods, lightly crushed\n• 1 tsp culinary rosewater",
-        steps: "Simmer sugar, water, and crushed cardamom pods for 6 minutes. Remove from heat, steep 10 minutes, strain, and stir in rosewater once cooled."
+        steps: "1. Simmer sugar, water, and crushed cardamom pods for 6 minutes.\n2. Remove from heat and steep 10 minutes.\n3. Strain and stir in rosewater once cooled."
+      }
+    ];
+
+    const STARTER_POWDERS = [
+      {
+        id: "powder-1",
+        name: "Sayaka (Horai)",
+        brand: "Ippodo Tea Co.",
+        origin: "Uji, Kyoto • First Harvest",
+        tier: "loved",
+        url: "https://ippodotea.com/collections/matcha/products/sayaka",
+        note: "Silky, rich umami with virtually zero bitterness. Whisking produces dense emerald micro-foam that shines both as usucha and in iced oat lattes."
+      },
+      {
+        id: "powder-2",
+        name: "Isuzu",
+        brand: "Marukyu Koyamaen",
+        origin: "Uji, Kyoto • Ceremonial",
+        tier: "loved",
+        url: "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
+        note: "Bright, grassy sweetness with a clean finish. Ideal everyday tin for cold-whisked lattes and fruit-forward syrups."
+      },
+      {
+        id: "powder-3",
+        name: "Ceremonial First Harvest",
+        brand: "Nami Matcha",
+        origin: "Yame, Fukuoka • Okumidori & Yabukita",
+        tier: "liked",
+        url: "https://namimatcha.com",
+        note: "Nutty, toasted-edamame body that stands up well against maple, brown sugar, and black sesame reductions."
+      },
+      {
+        id: "powder-4",
+        name: "Ikuyo",
+        brand: "Ippodo Tea Co.",
+        origin: "Uji, Kyoto",
+        tier: "liked",
+        url: "https://ippodotea.com/collections/matcha/products/ikuyo",
+        note: "A touch brisker and slightly astringent—great when paired with sweet cream toppers or honey cordials."
       }
     ];
 
     let allRecipes = [...STARTER_RECIPES];
     let allSyrups = [...STARTER_SYRUPS];
+    let rankedPowders = loadPowdersFromLocal();
     let activeTags = new Set();
     let formSelectedTags = new Set();
+    let powderTierFilter = "all";
+
+    /* Beli Pairwise Ranking State */
+    let selectedInitialTier = "loved";
+    let pendingPowder = null;
+    let duelLow = 0;
+    let duelHigh = 0;
+    let duelMidIndex = 0;
+
+    function loadPowdersFromLocal() {
+      try {
+        const saved = localStorage.getItem(POWDER_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...STARTER_POWDERS];
+    }
+
+    function savePowdersToLocal() {
+      try {
+        localStorage.setItem(POWDER_STORAGE_KEY, JSON.stringify(rankedPowders));
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       SMART BULLET & NUMBERED LIST FORMATTER
+       Splits newline-separated OR inline ("1. ... 2. ...", "• ...") text
+       into true semantic <ul> or <ol> HTML lists.
+       ========================================================= */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseToItems(rawText, listType) {
+      const text = String(rawText || '').trim();
+      if (!text) return [];
+
+      // 1. First split on explicit line breaks
+      let lines = text.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
+
+      // 2. If flattened onto a single line (e.g., from Google Sheets), split intelligently
+      if (lines.length === 1) {
+        const single = lines[0];
+        if (single.includes('•')) {
+          lines = single.split(/\s*•\s*/).map(s => s.trim()).filter(Boolean);
+        } else if (listType === 'ol') {
+          // Split sequential step markers like "1. ... 2. ... 3. ..." without breaking "1.5 tsp" or "3.5g"
+          const seqParts = [];
+          let current = '';
+          let expectedNum = 1;
+          const tokens = single.split(/(?=(?:^|\s)\d+[\.\)]\s+)/);
+          for (const tok of tokens) {
+            const m = tok.trim().match(/^(\d+)[\.\)]\s+(.*)$/);
+            if (m && parseInt(m[1], 10) === expectedNum) {
+              if (current.trim()) seqParts.push(current.trim());
+              current = m[2];
+              expectedNum++;
+            } else {
+              current += (current ? ' ' : '') + tok.trim();
+            }
+          }
+          if (current.trim()) seqParts.push(current.trim());
+          if (seqParts.length > 1) lines = seqParts;
+        }
+      }
+
+      // 3. Strip redundant leading bullet symbols or step numbers so <ol>/<ul> markers render cleanly
+      return lines
+        .map(line => line.replace(/^(?:[•\-\*]\s*|\d+[\.\)]\s+)/, '').trim())
+        .filter(Boolean);
+    }
+
+    function renderFormattedList(rawText, listType = 'ul') {
+      const items = parseToItems(rawText, listType);
+      if (!items.length) return '<p class="detail-text">—</p>';
+      const tag = listType === 'ol' ? 'ol' : 'ul';
+      return `<${tag} class="editorial-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</${tag}>`;
+    }
 
     /* Cover Scroll Motion */
     let scrollTicking = false;
@@ -1674,7 +2261,6 @@
       renderPillRow('tempTags', TAG_GROUPS.temp, activeTags, toggleFilterTag);
       renderPillRow('flavorTags', TAG_GROUPS.flavor, activeTags, toggleFilterTag);
 
-      // Render Seasonal Quick Links in TOC
       const tocSeasons = document.getElementById('tocSeasonLinks');
       if (tocSeasons) {
         tocSeasons.innerHTML = TAG_GROUPS.seasons.map(season => `
@@ -1731,12 +2317,17 @@
         if (data.syrups && data.syrups.length > 0) {
           allSyrups = [...data.syrups, ...STARTER_SYRUPS];
         }
+        if (data.powders && data.powders.length > 0) {
+          rankedPowders = data.powders;
+          savePowdersToLocal();
+        }
         statusEl.innerHTML = '<span class="sync-dot live"></span>Live Sheet Synced';
       } catch (err) {
         statusEl.innerHTML = '<span class="sync-dot"></span>Offline Mode';
       }
       renderRecipes();
       renderSyrups();
+      renderPowderRankings();
     }
 
     function renderRecipes() {
@@ -1772,18 +2363,18 @@
           <article class="card" onclick="openRecipe(${idx})">
             <div class="card-img">
               ${r.photo_url
-                ? `<img src="${r.photo_url}" alt="${r.name}" loading="lazy" />`
+                ? `<img src="${r.photo_url}" alt="${escapeHtml(r.name)}" loading="lazy" />`
                 : `<div class="card-monogram"><span>Matcha</span><small>Folio No. ${entryNum}</small></div>`}
-              <span class="temp-badge">${stripEmoji(r.temp) || 'Matcha'}</span>
+              <span class="temp-badge">${escapeHtml(stripEmoji(r.temp) || 'Matcha')}</span>
             </div>
             <div class="card-body">
               <div class="card-index">No. ${entryNum}</div>
-              <h3 class="card-title">${r.name}</h3>
-              <div class="card-ratio">${r.matcha_ratio || 'Ceremonial Grade Matcha'}</div>
+              <h3 class="card-title">${escapeHtml(r.name)}</h3>
+              <div class="card-ratio">${escapeHtml(r.matcha_ratio || 'Ceremonial Grade Matcha')}</div>
               <div class="card-tags">
-                ${tagsArr.map(t => `<span class="mini-sticker">${t}</span>`).join('')}
+                ${tagsArr.map(t => `<span class="mini-sticker">${escapeHtml(t)}</span>`).join('')}
               </div>
-              ${r.syrup_name ? `<div class="syrup-indicator">${r.syrup_name}<span>Syrup</span></div>` : ''}
+              ${r.syrup_name ? `<div class="syrup-indicator">${escapeHtml(r.syrup_name)}<span>Syrup</span></div>` : ''}
             </div>
           </article>
         `;
@@ -1806,17 +2397,17 @@
           <article class="syrup-card">
             <div>
               <div class="card-index">Reduction No. ${num}</div>
-              <h3 class="card-title">${s.syrup_name}</h3>
-              <div class="syrup-card-yield">${s.yield_storage || 'Small-batch house reduction'}</div>
+              <h3 class="card-title">${escapeHtml(s.syrup_name)}</h3>
+              <div class="syrup-card-yield">${escapeHtml(s.yield_storage || 'Small-batch house reduction')}</div>
               <h4>Ingredients</h4>
-              <p>${s.ingredients || ''}</p>
+              ${renderFormattedList(s.ingredients, 'ul')}
               <h4>Method</h4>
-              <p>${s.steps || ''}</p>
+              ${renderFormattedList(s.steps, 'ol')}
             </div>
             ${pairedDrinks.length > 0 ? `
               <div class="syrup-paired-link">
                 <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--brass);">Used In:</span>
-                ${pairedDrinks.map(d => `<span class="mini-sticker">${d.name}</span>`).join('')}
+                ${pairedDrinks.map(d => `<span class="mini-sticker">${escapeHtml(d.name)}</span>`).join('')}
               </div>
             ` : ''}
           </article>
@@ -1824,6 +2415,227 @@
       }).join('');
     }
 
+    /* =========================================================
+       BELI-STYLE MATCHA POWDER RANKING ENGINE
+       ========================================================= */
+    function computeBeliScores(list) {
+      const tiers = {
+        loved: { min: 8.5, max: 9.9 },
+        liked: { min: 6.8, max: 8.4 },
+        meh:   { min: 4.5, max: 6.7 }
+      };
+      const grouped = { loved: [], liked: [], meh: [] };
+      list.forEach((item, globalIdx) => {
+        const t = tiers[item.tier] ? item.tier : "liked";
+        grouped[t].push({ item, globalIdx });
+      });
+
+      const scoreMap = new Map();
+      Object.keys(grouped).forEach(t => {
+        const arr = grouped[t];
+        const { min, max } = tiers[t];
+        arr.forEach((entry, idxInTier) => {
+          if (arr.length === 1) {
+            scoreMap.set(entry.globalIdx, ((min + max) / 2).toFixed(1));
+          } else {
+            const ratio = 1 - idxInTier / (arr.length - 1);
+            const val = min + ratio * (max - min);
+            scoreMap.set(entry.globalIdx, val.toFixed(1));
+          }
+        });
+      });
+      return scoreMap;
+    }
+
+    function setPowderTierFilter(tier) {
+      powderTierFilter = tier;
+      document.querySelectorAll('#powderTierTabs .tier-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tier === tier);
+      });
+      renderPowderRankings();
+    }
+
+    function renderPowderRankings() {
+      document.getElementById('tocPowderCount').textContent = rankedPowders.length;
+      const container = document.getElementById('powderRankingList');
+      if (!container) return;
+
+      const tierOrder = { loved: 0, liked: 1, meh: 2 };
+      rankedPowders.sort((a, b) => (tierOrder[a.tier] ?? 1) - (tierOrder[b.tier] ?? 1));
+
+      const scores = computeBeliScores(rankedPowders);
+      const tierLabels = { loved: "Loved It", liked: "Liked It", meh: "Not For Me" };
+
+      const visible = rankedPowders
+        .map((p, idx) => ({ p, idx, score: scores.get(idx) }))
+        .filter(row => powderTierFilter === "all" || row.p.tier === powderTierFilter);
+
+      if (visible.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:44px 16px; background:var(--surface); border:1px solid var(--border); border-radius:6px; color:var(--ink-sage); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px;">
+          No matcha powders ranked in this tier yet. Tap “+ Rank a Matcha” to log one.
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = visible.map(({ p, idx, score }) => {
+        const tierClass = p.tier || "liked";
+        return `
+          <article class="rank-card">
+            <div class="rank-medal tier-${tierClass}">
+              <span class="rank-score">${score}</span>
+              <span class="rank-pos">#${idx + 1}</span>
+            </div>
+
+            <div class="rank-main">
+              <div class="rank-meta-row">
+                <span class="rank-brand">${escapeHtml(p.brand || 'Tea House')}${p.origin ? ` &nbsp;•&nbsp; ${escapeHtml(p.origin)}` : ''}</span>
+                <span class="tier-pill ${tierClass}">${tierLabels[tierClass] || 'Liked It'}</span>
+              </div>
+              <h3 class="rank-title">${escapeHtml(p.name)}</h3>
+              <p class="rank-note">${escapeHtml(p.note || '')}</p>
+            </div>
+
+            <div class="rank-actions-col">
+              ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="link-btn">View Matcha ↗</a>` : ''}
+              <div class="nudge-group" title="Adjust rank order">
+                <button type="button" class="nudge-btn" onclick="movePowderRank(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="nudge-btn" onclick="movePowderRank(${idx}, 1)" ${idx === rankedPowders.length - 1 ? 'disabled' : ''}>↓</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function movePowderRank(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= rankedPowders.length) return;
+      rankedPowders[idx].tier = rankedPowders[target].tier;
+      const temp = rankedPowders[idx];
+      rankedPowders[idx] = rankedPowders[target];
+      rankedPowders[target] = temp;
+      savePowdersToLocal();
+      renderPowderRankings();
+      syncPowderOrderToSheet();
+    }
+
+    function openRankModal() {
+      document.getElementById('rankFormStep1').reset();
+      document.getElementById('rankFormStep1').style.display = 'block';
+      document.getElementById('rankDuelStep2').style.display = 'none';
+      document.getElementById('rankModalTitle').textContent = 'Rank a Matcha Tin';
+      selectInitialTier('loved');
+      document.getElementById('rankModal').classList.add('open');
+    }
+
+    function selectInitialTier(tier) {
+      selectedInitialTier = tier;
+      document.querySelectorAll('.tier-choice-btn').forEach(btn => {
+        btn.classList.remove('selected-loved', 'selected-liked', 'selected-meh');
+        if (btn.dataset.tier === tier) {
+          btn.classList.add(`selected-${tier}`);
+        }
+      });
+    }
+
+    function startBeliComparison(e) {
+      e.preventDefault();
+      pendingPowder = {
+        id: 'powder-' + Date.now(),
+        name: document.getElementById('pName').value.trim(),
+        brand: document.getElementById('pBrand').value.trim(),
+        origin: document.getElementById('pOrigin').value.trim(),
+        url: document.getElementById('pLink').value.trim(),
+        tier: selectedInitialTier,
+        note: document.getElementById('pNote').value.trim()
+      };
+
+      const tierOrder = { loved: 0, liked: 1, meh: 2 };
+      rankedPowders.sort((a, b) => (tierOrder[a.tier] ?? 1) - (tierOrder[b.tier] ?? 1));
+
+      let start = rankedPowders.findIndex(p => p.tier === selectedInitialTier);
+      if (start === -1) {
+        const insertAt = rankedPowders.findIndex(p => (tierOrder[p.tier] ?? 1) > tierOrder[selectedInitialTier]);
+        finishBeliPlacement(insertAt === -1 ? rankedPowders.length : insertAt);
+        return;
+      }
+
+      let end = start;
+      while (end + 1 < rankedPowders.length && rankedPowders[end + 1].tier === selectedInitialTier) {
+        end++;
+      }
+
+      duelLow = start;
+      duelHigh = end;
+      showNextDuel();
+    }
+
+    function showNextDuel() {
+      if (duelLow > duelHigh) {
+        finishBeliPlacement(duelLow);
+        return;
+      }
+      duelMidIndex = Math.floor((duelLow + duelHigh) / 2);
+      const opponent = rankedPowders[duelMidIndex];
+
+      document.getElementById('rankFormStep1').style.display = 'none';
+      document.getElementById('rankDuelStep2').style.display = 'block';
+      document.getElementById('rankModalTitle').textContent = 'Beli Head-to-Head';
+
+      document.getElementById('duelNewNameLabel').textContent = pendingPowder.name;
+      document.getElementById('duelNewBrand').textContent = pendingPowder.brand;
+      document.getElementById('duelNewName').textContent = pendingPowder.name;
+      document.getElementById('duelOldBrand').textContent = opponent.brand;
+      document.getElementById('duelOldName').textContent = opponent.name;
+    }
+
+    function resolveDuel(winner) {
+      if (winner === 'new') {
+        duelHigh = duelMidIndex - 1;
+      } else {
+        duelLow = duelMidIndex + 1;
+      }
+      showNextDuel();
+    }
+
+    async function finishBeliPlacement(insertIndex) {
+      if (!pendingPowder) return;
+      rankedPowders.splice(insertIndex, 0, pendingPowder);
+      savePowdersToLocal();
+      closeModal('rankModal');
+      switchChapter('rankings');
+      renderPowderRankings();
+      showToast(`Ranked #${insertIndex + 1}: ${pendingPowder.name}`);
+
+      syncPowderOrderToSheet(pendingPowder, insertIndex + 1);
+      pendingPowder = null;
+    }
+
+    async function syncPowderOrderToSheet(latestPowder = null, rankNum = null) {
+      try {
+        const scores = computeBeliScores(rankedPowders);
+        const fullLeaderboard = rankedPowders.map((p, i) => ({
+          ...p,
+          rank: i + 1,
+          score: scores.get(i)
+        }));
+        const formBody = new URLSearchParams();
+        formBody.append('payload', JSON.stringify({
+          type: 'powder',
+          powder: latestPowder ? { ...latestPowder, rank: rankNum, score: scores.get(rankNum - 1) } : null,
+          leaderboard: fullLeaderboard
+        }));
+        await fetch(API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formBody
+        });
+      } catch (err) {}
+    }
+
+    /* =========================================================
+       RECIPE MODAL & SUBMISSION
+       ========================================================= */
     function openRecipe(idx) {
       const r = window._currentFiltered[idx];
       if (!r) return;
@@ -1836,36 +2648,38 @@
       const tagsArr = (r.tags || '').split(',').map(t => stripEmoji(t)).filter(Boolean);
 
       document.getElementById('detailContent').innerHTML = `
-        ${r.photo_url ? `<img class="detail-hero" src="${r.photo_url}" alt="${r.name}" />` : ''}
-        <h2 class="detail-title">${r.name}</h2>
+        ${r.photo_url ? `<img class="detail-hero" src="${escapeHtml(r.photo_url)}" alt="${escapeHtml(r.name)}" />` : ''}
+        <h2 class="detail-title">${escapeHtml(r.name)}</h2>
         <div class="card-tags" style="margin-bottom:18px;">
-          ${tagsArr.map(t => `<span class="mini-sticker">${t}</span>`).join('')}
+          ${tagsArr.map(t => `<span class="mini-sticker">${escapeHtml(t)}</span>`).join('')}
         </div>
 
         <div class="detail-section">
           <h4>Proportion &amp; Temperature</h4>
-          <p class="detail-text">${r.matcha_ratio || '3g ceremonial matcha + 35ml warm water'}</p>
+          <p class="detail-text">${escapeHtml(r.matcha_ratio || '3g ceremonial matcha + 35ml warm water')}</p>
         </div>
 
         <div class="detail-section">
-          <h4>Composition</h4>
-          <p class="detail-text">${r.ingredients}</p>
+          <h4>Ingredients</h4>
+          ${renderFormattedList(r.ingredients, 'ul')}
         </div>
 
         <div class="detail-section">
-          <h4>Preparation</h4>
-          <p class="detail-text">${r.steps}</p>
+          <h4>Preparation Steps</h4>
+          ${renderFormattedList(r.steps, 'ol')}
         </div>
 
         ${r.syrup_name ? `
           <div class="syrup-box">
             <div class="syrup-box-eyebrow">House Syrup Monograph</div>
-            <h4>${r.syrup_name}</h4>
+            <h4>${escapeHtml(r.syrup_name)}</h4>
             ${syrup ? `
-              <div style="font-size:11.5px; font-weight:500; color:var(--ink-sage); margin-bottom:12px;">${syrup.yield_storage || ''}</div>
-              <p class="detail-text" style="margin-bottom:10px;"><strong>Ingredients</strong>\n${syrup.ingredients}</p>
-              <p class="detail-text"><strong>Method</strong>\n${syrup.steps}</p>
-            ` : `<p class="detail-text" style="color:var(--ink-sage);">Refer to Chapter II (Syrup Apothecary) for ${r.syrup_name}.</p>`}
+              <div style="font-size:11.5px; font-weight:500; color:var(--ink-sage); margin-bottom:10px;">${escapeHtml(syrup.yield_storage || '')}</div>
+              <div class="syrup-subhead">Ingredients</div>
+              ${renderFormattedList(syrup.ingredients, 'ul')}
+              <div class="syrup-subhead">Method</div>
+              ${renderFormattedList(syrup.steps, 'ol')}
+            ` : `<p class="detail-text" style="color:var(--ink-sage);">Refer to Chapter II (Syrup Apothecary) for ${escapeHtml(r.syrup_name)}.</p>`}
           </div>
         ` : ''}
       `;
@@ -1970,6 +2784,7 @@
     initTags();
     renderRecipes();
     renderSyrups();
+    renderPowderRankings();
     updateBookScrollMotion();
     loadFromSheet();
   </script>
