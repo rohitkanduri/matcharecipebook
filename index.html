@@ -825,53 +825,56 @@
       transform: translateY(-3px);
       box-shadow: 0 10px 24px rgba(46, 31, 22, 0.10);
     }
+    /* Watercolor Botanical & Ingredient Plate on Card Front */
     .card-img {
-      height: 180px;
+      height: 188px;
       width: 100%;
-      background: linear-gradient(145deg, #EADBC7 0%, #DFCCB3 100%);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(252, 249, 244, 0.94) 0%, rgba(242, 233, 219, 0.88) 65%, rgba(232, 220, 202, 0.96) 100%);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
+      padding: 12px;
     }
-    .card-img img {
+    .card-img::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(154, 100, 52, 0.22);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .card-watercolor-art {
+      width: 138px;
+      height: 138px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s var(--ease-editorial);
+      z-index: 1;
+    }
+    .card-watercolor-art svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform 0.6s var(--ease-editorial);
-    }
-    .card:hover .card-img img {
-      transform: scale(1.03);
-    }
-    .card-monogram {
-      text-align: center;
-      color: var(--ink-sage);
-    }
-    .card-monogram span {
+      overflow: visible;
       display: block;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-size: 30px;
-      color: var(--ink-deep);
-      opacity: 0.65;
     }
-    .card-monogram small {
-      font-size: 9.5px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-sage);
+    .card:hover .card-watercolor-art {
+      transform: scale(1.06) translateY(-2px);
     }
     .temp-badge {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--surface);
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      background: rgba(252, 249, 244, 0.92);
       border: 1px solid var(--border-strong);
       padding: 3px 9px;
       border-radius: 2px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -879,13 +882,14 @@
     }
     .social-badge {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
       background: var(--matcha-soft);
       border: 1px solid var(--matcha-mid);
       padding: 3px 8px;
       border-radius: 2px;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -2021,7 +2025,7 @@
 
         <div class="form-group">
           <label>Drink Title *</label>
-          <input type="text" id="socName" class="form-control" placeholder="e.g., Viral Banana Pudding Matcha Latte" required />
+          <input type="text" id="socName" class="form-control" placeholder="e.g., Honey Lavender Cloud Matcha" required />
         </div>
 
         <div class="form-group">
@@ -2070,11 +2074,11 @@
       <form id="recipeForm" onsubmit="submitRecipe(event)">
         <div class="form-group">
           <label>Drink Title *</label>
-          <input type="text" id="fName" class="form-control" placeholder="e.g., Roasted Kinako Maple Cloud" required />
+          <input type="text" id="fName" class="form-control" placeholder="e.g., Honey Lavender Matcha Latte" required />
         </div>
 
         <div class="form-group">
-          <label>Photograph (Optional)</label>
+          <label>Photograph (Optional — shown inside recipe sheet)</label>
           <input type="file" id="fPhoto" class="form-control" accept="image/*" />
         </div>
 
@@ -2310,6 +2314,345 @@
         };
         img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(plantSvg);
       } catch (e) {}
+    }
+
+    /* =========================================================
+       BOTANICAL WATERCOLOR VIGNETTE ENGINE FOR DRINK CARDS
+       Uses the exact #plant-watercolor filter & hand-drawn ink lines
+       ========================================================= */
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getRecipeWatercolorSVG(recipe) {
+      const text = `${recipe.name || ''} ${recipe.syrup_name || ''} ${recipe.tags || ''}`.toLowerCase();
+      const temp = (recipe.temp || '').toLowerCase();
+
+      // 1. Honey + Lavender (Honey pot with lavender sprigs sticking out)
+      if (text.includes('lavender') && text.includes('honey')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="96" r="56" fill="#E6D2B5" fill-opacity="0.34" />
+            <!-- Lavender stems & florets emerging from honey pot -->
+            <g class="plant-wash">
+              <ellipse cx="64" cy="48" rx="5.5" ry="12" transform="rotate(-24 64 48)" fill="#8B73B3" fill-opacity="0.82" />
+              <ellipse cx="59" cy="60" rx="5" ry="10" transform="rotate(-24 59 60)" fill="#755DA0" fill-opacity="0.78" />
+              <ellipse cx="86" cy="36" rx="5.5" ry="13" transform="rotate(-6 86 36)" fill="#967EC0" fill-opacity="0.84" />
+              <ellipse cx="87" cy="49" rx="5" ry="10" transform="rotate(-6 87 49)" fill="#7B62A6" fill-opacity="0.78" />
+              <ellipse cx="114" cy="46" rx="5.5" ry="12" transform="rotate(22 114 46)" fill="#8B73B3" fill-opacity="0.82" />
+              <ellipse cx="119" cy="58" rx="5" ry="10" transform="rotate(22 119 58)" fill="#6D5498" fill-opacity="0.78" />
+              <path d="M84,84 C74,74 63,68 54,66 C65,64 76,70 84,84 Z" fill="#6F8F5C" fill-opacity="0.75" />
+              <path d="M97,84 C107,74 118,68 127,66 C116,64 105,70 97,84 Z" fill="#5D7D4B" fill-opacity="0.75" />
+            </g>
+            <!-- Botanical stems -->
+            <path d="M83,88 C76,72 67,56 60,40" stroke="#4D683E" stroke-width="1.15" stroke-linecap="round" />
+            <path d="M90,86 C89,68 88,50 86,30" stroke="#4D683E" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M98,88 C105,72 113,56 120,39" stroke="#4D683E" stroke-width="1.15" stroke-linecap="round" />
+            <!-- Honey Pot Body & Rim -->
+            <path class="plant-wash" d="M62,88 C48,104 50,136 68,148 C82,153 98,153 112,148 C130,136 132,104 118,88 Z" fill="#D9983E" fill-opacity="0.82" />
+            <path class="plant-wash" d="M90,88 C104,90 124,104 122,130 C119,144 106,150 90,151 Z" fill="#B57122" fill-opacity="0.34" />
+            <!-- Golden Honey Drip on Rim -->
+            <path class="plant-wash" d="M60,84 C72,80 108,80 120,84 C122,90 114,93 108,92 C104,92 103,104 99,104 C95,104 95,91 89,91 C82,91 74,94 64,91 C59,90 58,86 60,84 Z" fill="#F2B84B" fill-opacity="0.90" />
+            <!-- Fine Ink Contours -->
+            <path d="M63,88 C49,104 51,135 69,147 C82,152 98,152 111,147 C129,135 131,104 117,88" stroke="#5E4634" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M61,84 C75,80 105,80 119,84 C121,89 114,92 108,91 C104,91 103,103 99,103 C95,103 95,90 89,90 C81,90 73,93 64,90 C59,89 59,85 61,84 Z" stroke="#5E4634" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+
+      // 2. Lavender (without honey)
+      if (text.includes('lavender')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="92" r="54" fill="#DDD2EA" fill-opacity="0.45" />
+            <g class="plant-wash">
+              <ellipse cx="66" cy="56" rx="6" ry="15" transform="rotate(-20 66 56)" fill="#8E75B8" fill-opacity="0.82" />
+              <ellipse cx="61" cy="72" rx="5.5" ry="12" transform="rotate(-20 61 72)" fill="#73599E" fill-opacity="0.78" />
+              <ellipse cx="90" cy="42" rx="6.5" ry="17" fill="#9A81C4" fill-opacity="0.85" />
+              <ellipse cx="90" cy="60" rx="5.5" ry="13" fill="#785EA3" fill-opacity="0.78" />
+              <ellipse cx="115" cy="56" rx="6" ry="15" transform="rotate(20 115 56)" fill="#8E75B8" fill-opacity="0.82" />
+              <ellipse cx="120" cy="72" rx="5.5" ry="12" transform="rotate(20 120 72)" fill="#6D5397" fill-opacity="0.78" />
+              <path d="M89,115 C70,111 54,99 47,84 C64,83 80,93 89,115 Z" fill="#6F8F5C" fill-opacity="0.75" />
+              <path d="M91,115 C110,111 126,99 133,84 C116,83 100,93 91,115 Z" fill="#587846" fill-opacity="0.78" />
+            </g>
+            <path d="M88,154 C84,122 74,84 62,48" stroke="#4D683E" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M90,156 C90,120 90,78 90,34" stroke="#4D683E" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M92,154 C96,122 106,84 118,48" stroke="#4D683E" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 3. Strawberry + Cloud (Strawberry sitting on a fluffy cloud)
+      if (text.includes('strawberry') && (text.includes('cloud') || text.includes('foam') || temp.includes('cloud'))) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="56" fill="#F2D8D5" fill-opacity="0.38" />
+            <!-- Ripe Ruby Strawberry Sitting Atop Cloud -->
+            <g class="plant-wash">
+              <path d="M90,42 C72,42 64,56 68,74 C72,90 83,102 90,105 C97,102 108,90 112,74 C116,56 108,42 90,42 Z" fill="#D45353" fill-opacity="0.86" />
+              <path d="M90,42 C104,43 114,56 111,74 C107,89 97,101 90,105 Z" fill="#A83539" fill-opacity="0.34" />
+              <!-- Leafy Strawberry Crown -->
+              <path d="M90,44 C78,36 69,39 67,46 C76,47 83,46 90,44 Z" fill="#5D824B" fill-opacity="0.88" />
+              <path d="M90,44 C102,36 111,39 113,46 C104,47 97,46 90,44 Z" fill="#4A6B3B" fill-opacity="0.88" />
+              <path d="M90,44 C86,33 90,27 93,27 C95,33 93,39 90,44 Z" fill="#6F945A" fill-opacity="0.90" />
+            </g>
+            <!-- Soft Whipped Cream Cloud Below -->
+            <g class="plant-wash">
+              <path d="M44,132 C34,132 28,124 31,115 C34,106 44,102 53,105 C58,94 72,90 84,96 C93,91 107,93 113,102 C123,99 135,103 139,112 C144,121 138,132 127,132 Z" fill="#EFE4D6" fill-opacity="0.95" />
+              <path d="M46,132 C72,135 108,135 130,131 C135,127 136,121 132,118 C110,124 68,125 44,121 Z" fill="#C9B69E" fill-opacity="0.45" />
+            </g>
+            <!-- Ink Outlines & Strawberry Seeds -->
+            <path d="M72,54 C66,64 68,80 78,94 M108,54 C114,64 112,80 102,94" stroke="#6E282A" stroke-width="1.05" stroke-linecap="round" />
+            <path d="M81,58 L81,60 M91,55 L91,57 M100,60 L100,62 M77,70 L77,72 M87,68 L87,70 M96,71 L96,73 M83,81 L83,83 M93,82 L93,84 M89,92 L89,94" stroke="#F7DFB9" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M43,132 C34,131 29,123 32,115 C35,107 44,103 53,106 C57,98 66,94 75,95 M106,96 C110,97 113,100 115,103 C124,100 135,104 139,112 C143,121 137,131 127,132" stroke="#7A624E" stroke-width="1.15" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 4. Strawberry (with optional balsamic/berry notes)
+      if (text.includes('strawberry') || text.includes('berry') || text.includes('raspberry')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="92" r="54" fill="#F2D8D5" fill-opacity="0.42" />
+            <g class="plant-wash">
+              <path d="M90,54 C66,54 55,74 61,99 C67,121 81,137 90,141 C99,137 113,121 119,99 C125,74 114,54 90,54 Z" fill="#D45353" fill-opacity="0.86" />
+              <path d="M90,54 C110,55 122,74 118,99 C112,120 99,136 90,141 Z" fill="#9E2F34" fill-opacity="0.34" />
+              <path d="M90,56 C74,45 61,49 58,59 C70,60 80,59 90,56 Z" fill="#5D824B" fill-opacity="0.88" />
+              <path d="M90,56 C106,45 119,49 122,59 C110,60 100,59 90,56 Z" fill="#4A6B3B" fill-opacity="0.88" />
+              <path d="M90,56 C85,40 90,32 94,32 C97,40 94,48 90,56 Z" fill="#6F945A" fill-opacity="0.90" />
+              <!-- Balsamic / Nectar Droplet -->
+              <path d="M126,114 C121,122 120,129 126,132 C132,129 131,122 126,114 Z" fill="#5E2934" fill-opacity="0.78" />
+            </g>
+            <path d="M90,54 C66,54 55,74 61,99 C67,121 81,137 90,141 C99,137 113,121 119,99 C125,74 114,54 90,54 Z" stroke="#6E282A" stroke-width="1.2" />
+            <path d="M77,74 L77,77 M90,71 L90,74 M103,75 L103,78 M72,89 L72,92 M84,87 L84,90 M97,88 L97,91 M108,91 L108,94 M78,104 L78,107 M90,103 L90,106 M101,105 L101,108 M85,119 L85,122 M95,119 L95,122 M90,130 L90,133" stroke="#F7DFB9" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 5. Black Sesame / Sesame Cream (Pile of black sesame seeds + cream swirl)
+      if (text.includes('sesame')) {
+        const seeds = [
+          [90,82,12],[78,86,-22],[102,87,28],[68,94,-15],[84,94,8],[96,95,-18],[112,95,20],
+          [58,104,-28],[73,103,14],[89,104,-8],[105,103,24],[121,105,-12],
+          [48,114,18],[64,113,-16],[80,114,12],[95,113,-24],[111,114,16],[129,115,-18],
+          [42,124,-10],[57,124,22],[72,125,-14],[88,124,6],[104,125,-16],[120,124,20],[136,125,-8],
+          [52,131,14],[68,131,-8],[84,132,18],[100,131,-12],[116,132,10],[128,131,-22]
+        ];
+        const seedSvg = seeds.map(([x, y, rot]) =>
+          `<ellipse cx="${x}" cy="${y}" rx="3.1" ry="1.8" transform="rotate(${rot} ${x} ${y})" fill="#2C2523" />`
+        ).join('');
+
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="96" r="56" fill="#DDD4C7" fill-opacity="0.45" />
+            <!-- Soft Cream Swirl Ribbon Behind Mound -->
+            <path class="plant-wash" d="M44,96 C54,72 80,62 106,68 C126,72 138,88 134,104 C126,88 106,80 86,82 C68,84 54,92 44,96 Z" fill="#EFE4D2" fill-opacity="0.95" />
+            <!-- Charcoal-Slate Watercolor Mound Base -->
+            <path class="plant-wash" d="M36,128 C48,104 68,78 90,78 C112,78 132,104 144,128 C124,135 56,135 36,128 Z" fill="#4A4340" fill-opacity="0.62" />
+            <path class="plant-wash" d="M90,78 C112,78 132,104 144,128 C124,133 106,134 90,133 Z" fill="#292321" fill-opacity="0.35" />
+            <!-- Individual Roasted Black Sesame Seeds -->
+            <g>${seedSvg}</g>
+            <!-- Fine Ink Mound Line -->
+            <path d="M35,128 C58,135 122,135 145,128" stroke="#5E4634" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M48,92 C58,72 82,63 106,68 C122,71 133,82 135,96" stroke="#8C735B" stroke-width="1" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 6. Maple / Pecan / Walnut / Nutty Cloud
+      if (text.includes('pecan') || text.includes('maple') || text.includes('walnut') || text.includes('hazelnut')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="56" fill="#EAD7BE" fill-opacity="0.42" />
+            <!-- Amber Maple Drop & Botanical Leaf -->
+            <g class="plant-wash">
+              <path d="M68,42 C60,54 58,64 68,69 C78,64 76,54 68,42 Z" fill="#C97B36" fill-opacity="0.86" />
+              <!-- Toasted Pecan Halves -->
+              <ellipse cx="96" cy="74" rx="18" ry="11" transform="rotate(-14 96 74)" fill="#8F5632" fill-opacity="0.86" />
+              <ellipse cx="114" cy="86" rx="15" ry="9.5" transform="rotate(18 114 86)" fill="#A3663E" fill-opacity="0.84" />
+            </g>
+            <!-- Pecan Ridges & Maple Ink -->
+            <path d="M81,78 C91,73 102,71 112,70 M83,82 C93,77 103,75 112,74" stroke="#4D2B16" stroke-width="1.05" stroke-linecap="round" />
+            <path d="M102,82 C110,84 118,87 126,90" stroke="#4D2B16" stroke-width="1" stroke-linecap="round" />
+            <!-- Whipped Cloud Base -->
+            <g class="plant-wash">
+              <path d="M42,130 C32,130 27,122 30,113 C33,104 43,100 52,103 C57,92 71,88 83,94 C92,89 106,91 112,100 C122,97 134,101 138,110 C143,119 137,130 126,130 Z" fill="#EFE4D6" fill-opacity="0.95" />
+            </g>
+            <path d="M42,130 C32,130 27,122 30,113 C33,104 43,100 52,103 C57,92 71,88 83,94 C92,89 106,91 112,100 C122,97 134,101 138,110 C143,119 137,130 126,130 Z" stroke="#7A624E" stroke-width="1.15" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+
+      // 7. Yuzu / Lemon / Citrus / Ginger / Fizz
+      if (text.includes('yuzu') || text.includes('lemon') || text.includes('citrus') || text.includes('orange') || text.includes('ginger') || temp.includes('fizzy')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="56" fill="#F2E4C4" fill-opacity="0.45" />
+            <!-- Citrus Leaf & Ginger Slice Behind -->
+            <g class="plant-wash">
+              <path d="M68,66 C52,52 46,36 52,26 C64,32 72,48 68,66 Z" fill="#638752" fill-opacity="0.82" />
+              <ellipse cx="116" cy="68" rx="18" ry="13" transform="rotate(24 116 68)" fill="#E3C78B" fill-opacity="0.84" />
+              <!-- Halved Yuzu / Citrus Wheel -->
+              <circle cx="84" cy="98" r="34" fill="#E8B948" fill-opacity="0.88" />
+              <circle cx="84" cy="98" r="28" fill="#FAF0D4" fill-opacity="0.90" />
+              <circle cx="84" cy="98" r="23" fill="#F3CE68" fill-opacity="0.72" />
+            </g>
+            <!-- Citrus Segments & Fizz Bubbles -->
+            <circle cx="84" cy="98" r="28" stroke="#8C6226" stroke-width="1.1" />
+            <path d="M84,71 L84,125 M57,98 L111,98 M65,79 L103,117 M103,79 L65,117" stroke="#FAF0D4" stroke-width="2" />
+            <path d="M68,66 C60,51 55,39 53,29" stroke="#3B5D30" stroke-width="1" stroke-linecap="round" />
+            <!-- Effervescent Sparkling Bubbles -->
+            <circle cx="128" cy="44" r="4.5" stroke="#8C6226" stroke-width="1" fill="#FCF9F4" fill-opacity="0.7" />
+            <circle cx="138" cy="56" r="3" stroke="#8C6226" stroke-width="0.9" fill="#FCF9F4" fill-opacity="0.7" />
+            <circle cx="122" cy="31" r="2.5" stroke="#8C6226" stroke-width="0.9" />
+            <circle cx="48" cy="124" r="3.5" stroke="#8C6226" stroke-width="0.9" />
+          </svg>
+        `;
+      }
+
+      // 8. Rose / Cardamom / Pistachio / Floral
+      if (text.includes('rose') || text.includes('cardamom') || text.includes('pistachio') || text.includes('floral')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="92" r="56" fill="#EEDAD6" fill-opacity="0.45" />
+            <!-- Rose Leaves & Cardamom Pods -->
+            <g class="plant-wash">
+              <path d="M68,108 C48,106 34,94 30,80 C46,78 62,88 68,108 Z" fill="#5D824B" fill-opacity="0.82" />
+              <path d="M112,106 C132,104 146,92 150,78 C134,76 118,86 112,106 Z" fill="#4A6B3B" fill-opacity="0.82" />
+              <!-- Rose Petals -->
+              <circle cx="90" cy="82" r="28" fill="#D98B8B" fill-opacity="0.78" />
+              <circle cx="84" cy="78" r="20" fill="#C96F73" fill-opacity="0.65" />
+              <circle cx="95" cy="84" r="18" fill="#E39E9E" fill-opacity="0.70" />
+              <!-- Green Cardamom Pods & Pistachio at Base -->
+              <ellipse cx="74" cy="128" rx="9" ry="5" transform="rotate(-24 74 128)" fill="#84A368" fill-opacity="0.90" />
+              <ellipse cx="106" cy="128" rx="9" ry="5" transform="rotate(22 106 128)" fill="#76965A" fill-opacity="0.90" />
+            </g>
+            <!-- Delicate Rose Spiral Ink & Stem -->
+            <path d="M90,110 L90,148" stroke="#4A6B3B" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M90,82 C93,78 97,81 95,86 C92,91 83,89 83,82 C83,73 95,70 101,78 C107,87 98,99 86,98 C73,97 68,82 76,71" stroke="#7D3B40" stroke-width="1.15" stroke-linecap="round" />
+            <ellipse cx="74" cy="128" rx="9" ry="5" transform="rotate(-24 74 128)" stroke="#4A6B3B" stroke-width="1" />
+            <ellipse cx="106" cy="128" rx="9" ry="5" transform="rotate(22 106 128)" stroke="#4A6B3B" stroke-width="1" />
+          </svg>
+        `;
+      }
+
+      // 9. Banana
+      if (text.includes('banana')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="54" fill="#F2E6C2" fill-opacity="0.46" />
+            <g class="plant-wash">
+              <path d="M52,114 C72,126 108,118 128,84 C132,76 130,66 124,64 C114,88 86,102 52,104 C46,105 46,111 52,114 Z" fill="#E8C558" fill-opacity="0.88" />
+              <path d="M62,124 C84,132 116,120 132,88 C122,106 94,118 62,124 Z" fill="#C99E34" fill-opacity="0.45" />
+            </g>
+            <path d="M50,112 C72,126 108,118 128,82 C131,75 129,66 124,64 C114,88 86,102 50,104 Z" stroke="#6E5423" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M124,64 L127,58" stroke="#5E4634" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 10. Mango / Peach / Apricot
+      if (text.includes('mango') || text.includes('peach') || text.includes('apricot')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="54" fill="#F5DFC6" fill-opacity="0.46" />
+            <g class="plant-wash">
+              <path d="M90,56 C66,56 54,76 58,98 C62,120 78,134 90,136 C102,134 118,120 122,98 C126,76 114,56 90,56 Z" fill="#E8924F" fill-opacity="0.84" />
+              <path d="M90,56 C108,58 124,76 120,98 C116,118 102,133 90,136 Z" fill="#D45B4A" fill-opacity="0.42" />
+              <path d="M91,56 C104,44 120,42 130,48 C118,56 104,58 91,56 Z" fill="#5D824B" fill-opacity="0.86" />
+            </g>
+            <path d="M90,56 C66,56 54,76 58,98 C62,120 78,134 90,136 C102,134 118,120 122,98 C126,76 114,56 90,56 Z" stroke="#7A4226" stroke-width="1.15" />
+            <path d="M90,56 C86,74 86,108 90,135" stroke="#7A4226" stroke-width="1" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 11. Blueberry / Ube / Taro / Blackberry
+      if (text.includes('blueberry') || text.includes('ube') || text.includes('taro') || text.includes('blackberry')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="54" fill="#DCD6EB" fill-opacity="0.46" />
+            <g class="plant-wash">
+              <path d="M88,82 C70,68 54,68 44,76 C56,84 72,86 88,82 Z" fill="#5D824B" fill-opacity="0.82" />
+              <path d="M94,82 C112,68 128,68 138,76 C126,84 110,86 94,82 Z" fill="#4A6B3B" fill-opacity="0.82" />
+              <circle cx="76" cy="98" r="18" fill="#63699C" fill-opacity="0.86" />
+              <circle cx="106" cy="102" r="16" fill="#7868A6" fill-opacity="0.84" />
+              <circle cx="90" cy="120" r="17" fill="#525787" fill-opacity="0.88" />
+            </g>
+            <circle cx="76" cy="98" r="18" stroke="#3B3E63" stroke-width="1.1" />
+            <circle cx="106" cy="102" r="16" stroke="#3B3E63" stroke-width="1.1" />
+            <circle cx="90" cy="120" r="17" stroke="#3B3E63" stroke-width="1.1" />
+            <path d="M72,84 L76,87 L80,84 M102,89 L106,92 L110,89" stroke="#3B3E63" stroke-width="1.1" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 12. Coconut / Vanilla / Oat / Milk Cloud
+      if (text.includes('coconut') || text.includes('vanilla') || text.includes('cloud') || temp.includes('cloud')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="54" fill="#E8DEC8" fill-opacity="0.44" />
+            <!-- Vanilla Bean Pods & Matcha Leaf Behind Cloud -->
+            <g class="plant-wash">
+              <path d="M72,94 C60,72 58,48 66,34 C74,50 76,72 72,94 Z" fill="#5D824B" fill-opacity="0.82" />
+            </g>
+            <path d="M84,96 C92,72 104,50 118,36" stroke="#4A3528" stroke-width="3" stroke-linecap="round" />
+            <path d="M92,98 C102,78 114,60 128,48" stroke="#5E4634" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Soft Whipped Cloud -->
+            <g class="plant-wash">
+              <path d="M42,130 C32,130 27,122 30,113 C33,104 43,100 52,103 C57,92 71,88 83,94 C92,89 106,91 112,100 C122,97 134,101 138,110 C143,119 137,130 126,130 Z" fill="#EFE4D6" fill-opacity="0.96" />
+            </g>
+            <path d="M42,130 C32,130 27,122 30,113 C33,104 43,100 52,103 C57,92 71,88 83,94 C92,89 106,91 112,100 C122,97 134,101 138,110 C143,119 137,130 126,130 Z" stroke="#7A624E" stroke-width="1.15" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+
+      // 13. Brown Sugar / Caramel / Cinnamon / Chai / Biscoff / Tiramisu / Cocoa
+      if (text.includes('sugar') || text.includes('caramel') || text.includes('cinnamon') || text.includes('chai') || text.includes('tiramisu') || text.includes('chocolate') || text.includes('cocoa') || text.includes('biscoff')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="54" fill="#E8D3BA" fill-opacity="0.46" />
+            <!-- Cinnamon Stick & Caramel Swirl -->
+            <g class="plant-wash">
+              <rect x="64" y="42" width="12" height="84" rx="5" transform="rotate(-24 64 42)" fill="#8F5632" fill-opacity="0.86" />
+              <path d="M56,118 C68,94 94,84 118,92 C132,97 138,112 132,124 C118,132 72,132 56,118 Z" fill="#C47E3B" fill-opacity="0.82" />
+            </g>
+            <rect x="64" y="42" width="12" height="84" rx="5" transform="rotate(-24 64 42)" stroke="#5E361E" stroke-width="1.1" />
+            <path d="M62,116 C74,98 96,90 116,96 C126,100 130,110 124,118 C112,124 82,124 76,114 C72,107 82,102 92,104" stroke="#5E361E" stroke-width="1.15" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 14. Default Botanical Camellia & Matcha Whisk Vignette (Uniquely angled per drink title)
+      const seed = hashString(recipe.name || 'matcha');
+      const tilt = (seed % 24) - 12;
+      const hasBlossom = seed % 2 === 0;
+      return `
+        <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle class="plant-wash" cx="90" cy="92" r="54" fill="url(#plant-halo)" />
+          <g transform="rotate(${tilt} 90 92)">
+            <path class="plant-wash" fill="url(#leaf-wash-ceremonial)" d="M88,122 C65,121 42,109 30,90 C49,85 73,92 89,111 Z" />
+            <path class="plant-wash" fill="url(#leaf-wash-ceremonial)" d="M92,108 C114,107 138,94 150,75 C130,70 106,78 91,97 Z" />
+            <path class="plant-wash" fill="url(#leaf-wash-young)" d="M90,86 C69,82 50,67 42,46 C62,44 81,55 91,76 Z" />
+            <path class="plant-wash" fill="url(#leaf-wash-young)" d="M91,72 C111,68 129,54 136,34 C116,33 98,44 90,64 Z" />
+            ${hasBlossom
+              ? `<circle class="plant-wash" cx="91" cy="40" r="14" fill="#E8C9B8" fill-opacity="0.82" />
+                 <circle cx="91" cy="40" r="4" fill="#C49245" />`
+              : `<path class="plant-wash" fill="url(#leaf-wash-young)" d="M90,54 C84,39 85,22 92,12 C98,23 98,39 92,54 Z" />`
+            }
+            <path d="M89,154 C91,128 90,90 91,52" stroke="#5E4634" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M89,120 C70,113 50,102 33,91" stroke="#364E2C" stroke-width="0.95" stroke-linecap="round" />
+            <path d="M91,106 C110,98 130,87 147,77" stroke="#364E2C" stroke-width="0.95" stroke-linecap="round" />
+            <path d="M90,84 C73,74 56,61 44,48" stroke="#3B5D30" stroke-width="0.85" stroke-linecap="round" />
+            <path d="M91,70 C107,60 123,48 134,36" stroke="#3B5D30" stroke-width="0.85" stroke-linecap="round" />
+          </g>
+        </svg>
+      `;
     }
 
     const TAG_GROUPS = {
@@ -2549,7 +2892,6 @@
       return `<${tag} class="editorial-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</${tag}>`;
     }
 
-    /* Extract any social link stored on a recipe record */
     function extractRecipeSourceUrl(r) {
       if (r.source_url && /^https?:\/\//i.test(r.source_url.trim())) {
         return r.source_url.trim();
@@ -2661,7 +3003,7 @@
       });
 
       renderPillRow('socialFormTagSelector', allTagList, socialSelectedTags, (tag) => {
-        if (tag === "From Social Media") return; // Always stays tagged From Social Media
+        if (tag === "From Social Media") return;
         if (socialSelectedTags.has(tag)) socialSelectedTags.delete(tag);
         else socialSelectedTags.add(tag);
         initTags();
@@ -2759,17 +3101,19 @@
         const tagsArr = (r.tags || '').split(',').map(t => stripEmoji(t)).filter(Boolean);
         const isSocial = tagsArr.some(t => t.toLowerCase() === 'from social media') || Boolean(extractRecipeSourceUrl(r));
         const entryNum = String(idx + 1).padStart(2, '0');
+        const watercolorIllustration = getRecipeWatercolorSVG(r);
+
         return `
           <article class="card" onclick="openRecipe(${idx})">
             <div class="card-img">
               ${isSocial ? `<span class="social-badge">From Social Media</span>` : ''}
-              ${r.photo_url
-                ? `<img src="${r.photo_url}" alt="${escapeHtml(r.name)}" loading="lazy" />`
-                : `<div class="card-monogram"><span>Matcha</span><small>Folio No. ${entryNum}</small></div>`}
+              <div class="card-watercolor-art" aria-hidden="true">
+                ${watercolorIllustration}
+              </div>
               <span class="temp-badge">${escapeHtml(stripEmoji(r.temp) || 'Matcha')}</span>
             </div>
             <div class="card-body">
-              <div class="card-index">No. ${entryNum}</div>
+              <div class="card-index">Plate No. ${entryNum}</div>
               <h3 class="card-title">${escapeHtml(r.name)}</h3>
               <div class="card-ratio">${escapeHtml(r.matcha_ratio || 'Ceremonial Grade Matcha')}</div>
               <div class="card-tags">
@@ -2858,7 +3202,6 @@
       banner.style.display = 'block';
       banner.textContent = `Detected ${platform.name} • Will be saved and tagged “From Social Media”.`;
 
-      // Auto-guess creator handle from TikTok/Instagram profile URLs if title is still empty
       const titleInput = document.getElementById('socName');
       if (!titleInput.value.trim()) {
         const handleMatch = urlVal.match(/tiktok\.com\/@([^/?#]+)/i) || urlVal.match(/instagram\.com\/(?!reel|p|tv|stories)([^/?#]+)/i);
@@ -2944,7 +3287,7 @@
       const stepLines = [];
 
       lines.forEach(line => {
-        if (/^#/.test(line)) return; // Skip hashtag-only lines
+        if (/^#/.test(line)) return;
         if (/^\d+[\.\)]\s+/.test(line) || /^(whisk|pour|mix|stir|froth|add|top|combine|simmer|blend)/i.test(line)) {
           stepLines.push(line);
         } else if (/^[\-\•\*]/.test(line) || /\b(\d+\s*(g|ml|oz|tbsp|tsp|cup|cups)|matcha|milk|syrup|honey|ice|water|cream)\b/i.test(line)) {
@@ -2995,7 +3338,6 @@
           source_url: urlVal
         };
 
-        // Immediately add to local archive & UI so it appears instantaneously
         saveCachedSocialRecipe(newEntry);
         allRecipes = [newEntry, ...allRecipes];
         closeModal('socialModal');
@@ -3003,7 +3345,6 @@
         renderRecipes();
         showToast("Saved & Tagged: From Social Media");
 
-        // Sync to Google Sheet in the background
         const payload = {
           type: 'recipe',
           name: newEntry.name,
@@ -3270,7 +3611,6 @@
       const sourceUrl = extractRecipeSourceUrl(r);
       const platform = sourceUrl ? detectSocialPlatform(sourceUrl) : null;
 
-      // Strip raw "Original Post: https://..." line from step bullets so the clean button handles it
       const cleanedSteps = String(r.steps || '')
         .split(/\r?\n+/)
         .filter(line => !/^\d*[\.\)]?\s*Original Post:\s*https?:\/\//i.test(line.trim()))
