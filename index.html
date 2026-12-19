@@ -229,16 +229,20 @@
     .syrup-indicator span { color: var(--matcha-deep); background: var(--matcha-soft); padding: 2px 6px; border-radius: 2px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
 
     .syrup-grid, .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    @media (min-width: 680px) { .syrup-grid, .guide-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); } }
-    .syrup-card, .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    @media (min-width: 680px) { .syrup-grid, .guide-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); } }
+    .syrup-card, .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .syrup-meta { font-size: 12px; color: var(--ink-sage); }
+    .syrup-pairings { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--matcha-deep); font-weight: 500; }
 
     .ranking-list { display: flex; flex-direction: column; gap: 14px; }
-    .rank-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
-    .rank-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: var(--ink-deep); margin: 0 0 4px; }
-    .rank-note { margin: 0; font-size: 13.5px; color: var(--ink-body); }
+    .rank-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+    .rank-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .rank-score { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-style: italic; font-weight: 600; color: var(--matcha-deep); white-space: nowrap; }
+    .rank-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 600; color: var(--ink-deep); margin: 0; }
+    .rank-note { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-body); }
 
-    .editorial-list { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.65; color: var(--ink-body); }
-    .editorial-list li { margin-bottom: 6px; }
+    .editorial-list { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.6; color: var(--ink-body); }
+    .editorial-list li { margin-bottom: 4px; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(46, 31, 22, 0.48); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
     .modal-backdrop.open { display: flex; }
@@ -409,6 +413,7 @@
           <div>
             <div class="chapter-kicker">Chapter II &nbsp;•&nbsp; House Reductions</div>
             <h2 class="chapter-title">Syrup <em>Apothecary</em></h2>
+            <p class="chapter-subtitle">Small-batch reductions, infusions, and compotes for lattes and foams.</p>
           </div>
         </div>
         <div id="syrupGrid" class="syrup-grid"></div>
@@ -419,6 +424,7 @@
           <div>
             <div class="chapter-kicker">Chapter III &nbsp;•&nbsp; Personal Tea Leaderboard</div>
             <h2 class="chapter-title">Matcha <em>Rankings</em></h2>
+            <p class="chapter-subtitle">Tasting scores, cultivar notes, and best-use pairings across tins.</p>
           </div>
         </div>
         <div id="powderRankingList" class="ranking-list"></div>
@@ -511,11 +517,65 @@
       { name: "Cookie Butter Matcha Latte", tags: "Fall, Winter, Iced, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g matcha + 35ml water", ingredients: "• 3.5g matcha\n• 1 tbsp cookie butter\n• 140ml milk\n• Ice", steps: "1. Swirl cookie butter into glass.\n2. Pour milk and ice.\n3. Top with whisked matcha.", syrup_name: "Speculoos Reduction", photo_url: "" },
       { name: "Lavender Honey Matcha", tags: "Spring, Iced, Herbal, Sweet", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 3g matcha\n• 15ml lavender honey syrup\n• 140ml milk", steps: "1. Whisk matcha.\n2. Stir syrup into milk.\n3. Combine over ice.", syrup_name: "Lavender Honey Syrup", photo_url: "" },
       { name: "Strawberry Cloud Matcha", tags: "Spring, Summer, Iced, Cloud / Foam, Fruity", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• Strawberry purée\n• 120ml milk\n• 3g matcha", steps: "1. Spoon purée at base.\n2. Add ice and milk.\n3. Float matcha.", syrup_name: "Strawberry Compote", photo_url: "" },
-      { name: "Black Sesame Latte", tags: "Fall, Winter, Hot, Nutty, Umami", temp: "Hot", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml steamed milk\n• 3g matcha", steps: "1. Whisk sesame with warm milk.\n2. Fold in whisked matcha.", syrup_name: "Black Sesame Syrup", photo_url: "" },
-      { name: "Yuzu Matcha Fizz", tags: "Summer, Fizzy, Tangy, Fruity", temp: "Fizzy", matcha_ratio: "2.5g matcha + 30ml water", ingredients: "• 15ml yuzu juice\n• Sparkling water\n• 2.5g matcha", steps: "1. Add yuzu and ice.\n2. Top with sparkling water.\n3. Float matcha.", syrup_name: "Yuzu Honey", photo_url: "" }
+      { name: "Black Sesame Latte", tags: "Fall, Winter, Hot, Nutty, Umami", temp: "Hot", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml steamed milk\n• 3g matcha", steps: "1. Whisk sesame with warm milk.\n2. Fold in whisked matcha.", syrup_name: "Ginger-Cardamom-Cinnamon Syrup", photo_url: "" },
+      { name: "Yuzu Matcha Fizz", tags: "Summer, Fizzy, Tangy, Fruity", temp: "Fizzy", matcha_ratio: "2.5g matcha + 30ml water", ingredients: "• 15ml yuzu juice\n• Sparkling water\n• 2.5g matcha", steps: "1. Add yuzu and ice.\n2. Top with sparkling water.\n3. Float matcha.", syrup_name: "Blackberry Reduction", photo_url: "" }
+    ];
+
+    const STARTER_SYRUPS = [
+      {
+        name: "Ginger-Cardamom-Cinnamon Syrup",
+        ratio: "1:1 sugar-to-water warm spice reduction",
+        yield_note: "Keeps ~3 weeks refrigerated",
+        ingredients: "• 1 cup water\n• 1 cup demerara or granulated sugar\n• 6–8 slices fresh ginger\n• 5 green cardamom pods, lightly crushed\n• 1 cinnamon stick",
+        steps: "1. Simmer water, ginger, cardamom, and cinnamon for 10 min.\n2. Dissolve sugar over low heat.\n3. Steep off heat 15 min, strain, and bottle."
+      },
+      {
+        name: "Blackberry Reduction",
+        ratio: "2 parts berries : 1 part sugar : 1 part water",
+        yield_note: "Great swirled into cold foam or fizzy bases",
+        ingredients: "• 2 cups fresh or frozen blackberries\n• 1 cup sugar\n• 1 cup water\n• Squeeze of lemon juice",
+        steps: "1. Simmer blackberries, sugar, and water until jammy (12–15 min).\n2. Mash gently and fine-strain.\n3. Finish with lemon and chill."
+      },
+      {
+        name: "Maple Pecan Syrup",
+        ratio: "2:1 toasted nut infusion",
+        yield_note: "Pairs with cold foam clouds",
+        ingredients: "• 3/4 cup pure maple syrup\n• 1/4 cup water\n• 1/2 cup toasted pecans\n• Pinch of flaky salt",
+        steps: "1. Toast pecans dry until fragrant.\n2. Warm with maple and water for 5 min.\n3. Cool and strain."
+      },
+      {
+        name: "Lavender Honey Syrup",
+        ratio: "1:1 floral honey base",
+        yield_note: "Keep steep under 5 min to avoid soapiness",
+        ingredients: "• 1/2 cup wildflower honey\n• 1/2 cup water\n• 1.5 tsp culinary lavender buds",
+        steps: "1. Warm water and lavender off boil for 4 min.\n2. Strain and whisk in honey until smooth."
+      },
+      {
+        name: "Strawberry Compote",
+        ratio: "Spoonable fruit reduction",
+        yield_note: "Layer at bottom of iced glasses",
+        ingredients: "• 1.5 cups diced strawberries\n• 1/3 cup sugar\n• 1 tbsp lemon juice",
+        steps: "1. Simmer until berries break down and thicken.\n2. Cool completely before layering."
+      },
+      {
+        name: "Speculoos Reduction",
+        ratio: "Melted cookie-butter glaze",
+        yield_note: "Thin with warm milk before pouring",
+        ingredients: "• 1/2 cup cookie butter\n• 3 tbsp brown sugar\n• 1/3 cup water or oat milk",
+        steps: "1. Whisk over low heat until glossy and pourable.\n2. Store in a squeeze bottle."
+      }
+    ];
+
+    const STARTER_POWDERS = [
+      { name: "Uji Ceremonial Lot", brand: "Kyoto Reserve", score: "9.6 / 10", best_for: "Usucha & Iced Lattes", note: "Sweet umami finish, vivid jade color, minimal astringency." },
+      { name: "First-Harvest Samidori", brand: "House Tin", score: "9.2 / 10", best_for: "Cold Foam Clouds", note: "Creamy pistachio aroma that holds up against sweet reductions." },
+      { name: "Daily Whisk Tin", brand: "House Rotation", score: "8.8 / 10", best_for: "Spiced & Citrus Lattes", note: "Balanced in oat milk and sparkling yuzu without getting lost." },
+      { name: "Roasted Houjicha Blend", brand: "Evening Pantry", score: "8.5 / 10", best_for: "Hot Evening Cups", note: "Toasted cacao and warm wood notes; low caffeine." }
     ];
 
     let allRecipes = [...STARTER_RECIPES];
+    let allSyrups = [...STARTER_SYRUPS];
+    let allPowders = [...STARTER_POWDERS];
     let activeTags = new Set();
     let formSelectedTags = new Set();
     let activeDetailRecipe = null;
@@ -576,13 +636,13 @@
 
     function getWatercolorPalette(recipe) {
       const hay = `${recipe.name || ''} ${recipe.tags || ''} ${recipe.syrup_name || ''}`.toLowerCase();
-      if (hay.includes('strawberry') || hay.includes('hibiscus') || hay.includes('rose')) {
+      if (hay.includes('strawberry') || hay.includes('blackberry') || hay.includes('hibiscus') || hay.includes('rose')) {
         return { top: [247, 138, 178], bottom: [248, 194, 176], rim: [232, 108, 154] };
       }
       if (hay.includes('yuzu') || hay.includes('citrus') || hay.includes('tangy')) {
         return { top: [246, 204, 104], bottom: [244, 162, 128], rim: [224, 174, 72] };
       }
-      if (hay.includes('maple') || hay.includes('pecan') || hay.includes('cookie') || hay.includes('sesame') || hay.includes('nutty')) {
+      if (hay.includes('maple') || hay.includes('pecan') || hay.includes('cookie') || hay.includes('sesame') || hay.includes('nutty') || hay.includes('ginger')) {
         return { top: [216, 166, 134], bottom: [238, 204, 172], rim: [176, 122, 92] };
       }
       if (hay.includes('lavender') || hay.includes('herbal')) {
@@ -843,28 +903,35 @@
     }
 
     function renderSyrups() {
-      const syrups = allRecipes.filter(r => r.syrup_name);
-      document.getElementById('tocSyrupCount').textContent = syrups.length;
-      document.getElementById('syrupGrid').innerHTML = syrups.map(r => `
-        <article class="syrup-card">
-          <div class="card-index">Paired Reduction</div>
-          <h3 class="card-title">${escapeHtml(r.syrup_name)}</h3>
-          <p class="card-ratio">Used in ${escapeHtml(r.name)}</p>
-        </article>
-      `).join('');
+      document.getElementById('tocSyrupCount').textContent = allSyrups.length;
+      document.getElementById('syrupGrid').innerHTML = allSyrups.map((s, idx) => {
+        const pairings = allRecipes
+          .filter(r => (r.syrup_name || '').toLowerCase().trim() === (s.name || '').toLowerCase().trim())
+          .map(r => r.name);
+        return `
+          <article class="syrup-card">
+            <div class="card-index">Reduction No. ${String(idx + 1).padStart(2, '0')}</div>
+            <h3 class="card-title">${escapeHtml(s.name)}</h3>
+            <div class="syrup-meta">${escapeHtml([s.ratio, s.yield_note].filter(Boolean).join(' • '))}</div>
+            ${s.ingredients ? `<div><div class="tag-group-label">Ingredients</div>${renderList(s.ingredients, 'ul')}</div>` : ''}
+            ${s.steps ? `<div><div class="tag-group-label">Method</div>${renderList(s.steps, 'ol')}</div>` : ''}
+            <div class="syrup-pairings">${pairings.length ? `Pairs with: ${escapeHtml(pairings.join(', '))}` : 'House pantry syrup'}</div>
+          </article>
+        `;
+      }).join('');
     }
 
     function renderRankings() {
-      const items = [
-        { name: 'Uji Ceremonial Lot', brand: 'Kyoto Reserve', note: 'Sweet umami finish, low astringency.' },
-        { name: 'Daily Whisk Tin', brand: 'House Rotation', note: 'Balanced in milk and cold foam.' }
-      ];
-      document.getElementById('tocPowderCount').textContent = items.length;
-      document.getElementById('powderRankingList').innerHTML = items.map((p, i) => `
+      document.getElementById('tocPowderCount').textContent = allPowders.length;
+      document.getElementById('powderRankingList').innerHTML = allPowders.map((p, i) => `
         <article class="rank-card">
-          <div class="card-index">#${i + 1} • ${escapeHtml(p.brand)}</div>
+          <div class="rank-top">
+            <span class="card-index">#${i + 1} • ${escapeHtml(p.brand || 'Reserve')}</span>
+            <span class="rank-score">${escapeHtml(p.score || '')}</span>
+          </div>
           <h3 class="rank-title">${escapeHtml(p.name)}</h3>
-          <p class="rank-note">${escapeHtml(p.note)}</p>
+          ${p.best_for ? `<div class="card-ratio" style="margin-bottom:0;">Best for: ${escapeHtml(p.best_for)}</div>` : ''}
+          <p class="rank-note">${escapeHtml(p.note || '')}</p>
         </article>
       `).join('');
     }
@@ -962,6 +1029,7 @@
           im.src = artUrl;
         });
 
+        let y;
         if (customPhoto) {
           const px = 140, py = 172, pw = W - 280, ph = 290;
           ctx.save();
@@ -973,7 +1041,7 @@
           ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 2.5;
           ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 16); ctx.stroke();
           ctx.fillStyle = '#2E1F16'; ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
-          var y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 535, W - 180, 66, 2);
+          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 535, W - 180, 66, 2);
         } else {
           ctx.save();
           ctx.beginPath();
@@ -984,7 +1052,7 @@
           ctx.strokeStyle = '#D9C9B4'; ctx.lineWidth = 2.5;
           ctx.beginPath(); ctx.arc(W / 2, 265, 86, 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = '#2E1F16'; ctx.font = '600 58px "Cormorant Garamond", Georgia, serif';
-          var y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 68, 2);
+          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 68, 2);
         }
 
         ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
@@ -1054,6 +1122,13 @@
       fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
     }
 
+    function mergeByName(baseList, incomingList) {
+      if (!Array.isArray(incomingList) || !incomingList.length) return baseList;
+      const seen = new Set(incomingList.map(x => String(x?.name || '').toLowerCase().trim()).filter(Boolean));
+      const kept = baseList.filter(x => !seen.has(String(x?.name || '').toLowerCase().trim()));
+      return [...incomingList, ...kept];
+    }
+
     async function loadFromSheet() {
       const statusEl = document.getElementById('syncStatus');
       try {
@@ -1061,9 +1136,15 @@
         const data = await res.json();
         if (data.recipes && data.recipes.length) {
           const sheetRecipes = data.recipes.reverse();
-          const names = new Set(sheetRecipes.map(r => (r.name || '').toLowerCase().trim()));
-          const localOnly = allRecipes.filter(r => !names.has((r.name || '').toLowerCase().trim()));
-          allRecipes = [...localOnly, ...sheetRecipes];
+          allRecipes = mergeByName(allRecipes, sheetRecipes);
+        }
+        if (data.syrups && data.syrups.length) {
+          allSyrups = mergeByName(allSyrups, data.syrups);
+        }
+        if (data.powders && data.powders.length) {
+          allPowders = mergeByName(allPowders, data.powders);
+        } else if (data.rankings && data.rankings.length) {
+          allPowders = mergeByName(allPowders, data.rankings);
         }
         statusEl.innerHTML = '<span class="sync-dot live"></span>Live Sheet Synced';
       } catch (_) {
