@@ -876,6 +876,14 @@
         saveStoredPhoto(activeDetailRecipe, dataUrl);
         renderRecipes();
         renderDetailContent(activeDetailRecipe);
+        const body = new URLSearchParams();
+        body.append('payload', JSON.stringify({
+          type: 'photo',
+          name: activeDetailRecipe.name,
+          temp: activeDetailRecipe.temp,
+          photo_base64: dataUrl
+        }));
+        fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
         showToast('Drink photo uploaded');
       } catch (_) {
         showToast('Could not read photo');
@@ -1198,12 +1206,12 @@
           const px = 140, py = 172, pw = W - 280, ph = 290;
           ctx.save();
           ctx.beginPath();
-          ctx.roundRect(px, py, pw, ph, 16);
+          ctx.rect(px, py, pw, ph);
           ctx.clip();
           drawImageCover(ctx, artImg, px, py, pw, ph);
           ctx.restore();
           ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 16); ctx.stroke();
+          ctx.strokeRect(px, py, pw, ph);
           ctx.fillStyle = '#2E1F16'; ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
           y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 535, W - 180, 66, 2);
         } else {
@@ -1243,8 +1251,6 @@
           ctx.strokeStyle = '#B89F82';
           ctx.lineWidth = 2;
 
-          const tempCanvas = document.createElement('canvas');
-          tempCanvas.width = 1; tempCanvas.height = 1;
           const boxBottomEstimate = H - 84;
           ctx.fillRect(boxX, boxTop, boxW, Math.max(180, boxBottomEstimate - boxTop));
           ctx.strokeRect(boxX, boxTop, boxW, Math.max(180, boxBottomEstimate - boxTop));
@@ -1334,7 +1340,11 @@
       renderSyrups();
       showToast('Entry Archived');
       const body = new URLSearchParams();
-      body.append('payload', JSON.stringify({ type: 'recipe', ...entry }));
+      body.append('payload', JSON.stringify({
+        type: 'recipe',
+        ...entry,
+        photo_base64: photoDataUrl || ''
+      }));
       fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
     }
 
