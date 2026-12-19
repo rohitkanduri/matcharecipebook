@@ -269,6 +269,7 @@
     .detail-text { margin: 0; white-space: pre-line; line-height: 1.65; font-size: 14px; }
     .mini-sticker { background: var(--bg-sidebar); border: 1px solid var(--border); color: var(--ink-body); padding: 2px 8px; border-radius: 2px; font-size: 10.5px; font-weight: 500; display: inline-block; }
     .syrup-box { background: var(--bg-sidebar); border: 1px solid var(--border-strong); border-radius: 4px; padding: 16px; margin-top: 12px; }
+    .syrup-recipe-block { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
 
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; color: var(--ink-deep); }
@@ -378,6 +379,7 @@
             <p class="chapter-subtitle">Browse every recorded latte, cloud, fizz, and saved inspiration.</p>
           </div>
           <div class="header-actions">
+            <button type="button" class="btn-editorial social" onclick="openSocialModal()">Import Social Link</button>
             <button type="button" class="btn-editorial" onclick="surpriseMe()">Curator’s Choice</button>
             <button type="button" class="btn-editorial primary" onclick="openAddModal()">+ Archive New Drink</button>
           </div>
@@ -415,6 +417,9 @@
             <h2 class="chapter-title">Syrup <em>Apothecary</em></h2>
             <p class="chapter-subtitle">Small-batch reductions, infusions, and compotes for lattes and foams.</p>
           </div>
+          <div class="header-actions">
+            <button type="button" class="btn-editorial primary" onclick="openSyrupModal()">+ New Syrup</button>
+          </div>
         </div>
         <div id="syrupGrid" class="syrup-grid"></div>
       </section>
@@ -425,6 +430,9 @@
             <div class="chapter-kicker">Chapter III &nbsp;•&nbsp; Personal Tea Leaderboard</div>
             <h2 class="chapter-title">Matcha <em>Rankings</em></h2>
             <p class="chapter-subtitle">Tasting scores, cultivar notes, and best-use pairings across tins.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-editorial primary" onclick="openPowderModal()">+ Add Matcha</button>
           </div>
         </div>
         <div id="powderRankingList" class="ranking-list"></div>
@@ -495,9 +503,58 @@
         <div class="form-group"><label>Ingredients *</label><textarea id="fIngredients" class="form-control" required></textarea></div>
         <div class="form-group"><label>Method *</label><textarea id="fSteps" class="form-control" required></textarea></div>
         <div class="syrup-box">
-          <div class="form-group" style="margin-bottom:0;"><label>House Syrup Pairing</label><input type="text" id="sName" class="form-control" /></div>
+          <div class="form-group" style="margin-bottom:0;"><label>House Syrup Pairing</label><input type="text" id="sName" class="form-control" list="syrupOptions" /></div>
+          <datalist id="syrupOptions"></datalist>
         </div>
         <button type="submit" class="btn-submit" style="margin-top:14px;">Save Entry to Archive</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="socialModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'socialModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="mood-title">Import Social Media Inspiration</h2>
+        <button type="button" class="btn-close" onclick="closeModal('socialModal')">✕</button>
+      </div>
+      <form id="socialForm" onsubmit="submitSocialInspiration(event)">
+        <div class="form-group"><label>Drink Title *</label><input type="text" id="socName" class="form-control" required placeholder="e.g., Pistachio Cream Matcha" /></div>
+        <div class="form-group"><label>Instagram / TikTok URL</label><input type="url" id="socUrl" class="form-control" placeholder="https://www.instagram.com/..." /></div>
+        <div class="form-group"><label>Caption / Observed Ingredients</label><textarea id="socNotes" class="form-control" placeholder="Paste recipe notes or syrup ideas from the post..."></textarea></div>
+        <button type="submit" class="btn-submit">Add to Drink Index</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="syrupModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'syrupModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="mood-title">New Syrup Reduction</h2>
+        <button type="button" class="btn-close" onclick="closeModal('syrupModal')">✕</button>
+      </div>
+      <form id="syrupForm" onsubmit="submitSyrup(event)">
+        <div class="form-group"><label>Syrup Name *</label><input type="text" id="syName" class="form-control" required /></div>
+        <div class="form-group"><label>Ratio / Yield Note</label><input type="text" id="syRatio" class="form-control" placeholder="1:1 sugar-to-water • Keeps 3 weeks" /></div>
+        <div class="form-group"><label>Ingredients *</label><textarea id="syIngredients" class="form-control" required></textarea></div>
+        <div class="form-group"><label>Method *</label><textarea id="sySteps" class="form-control" required></textarea></div>
+        <button type="submit" class="btn-submit">Save Syrup</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="powderModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'powderModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="mood-title">Add Matcha to Rankings</h2>
+        <button type="button" class="btn-close" onclick="closeModal('powderModal')">✕</button>
+      </div>
+      <form id="powderForm" onsubmit="submitPowder(event)">
+        <div class="form-group"><label>Matcha / Cultivar Name *</label><input type="text" id="pwName" class="form-control" required /></div>
+        <div class="form-group"><label>Brand / Origin</label><input type="text" id="pwBrand" class="form-control" placeholder="e.g., Uji / Kyoto" /></div>
+        <div class="form-group"><label>Score</label><input type="text" id="pwScore" class="form-control" placeholder="9.4 / 10" /></div>
+        <div class="form-group"><label>Best For</label><input type="text" id="pwBestFor" class="form-control" placeholder="Iced Lattes, Cold Foam" /></div>
+        <div class="form-group"><label>Tasting Notes *</label><textarea id="pwNote" class="form-control" required></textarea></div>
+        <button type="submit" class="btn-submit">Save Ranking</button>
       </form>
     </div>
   </div>
@@ -607,6 +664,22 @@
 
     function getRecipePhoto(recipe) {
       return uploadedPhotos[getRecipeKey(recipe)] || recipe?.photo_url || '';
+    }
+
+    function findMatchingSyrup(syrupName) {
+      const target = String(syrupName || '').toLowerCase().trim();
+      if (!target) return null;
+      return (
+        allSyrups.find(s => String(s.name || '').toLowerCase().trim() === target) ||
+        allSyrups.find(s => String(s.name || '').toLowerCase().includes(target) || target.includes(String(s.name || '').toLowerCase())) ||
+        null
+      );
+    }
+
+    function syncSyrupDatalist() {
+      const dl = document.getElementById('syrupOptions');
+      if (!dl) return;
+      dl.innerHTML = allSyrups.map(s => `<option value="${escapeHtml(s.name)}"></option>`).join('');
     }
 
     function escapeHtml(s) {
@@ -903,10 +976,15 @@
     }
 
     function renderSyrups() {
+      syncSyrupDatalist();
       document.getElementById('tocSyrupCount').textContent = allSyrups.length;
       document.getElementById('syrupGrid').innerHTML = allSyrups.map((s, idx) => {
         const pairings = allRecipes
-          .filter(r => (r.syrup_name || '').toLowerCase().trim() === (s.name || '').toLowerCase().trim())
+          .filter(r => {
+            const rn = String(r.syrup_name || '').toLowerCase().trim();
+            const sn = String(s.name || '').toLowerCase().trim();
+            return rn && sn && (rn === sn || rn.includes(sn) || sn.includes(rn));
+          })
           .map(r => r.name);
         return `
           <article class="syrup-card">
@@ -941,6 +1019,28 @@
       const tags = (r.tags || '').split(',').map(t => t.trim()).filter(Boolean);
       const customPhoto = getRecipePhoto(r);
       const swatchSrc = customPhoto || getDrinkWatercolorDataUrl(r);
+      const matchedSyrup = findMatchingSyrup(r.syrup_name);
+
+      const syrupSectionHtml = r.syrup_name ? `
+        <div class="syrup-box">
+          <div class="card-index">House Syrup Pairing</div>
+          <h4 style="margin:4px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;">${escapeHtml(r.syrup_name)}</h4>
+          ${matchedSyrup ? `
+            <div class="syrup-recipe-block">
+              ${matchedSyrup.ratio ? `<p class="detail-text" style="margin-bottom:8px;"><strong>Ratio:</strong> ${escapeHtml([matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '))}</p>` : ''}
+              <div class="tag-group-label">Syrup Ingredients</div>
+              ${renderList(matchedSyrup.ingredients, 'ul')}
+              <div class="tag-group-label" style="margin-top:8px;">Syrup Method</div>
+              ${renderList(matchedSyrup.steps, 'ol')}
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      const sourceLinkHtml = r.source_url
+        ? `<div class="detail-section"><h4>Social Reference</h4><p class="detail-text"><a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--matcha-deep);">${escapeHtml(r.source_url)}</a></p></div>`
+        : '';
+
       document.getElementById('detailContent').innerHTML = `
         <div class="detail-header">
           <img class="detail-hero" src="${escapeHtml(swatchSrc)}" alt="${escapeHtml(r.name)}" />
@@ -955,7 +1055,8 @@
         <div class="detail-section"><h4>Proportion &amp; Temperature</h4><p class="detail-text">${escapeHtml(r.matcha_ratio || '3g ceremonial matcha + 35ml water')}</p></div>
         <div class="detail-section"><h4>Ingredients</h4>${renderList(r.ingredients, 'ul')}</div>
         <div class="detail-section"><h4>Preparation Steps</h4>${renderList(r.steps, 'ol')}</div>
-        ${r.syrup_name ? `<div class="syrup-box"><div class="card-index">House Syrup Pairing</div><h4 style="margin:4px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;">${escapeHtml(r.syrup_name)}</h4></div>` : ''}
+        ${sourceLinkHtml}
+        ${syrupSectionHtml}
       `;
     }
 
@@ -1084,7 +1185,10 @@
       }
     }
 
-    function openAddModal() { formSelectedTags.clear(); initTags(); document.getElementById('recipeForm').reset(); document.getElementById('addModal').classList.add('open'); }
+    function openAddModal() { formSelectedTags.clear(); syncSyrupDatalist(); initTags(); document.getElementById('recipeForm').reset(); document.getElementById('addModal').classList.add('open'); }
+    function openSocialModal() { document.getElementById('socialForm').reset(); document.getElementById('socialModal').classList.add('open'); }
+    function openSyrupModal() { document.getElementById('syrupForm').reset(); document.getElementById('syrupModal').classList.add('open'); }
+    function openPowderModal() { document.getElementById('powderForm').reset(); document.getElementById('powderModal').classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2800); }
@@ -1119,6 +1223,65 @@
       showToast('Entry Archived');
       const body = new URLSearchParams();
       body.append('payload', JSON.stringify({ type: 'recipe', ...entry }));
+      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    }
+
+    async function submitSocialInspiration(e) {
+      e.preventDefault();
+      const notes = document.getElementById('socNotes').value.trim();
+      const entry = {
+        name: document.getElementById('socName').value.trim(),
+        tags: 'Social Inspiration, Iced',
+        temp: 'Iced',
+        matcha_ratio: 'Saved from social link',
+        ingredients: notes || '• See linked social post',
+        steps: '1. Review linked post.\n2. Whisk matcha and layer over ice.',
+        syrup_name: '',
+        source_url: document.getElementById('socUrl').value.trim(),
+        photo_url: ''
+      };
+      allRecipes = [entry, ...allRecipes];
+      closeModal('socialModal');
+      renderRecipes();
+      showToast('Social link archived');
+      const body = new URLSearchParams();
+      body.append('payload', JSON.stringify({ type: 'recipe', ...entry }));
+      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    }
+
+    async function submitSyrup(e) {
+      e.preventDefault();
+      const entry = {
+        name: document.getElementById('syName').value.trim(),
+        ratio: document.getElementById('syRatio').value.trim(),
+        yield_note: '',
+        ingredients: document.getElementById('syIngredients').value.trim(),
+        steps: document.getElementById('sySteps').value.trim()
+      };
+      allSyrups = [entry, ...allSyrups];
+      closeModal('syrupModal');
+      renderSyrups();
+      showToast('Syrup saved');
+      const body = new URLSearchParams();
+      body.append('payload', JSON.stringify({ type: 'syrup', ...entry }));
+      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    }
+
+    async function submitPowder(e) {
+      e.preventDefault();
+      const entry = {
+        name: document.getElementById('pwName').value.trim(),
+        brand: document.getElementById('pwBrand').value.trim(),
+        score: document.getElementById('pwScore').value.trim() || '9.0 / 10',
+        best_for: document.getElementById('pwBestFor').value.trim(),
+        note: document.getElementById('pwNote').value.trim()
+      };
+      allPowders = [entry, ...allPowders];
+      closeModal('powderModal');
+      renderRankings();
+      showToast('Matcha ranking added');
+      const body = new URLSearchParams();
+      body.append('payload', JSON.stringify({ type: 'powder', ...entry }));
       fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
     }
 
