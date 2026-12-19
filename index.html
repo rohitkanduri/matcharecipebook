@@ -278,23 +278,32 @@
     .cover-center {
       max-width: 540px;
       margin: auto 0;
-      padding: 24px 0;
+      padding: 18px 0;
     }
 
-    .botanical-crest {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 22px;
-      color: var(--ink-deep);
+    /* Watercolor Matcha Plant Illustration */
+    .watercolor-plant {
+      width: clamp(128px, 22vw, 168px);
+      height: clamp(128px, 22vw, 168px);
+      margin: 0 auto 14px;
       opacity: 0;
-      animation: coverFadeIn 1s var(--ease-editorial) 0.3s forwards;
+      transform: scale(0.9) translateY(8px);
+      animation: plantBloom 1.3s var(--ease-bloom) 0.25s forwards;
     }
-    .botanical-crest path,
-    .botanical-crest circle,
-    .botanical-crest line {
-      stroke-dasharray: 180;
-      stroke-dashoffset: 180;
-      animation: drawStroke 1.6s var(--ease-editorial) 0.35s forwards;
+    .watercolor-plant svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+    .plant-wash {
+      filter: url(#plant-watercolor);
+      mix-blend-mode: multiply;
+    }
+    .plant-vein {
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      animation: drawStroke 1.6s var(--ease-editorial) 0.55s forwards;
     }
 
     .cover-title {
@@ -384,6 +393,9 @@
 
     @keyframes coverFadeIn {
       to { opacity: 1; }
+    }
+    @keyframes plantBloom {
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
     @keyframes coverRise {
       to { opacity: 1; transform: translateY(0); }
@@ -1037,7 +1049,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .cover-frame, .card, .reveal-up, .matcha-bloom {
+      .cover-frame, .card, .reveal-up, .matcha-bloom, .watercolor-plant {
         transition: none !important;
         animation: none !important;
         opacity: 1 !important;
@@ -1051,11 +1063,18 @@
   <!-- Shared Organic Watercolor & Matcha Powder SVG Filters -->
   <svg class="svg-defs" aria-hidden="true">
     <defs>
-      <!-- Soft feathered watercolor edge bleed -->
+      <!-- Soft feathered watercolor edge bleed for background splashes -->
       <filter id="matcha-watercolor" x="-25%" y="-25%" width="150%" height="150%">
         <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="4" seed="14" result="noise" />
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G" result="displaced" />
         <feGaussianBlur in="displaced" stdDeviation="2.2" result="softened" />
+      </filter>
+
+      <!-- Delicate organic watercolor edge for the cover matcha plant leaves -->
+      <filter id="plant-watercolor" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="8" result="leafNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="leafNoise" scale="5.5" xChannelSelector="R" yChannelSelector="G" result="leafDisplaced" />
+        <feGaussianBlur in="leafDisplaced" stdDeviation="0.9" />
       </filter>
 
       <!-- Darker concentrated pigment rim where water droplet pools -->
@@ -1064,7 +1083,7 @@
         <feDisplacementMap in="SourceGraphic" in2="rimNoise" scale="18" xChannelSelector="G" yChannelSelector="B" />
       </filter>
 
-      <!-- Radial gradient simulating water dilution in the center & rich matcha rim -->
+      <!-- Radial gradients simulating water dilution in the center & rich matcha rim -->
       <radialGradient id="matcha-pool-a" cx="48%" cy="46%" r="52%">
         <stop offset="0%" stop-color="#A7BF94" stop-opacity="0.16" />
         <stop offset="64%" stop-color="#7E9E6B" stop-opacity="0.22" />
@@ -1078,6 +1097,19 @@
         <stop offset="91%" stop-color="#4E7041" stop-opacity="0.27" />
         <stop offset="100%" stop-color="#4E7041" stop-opacity="0.0" />
       </radialGradient>
+
+      <!-- Leaf watercolor pigment gradients -->
+      <linearGradient id="leaf-wash-young" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#A8C48E" stop-opacity="0.72" />
+        <stop offset="55%" stop-color="#799D63" stop-opacity="0.82" />
+        <stop offset="100%" stop-color="#517541" stop-opacity="0.88" />
+      </linearGradient>
+
+      <linearGradient id="leaf-wash-ceremonial" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#8BAE74" stop-opacity="0.75" />
+        <stop offset="60%" stop-color="#5D824B" stop-opacity="0.86" />
+        <stop offset="100%" stop-color="#3B5D30" stop-opacity="0.92" />
+      </linearGradient>
     </defs>
   </svg>
 
@@ -1149,13 +1181,52 @@
       <div class="cover-top-meta">Edition I &nbsp;•&nbsp; Private Tea Compendium</div>
 
       <div class="cover-center">
-        <!-- Minimalist Botanical Tea Leaf & Chawan Line Crest -->
-        <svg class="botanical-crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M32 52C32 34 21 21 12 16C13 28 21 38 32 42" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M32 48C32 31 43 18 52 13C51 25 43 35 32 39" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <line x1="32" y1="12" x2="32" y2="54" stroke="#9A7B4F" stroke-width="1.1" stroke-linecap="round"/>
-          <circle cx="32" cy="9" r="1.5" stroke="#9A7B4F" stroke-width="1.1"/>
-        </svg>
+        <!-- Hand-Painted Watercolor Matcha Tea Plant Illustration (Camellia sinensis) -->
+        <div class="watercolor-plant" aria-hidden="true">
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft Pale Matcha Watercolor Wash Halo Behind Plant -->
+            <circle class="bloom-wash" cx="90" cy="92" r="56" fill="url(#matcha-pool-a)" />
+
+            <!-- Lower Left Mature Tencha Leaf -->
+            <path class="plant-wash" fill="url(#leaf-wash-ceremonial)" d="M88,124 C65,123 41,111 28,92 C48,86 73,93 90,113 Z" />
+            <path class="plant-wash" fill="#3B5D30" fill-opacity="0.28" d="M88,124 C68,122 46,113 33,96 C52,99 72,108 88,124 Z" />
+
+            <!-- Lower Right Mature Tencha Leaf -->
+            <path class="plant-wash" fill="url(#leaf-wash-ceremonial)" d="M92,110 C115,109 140,96 153,76 C132,71 107,79 91,99 Z" />
+            <path class="plant-wash" fill="#3B5D30" fill-opacity="0.26" d="M92,110 C112,108 135,98 148,80 C129,84 109,94 92,110 Z" />
+
+            <!-- Upper Left Tender First-Harvest Leaf -->
+            <path class="plant-wash" fill="url(#leaf-wash-young)" d="M90,88 C68,84 48,68 40,46 C61,44 81,56 92,78 Z" />
+
+            <!-- Upper Right Tender First-Harvest Leaf -->
+            <path class="plant-wash" fill="url(#leaf-wash-young)" d="M91,74 C112,70 131,55 138,34 C117,33 98,45 90,66 Z" />
+
+            <!-- Apical Ceremonial Tea Bud (Ichibancha Tip) -->
+            <path class="plant-wash" fill="url(#leaf-wash-young)" d="M90,54 C84,39 85,22 92,12 C98,23 98,39 92,54 Z" />
+            <path class="plant-wash" fill="#9AB388" fill-opacity="0.55" d="M90,52 C79,43 74,31 76,21 C85,27 90,38 91,52 Z" />
+
+            <!-- Fine Botanical Ink Stem & Leaf Veins -->
+            <path class="plant-vein" d="M89,162 C91,134 90,94 91,52" stroke="#36522C" stroke-width="1.35" stroke-linecap="round" />
+            <!-- Midribs -->
+            <path class="plant-vein" d="M89,122 C69,115 48,104 31,93" stroke="#2D4624" stroke-width="0.95" stroke-linecap="round" />
+            <path class="plant-vein" d="M91,108 C111,100 132,89 150,78" stroke="#2D4624" stroke-width="0.95" stroke-linecap="round" />
+            <path class="plant-vein" d="M90,86 C72,76 55,62 42,48" stroke="#3B5D30" stroke-width="0.85" stroke-linecap="round" />
+            <path class="plant-vein" d="M91,72 C108,62 124,49 136,36" stroke="#3B5D30" stroke-width="0.85" stroke-linecap="round" />
+            <!-- Subtle Lateral Veins -->
+            <path class="plant-vein" d="M68,113 L59,102 M56,107 L47,97 M112,99 L121,88 M124,93 L133,82 M70,73 L64,61 M110,60 L116,48" stroke="#3B5D30" stroke-opacity="0.65" stroke-width="0.7" stroke-linecap="round" />
+
+            <!-- Delicate Spilled Matcha Droplets & Powder Flecks Around Stem -->
+            <g class="powder-dust" fill="#4A6B3E">
+              <circle cx="72" cy="148" r="2.2" opacity="0.42" />
+              <circle cx="64" cy="154" r="1.3" opacity="0.32" />
+              <circle cx="110" cy="142" r="2.0" opacity="0.38" />
+              <circle cx="118" cy="149" r="1.2" opacity="0.28" />
+              <circle cx="104" cy="156" r="1.5" opacity="0.34" />
+              <circle cx="52" cy="72" r="1.4" opacity="0.3" />
+              <circle cx="128" cy="62" r="1.5" opacity="0.3" />
+            </g>
+          </svg>
+        </div>
 
         <h1 class="cover-title">Sindu’s<br><em>Matcha</em> Book</h1>
         <div class="cover-rule"></div>
