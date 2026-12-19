@@ -9,26 +9,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Faint Matcha-Green Canvas + Warm Cream & Parchment Surfaces */
-      --bg: #EBF0E6;
-      --bg-sidebar: #F3ECE0;
-      --surface: #FCF8F1;
-      --surface-tint: #EFE6D8;
-      --cover-bg: #E9EFE3;
-      --border: #DFD3C3;
-      --border-strong: #C7B59E;
+      /* Rich Oat-Cream Canvas, Toasted Latte Sidebar & Warm Ivory Surfaces */
+      --bg: #F6EFE4;
+      --bg-sidebar: #ECE1D1;
+      --surface: #FCF9F4;
+      --surface-tint: #E4D6C3;
+      --cover-bg: #EFE5D6;
+      --border: #D9C9B4;
+      --border-strong: #B89F82;
 
-      /* Roasted Espresso Brown, Bamboo Caramel & Ceremonial Matcha */
-      --ink-deep: #3B2B20;
-      --ink-body: #523F32;
-      --ink-sage: #6E5D4F;
-      --ink-muted: #8E7D6E;
+      /* Deep Roasted Espresso, Cocoa, Warm Umber & Brown-Sugar Caramel */
+      --ink-deep: #2E1F16;
+      --ink-body: #4A3528;
+      --ink-sage: #735A48;
+      --ink-muted: #947B68;
+      --brass: #9A6434;
+
+      /* Ceremonial Matcha Green (Intentional Botanical Accent) */
       --matcha-soft: #DCE7D5;
       --matcha-mid: #638752;
-      --matcha-deep: #436638;
-      --brass: #9C7042;
-      --amber-soft: #F5E7CE;
-      --rose-soft: #F3E0DC;
+      --matcha-deep: #4A6B3B;
+      --amber-soft: #F3E2C6;
+      --rose-soft: #EEDBD5;
 
       --radius: 6px;
       --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -59,14 +61,14 @@
     }
 
     /* =========================================================
-       FULL-SCREEN BOOK COVER ENTRANCE
+       FULL-SCREEN BOOK COVER ENTRANCE (WARM CREAM & ESPRESSO)
        ========================================================= */
     .book-cover {
       position: relative;
       min-height: 100svh;
       width: 100%;
       background:
-        radial-gradient(circle at 50% 44%, rgba(252, 248, 241, 0.9) 0%, rgba(243, 236, 224, 0.74) 52%, rgba(233, 239, 227, 0.96) 100%),
+        radial-gradient(circle at 50% 44%, rgba(252, 249, 244, 0.94) 0%, rgba(239, 229, 214, 0.85) 55%, rgba(226, 212, 192, 0.96) 100%),
         var(--cover-bg);
       border-bottom: 1px solid var(--border-strong);
       display: flex;
@@ -79,18 +81,18 @@
       z-index: 2;
     }
 
-    /* Left Book-Spine Crease & Warm Leather Shadow */
+    /* Left Book-Spine Crease & Roasted Espresso Leather Shadow */
     .book-cover::before {
       content: "";
       position: absolute;
       inset: 0 auto 0 0;
-      width: clamp(22px, 4vw, 46px);
+      width: clamp(24px, 4.5vw, 50px);
       background: linear-gradient(
         90deg,
-        rgba(59, 43, 32, 0.16) 0%,
-        rgba(59, 43, 32, 0.05) 38%,
-        rgba(255, 252, 246, 0.48) 54%,
-        rgba(59, 43, 32, 0.06) 72%,
+        rgba(46, 31, 22, 0.24) 0%,
+        rgba(46, 31, 22, 0.08) 38%,
+        rgba(255, 251, 245, 0.55) 54%,
+        rgba(46, 31, 22, 0.09) 72%,
         transparent 100%
       );
       pointer-events: none;
@@ -102,8 +104,8 @@
       z-index: 3;
       width: 100%;
       flex: 1;
-      border: 1px solid var(--border-strong);
-      background: rgba(252, 248, 241, 0.56);
+      border: 1.5px solid var(--border-strong);
+      background: rgba(252, 249, 244, 0.68);
       padding: clamp(28px, 5vw, 56px) clamp(20px, 4vw, 48px);
       display: flex;
       flex-direction: column;
@@ -117,7 +119,7 @@
       content: "";
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(156, 112, 66, 0.42);
+      border: 1px solid rgba(154, 100, 52, 0.45);
       pointer-events: none;
     }
 
@@ -181,7 +183,7 @@
     }
 
     .cover-rule {
-      width: 48px;
+      width: 52px;
       height: 1px;
       background: var(--brass);
       margin: 22px auto;
@@ -267,7 +269,7 @@
       min-height: 100vh;
       background: var(--bg);
       z-index: 3;
-      box-shadow: 0 -16px 36px rgba(59, 43, 32, 0.08);
+      box-shadow: 0 -16px 36px rgba(46, 31, 22, 0.10);
       display: grid;
       grid-template-columns: 1fr;
     }
@@ -283,7 +285,7 @@
       }
     }
 
-    /* Left Indexed Table of Contents Sidebar (Warm Cream) */
+    /* Left Indexed Table of Contents Sidebar (Toasted Latte Cream) */
     .toc-sidebar {
       background: var(--bg-sidebar);
       border-bottom: 1px solid var(--border-strong);
@@ -399,14 +401,14 @@
       white-space: nowrap;
     }
     .toc-item:hover {
-      background: rgba(252, 248, 241, 0.75);
+      background: rgba(252, 249, 244, 0.72);
       border-color: var(--border);
     }
     .toc-item.active {
       background: var(--surface);
       border-color: var(--border-strong);
       color: var(--ink-deep);
-      box-shadow: 0 2px 8px rgba(59, 43, 32, 0.06);
+      box-shadow: 0 2px 8px rgba(46, 31, 22, 0.08);
     }
     .toc-item-left {
       display: flex;
@@ -488,7 +490,7 @@
       }
     }
 
-    /* Right Reading Canvas (Full Width) */
+    /* Right Reading Canvas (Warm Oat-Cream) */
     .book-canvas {
       min-width: 0;
       padding: clamp(22px, 3.5vw, 42px) clamp(20px, 4vw, 48px) 96px;
@@ -564,7 +566,7 @@
       color: var(--surface);
     }
     .btn-editorial.primary:hover {
-      background: #4E392B;
+      background: #463022;
     }
 
     /* Chapter Views */
@@ -580,7 +582,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Search & Filter Toolbar (Full Width) */
+    /* Search & Filter Toolbar */
     .search-wrap {
       position: relative;
       margin-bottom: 18px;
@@ -747,12 +749,12 @@
     .card:hover {
       border-color: var(--ink-deep);
       transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(59, 43, 32, 0.09);
+      box-shadow: 0 10px 24px rgba(46, 31, 22, 0.10);
     }
     .card-img {
       height: 190px;
       width: 100%;
-      background: var(--surface-tint);
+      background: linear-gradient(145deg, #EADBC7 0%, #DFCCB3 100%);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -777,9 +779,9 @@
       display: block;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 28px;
+      font-size: 30px;
       color: var(--ink-deep);
-      opacity: 0.55;
+      opacity: 0.65;
     }
     .card-monogram small {
       font-size: 9.5px;
@@ -895,7 +897,7 @@
       list-style-type: disc;
     }
     ul.editorial-list li::marker {
-      color: var(--matcha-mid);
+      color: var(--brass);
     }
     .syrup-card .editorial-list,
     .syrup-box .editorial-list {
@@ -996,7 +998,7 @@
     }
     .rank-card:hover {
       border-color: var(--ink-deep);
-      box-shadow: 0 6px 18px rgba(59, 43, 32, 0.06);
+      box-shadow: 0 6px 18px rgba(46, 31, 22, 0.08);
     }
     @media (max-width: 640px) {
       .rank-card {
@@ -1036,7 +1038,7 @@
     }
     .rank-medal.tier-meh {
       background: var(--rose-soft);
-      border-color: #C79A8E;
+      border-color: #C29182;
       color: var(--ink-body);
     }
     .rank-score {
@@ -1289,7 +1291,7 @@
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      box-shadow: 0 8px 24px rgba(59, 43, 32, 0.22);
+      box-shadow: 0 8px 24px rgba(46, 31, 22, 0.25);
       cursor: pointer;
       z-index: 40;
     }
@@ -1301,7 +1303,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(59, 43, 32, 0.45);
+      background: rgba(46, 31, 22, 0.48);
       backdrop-filter: blur(2px);
       display: none;
       align-items: flex-end;
@@ -1500,8 +1502,8 @@
       </filter>
 
       <radialGradient id="plant-halo" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#D9C5A8" stop-opacity="0.28" />
-        <stop offset="65%" stop-color="#9EB98B" stop-opacity="0.16" />
+        <stop offset="0%" stop-color="#D4B895" stop-opacity="0.34" />
+        <stop offset="65%" stop-color="#B0936E" stop-opacity="0.16" />
         <stop offset="100%" stop-color="#4A6B3E" stop-opacity="0.0" />
       </radialGradient>
 
@@ -1575,7 +1577,7 @@
   <!-- FULL-SCREEN INTERACTIVE BOOK INTERIOR -->
   <div id="bookInterior" class="book-interior">
 
-    <!-- LEFT INDEXED TABLE OF CONTENTS (CREAM PANEL) -->
+    <!-- LEFT INDEXED TABLE OF CONTENTS (TOASTED LATTE CREAM) -->
     <aside class="toc-sidebar" aria-label="Table of Contents">
       <div>
         <div class="toc-header">
@@ -1631,7 +1633,7 @@
       </div>
     </aside>
 
-    <!-- RIGHT READING PANE (FULL WIDTH ON FAINT MATCHA GREEN) -->
+    <!-- RIGHT READING PANE (WARM OAT-CREAM CANVAS) -->
     <main class="book-canvas">
 
       <!-- CHAPTER I: THE DRINK INDEX -->
@@ -2145,16 +2147,13 @@
       const text = String(rawText || '').trim();
       if (!text) return [];
 
-      // 1. First split on explicit line breaks
       let lines = text.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
 
-      // 2. If flattened onto a single line (e.g., from Google Sheets), split intelligently
       if (lines.length === 1) {
         const single = lines[0];
         if (single.includes('•')) {
           lines = single.split(/\s*•\s*/).map(s => s.trim()).filter(Boolean);
         } else if (listType === 'ol') {
-          // Split sequential step markers like "1. ... 2. ... 3. ..." without breaking "1.5 tsp" or "3.5g"
           const seqParts = [];
           let current = '';
           let expectedNum = 1;
@@ -2174,7 +2173,6 @@
         }
       }
 
-      // 3. Strip redundant leading bullet symbols or step numbers so <ol>/<ul> markers render cleanly
       return lines
         .map(line => line.replace(/^(?:[•\-\*]\s*|\d+[\.\)]\s+)/, '').trim())
         .filter(Boolean);
