@@ -189,8 +189,8 @@
     .sync-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brass); margin-right: 6px; }
     .sync-dot.live { background: var(--matcha-deep); }
 
-    .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    @media (min-width: 620px) { .grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; } }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    @media (min-width: 620px) { .grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; } }
 
     .card {
       background: var(--surface);
@@ -204,20 +204,24 @@
     }
     .card:hover { border-color: var(--ink-deep); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(46, 31, 22, 0.08); }
 
-    .card-art {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      display: block;
-      object-fit: cover;
-      border-bottom: 1px solid var(--border);
-      background: #FFFFFF;
-    }
-
-    .card-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; }
     .card-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .card-index { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
     .temp-badge { background: var(--bg-sidebar); border: 1px solid var(--border-strong); padding: 2px 8px; border-radius: 2px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-deep); }
-    .card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; line-height: 1.15; font-weight: 600; margin: 0 0 8px; color: var(--ink-deep); }
+
+    /* Compact watercolor accent swatch beside card title */
+    .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.15; font-weight: 600; margin: 0; color: var(--ink-deep); flex: 1; min-width: 0; }
+    .card-swatch {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+
     .card-ratio { font-size: 12.5px; color: var(--ink-sage); line-height: 1.45; margin-bottom: 12px; }
     .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
     .syrup-indicator { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; font-weight: 500; color: var(--ink-deep); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -242,8 +246,18 @@
     .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
     .modal-top-actions { display: flex; align-items: center; gap: 8px; }
     .btn-close { background: transparent; border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 3px; cursor: pointer; color: var(--ink-deep); }
-    .detail-hero { width: 100%; aspect-ratio: 16 / 9; max-height: 280px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); margin-bottom: 18px; background: #FFFFFF; }
-    .detail-title { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--ink-deep); margin: 0 0 10px; font-size: 28px; font-weight: 600; }
+
+    .detail-header { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .detail-hero {
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+    .detail-title { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--ink-deep); margin: 0; font-size: 28px; font-weight: 600; line-height: 1.1; }
     .detail-section { padding: 14px 0; border-top: 1px solid var(--border); }
     .detail-section h4 { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); }
     .detail-text { margin: 0; white-space: pre-line; line-height: 1.65; font-size: 14px; }
@@ -525,7 +539,6 @@
       };
     }
 
-    // Color-only organic blotch palettes inspired by the soft rose-to-peach wash
     function getWatercolorPalette(recipe) {
       const hay = `${recipe.name || ''} ${recipe.tags || ''} ${recipe.syrup_name || ''}`.toLowerCase();
       if (hay.includes('strawberry') || hay.includes('hibiscus') || hay.includes('rose')) {
@@ -578,12 +591,11 @@
       ctx.closePath();
     }
 
-    // Cross-browser deterministic watercolor blotch (no ctx.filter dependency)
     function getDrinkWatercolorDataUrl(recipe) {
       const key = `${recipe.name || ''}|${recipe.temp || ''}|${recipe.tags || ''}|${recipe.syrup_name || ''}`;
       if (watercolorCache.has(key)) return watercolorCache.get(key);
 
-      const W = 640, H = 400;
+      const W = 280, H = 280;
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
@@ -594,16 +606,15 @@
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, W, H);
 
-      // Soft outer pigment aura
-      for (let i = 0; i < 6; i++) {
-        const angle = (i / 6) * Math.PI * 2 + rng() * 0.5;
-        const cx = W * 0.5 + Math.cos(angle) * (46 + rng() * 28);
-        const cy = H * 0.5 + Math.sin(angle) * (24 + rng() * 18);
-        const r = 115 + rng() * 45;
+      for (let i = 0; i < 5; i++) {
+        const angle = (i / 5) * Math.PI * 2 + rng() * 0.5;
+        const cx = W * 0.5 + Math.cos(angle) * (24 + rng() * 14);
+        const cy = H * 0.5 + Math.sin(angle) * (24 + rng() * 14);
+        const r = 74 + rng() * 24;
         const col = i < 3 ? pal.top : pal.bottom;
         const g = ctx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r);
         g.addColorStop(0, rgba(col, 0.24));
-        g.addColorStop(0.65, rgba(col, 0.10));
+        g.addColorStop(0.68, rgba(col, 0.10));
         g.addColorStop(1, rgba(col, 0));
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -611,40 +622,36 @@
         ctx.fill();
       }
 
-      // Layered watercolor washes (top to bottom gradient feel)
       const layers = [
-        { dx: -10, dy: -8, rx: 132, ry: 96, col: pal.top, alpha: 0.34, rim: 0.16 },
-        { dx: 18, dy: -22, rx: 112, ry: 82, col: pal.rim, alpha: 0.28, rim: 0.22 },
-        { dx: -18, dy: 24, rx: 124, ry: 88, col: pal.bottom, alpha: 0.38, rim: 0.15 },
-        { dx: 12, dy: 16, rx: 98, ry: 76, col: pal.bottom, alpha: 0.30, rim: 0.12 }
+        { dx: -6, dy: -6, rx: 86, ry: 78, col: pal.top, alpha: 0.36, rim: 0.18 },
+        { dx: 11, dy: -14, rx: 74, ry: 68, col: pal.rim, alpha: 0.28, rim: 0.24 },
+        { dx: -10, dy: 15, rx: 80, ry: 74, col: pal.bottom, alpha: 0.40, rim: 0.16 },
+        { dx: 8, dy: 10, rx: 64, ry: 60, col: pal.bottom, alpha: 0.32, rim: 0.12 }
       ];
 
       layers.forEach((l) => {
-        const cx = W * 0.5 + l.dx + (rng() - 0.5) * 16;
-        const cy = H * 0.5 + l.dy + (rng() - 0.5) * 12;
-        traceScallopedBlotch(ctx, cx, cy, l.rx, l.ry, rng, 48, 0.24);
-        const grad = ctx.createRadialGradient(cx, cy - l.ry * 0.2, 10, cx, cy, Math.max(l.rx, l.ry) * 1.15);
+        const cx = W * 0.5 + l.dx + (rng() - 0.5) * 10;
+        const cy = H * 0.5 + l.dy + (rng() - 0.5) * 10;
+        traceScallopedBlotch(ctx, cx, cy, l.rx, l.ry, rng, 42, 0.24);
+        const grad = ctx.createRadialGradient(cx, cy - l.ry * 0.2, 6, cx, cy, Math.max(l.rx, l.ry) * 1.15);
         grad.addColorStop(0, rgba(l.col, l.alpha * 0.65));
         grad.addColorStop(0.75, rgba(l.col, l.alpha));
         grad.addColorStop(1, rgba(l.col, l.alpha * 0.25));
         ctx.fillStyle = grad;
         ctx.fill();
-
-        // Subtle watercolor drying rim
         ctx.strokeStyle = rgba(pal.rim, l.rim);
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
       });
 
-      // Luminous inner watercolor blooms (like backrun/lift highlights in the reference)
       const blooms = [
-        { x: W * 0.48, y: H * 0.61, r: 68, a: 0.62 },
-        { x: W * 0.44, y: H * 0.36, r: 34, a: 0.45 },
-        { x: W * 0.58, y: H * 0.45, r: 28, a: 0.32 }
+        { x: W * 0.48, y: H * 0.62, r: 44, a: 0.62 },
+        { x: W * 0.44, y: H * 0.36, r: 22, a: 0.45 },
+        { x: W * 0.58, y: H * 0.46, r: 18, a: 0.32 }
       ];
       blooms.forEach((b) => {
-        const bx = b.x + (rng() - 0.5) * 18;
-        const by = b.y + (rng() - 0.5) * 14;
+        const bx = b.x + (rng() - 0.5) * 12;
+        const by = b.y + (rng() - 0.5) * 10;
         const bg = ctx.createRadialGradient(bx, by, 2, bx, by, b.r);
         bg.addColorStop(0, `rgba(255, 255, 255, ${b.a})`);
         bg.addColorStop(0.7, `rgba(255, 253, 250, ${b.a * 0.45})`);
@@ -654,18 +661,6 @@
         ctx.arc(bx, by, b.r, 0, Math.PI * 2);
         ctx.fill();
       });
-
-      // Tiny pigment flecks
-      for (let i = 0; i < 12; i++) {
-        const angle = rng() * Math.PI * 2;
-        const dist = 28 + rng() * 92;
-        const px = W * 0.5 + Math.cos(angle) * dist * 1.25;
-        const py = H * 0.5 + Math.sin(angle) * dist * 0.85;
-        ctx.fillStyle = rgba(pal.rim, 0.25 + rng() * 0.25);
-        ctx.beginPath();
-        ctx.arc(px, py, 0.8 + rng() * 1.3, 0, Math.PI * 2);
-        ctx.fill();
-      }
 
       const url = canvas.toDataURL('image/png');
       watercolorCache.set(key, url);
@@ -738,16 +733,18 @@
 
       document.getElementById('recipeGrid').innerHTML = filtered.map((r, idx) => {
         const tags = (r.tags || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
-        const artSrc = r.photo_url || getDrinkWatercolorDataUrl(r);
+        const swatchSrc = r.photo_url || getDrinkWatercolorDataUrl(r);
         return `
           <article class="card" onclick="openRecipe(${idx})">
-            <img class="card-art" src="${escapeHtml(artSrc)}" alt="" />
             <div class="card-body">
               <div class="card-top-row">
                 <span class="card-index">Plate No. ${String(idx + 1).padStart(2, '0')}</span>
                 <span class="temp-badge">${escapeHtml(r.temp || 'Matcha')}</span>
               </div>
-              <h3 class="card-title">${escapeHtml(r.name)}</h3>
+              <div class="card-title-row">
+                <h3 class="card-title">${escapeHtml(r.name)}</h3>
+                <img class="card-swatch" src="${escapeHtml(swatchSrc)}" alt="" />
+              </div>
               <div class="card-ratio">${escapeHtml(r.matcha_ratio || 'Ceremonial Grade Matcha')}</div>
               ${tags.length ? `<div class="card-tags">${tags.map(t => `<span class="mini-sticker">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
               ${r.syrup_name ? `<div class="syrup-indicator">${escapeHtml(r.syrup_name)}<span>Syrup</span></div>` : ''}
@@ -790,10 +787,12 @@
       activeDetailRecipe = r;
       document.getElementById('detailTemp').textContent = r.temp || 'Matcha';
       const tags = (r.tags || '').split(',').map(t => t.trim()).filter(Boolean);
-      const heroSrc = r.photo_url || getDrinkWatercolorDataUrl(r);
+      const swatchSrc = r.photo_url || getDrinkWatercolorDataUrl(r);
       document.getElementById('detailContent').innerHTML = `
-        <img class="detail-hero" src="${escapeHtml(heroSrc)}" alt="${escapeHtml(r.name)}" />
-        <h2 class="detail-title">${escapeHtml(r.name)}</h2>
+        <div class="detail-header">
+          <img class="detail-hero" src="${escapeHtml(swatchSrc)}" alt="${escapeHtml(r.name)}" />
+          <h2 class="detail-title">${escapeHtml(r.name)}</h2>
+        </div>
         <div style="margin-bottom:14px;">${tags.map(t => `<span class="mini-sticker" style="margin-right:5px;margin-bottom:5px;">${escapeHtml(t)}</span>`).join('')}</div>
         <div class="detail-section"><h4>Proportion &amp; Temperature</h4><p class="detail-text">${escapeHtml(r.matcha_ratio || '3g ceremonial matcha + 35ml water')}</p></div>
         <div class="detail-section"><h4>Ingredients</h4>${renderList(r.ingredients, 'ul')}</div>
@@ -838,6 +837,9 @@
         ctx.fillStyle = '#FCF9F4'; ctx.fillRect(54, 54, W - 108, H - 108);
         ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108);
 
+        ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText("SINDU'S MATCHA BOOK  •  RECIPE CARD", W / 2, 138);
+
         const artUrl = r.photo_url || getDrinkWatercolorDataUrl(r);
         const artImg = await new Promise((resolve, reject) => {
           const im = new Image();
@@ -845,14 +847,17 @@
           im.onerror = reject;
           im.src = artUrl;
         });
-        ctx.drawImage(artImg, 110, 120, W - 220, 320);
-        ctx.strokeStyle = '#D9C9B4'; ctx.lineWidth = 2; ctx.strokeRect(110, 120, W - 220, 320);
-
-        ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText("SINDU'S MATCHA BOOK  •  RECIPE CARD", W / 2, 495);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(W / 2, 265, 86, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(artImg, W / 2 - 86, 179, 172, 172);
+        ctx.restore();
+        ctx.strokeStyle = '#D9C9B4'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(W / 2, 265, 86, 0, Math.PI * 2); ctx.stroke();
 
         ctx.fillStyle = '#2E1F16'; ctx.font = '600 58px "Cormorant Garamond", Georgia, serif';
-        let y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 565, W - 180, 68, 2);
+        let y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 68, 2);
 
         ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
         y = wrapCanvasText(ctx, [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  '), W / 2, y + 18, W - 200, 38, 2);
