@@ -1087,7 +1087,7 @@
       document.getElementById('detailModal').classList.add('open');
     }
 
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
+    function measureWrappedLines(ctx, text, maxWidth, maxLines = 4) {
       const words = String(text || '').split(/\s+/).filter(Boolean);
       const lines = [];
       let line = '';
@@ -1102,6 +1102,11 @@
         }
       }
       if (line && lines.length < maxLines) lines.push(line);
+      return lines;
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
+      const lines = measureWrappedLines(ctx, text, maxWidth, maxLines);
       lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
       return y + lines.length * lineHeight;
     }
@@ -1128,16 +1133,16 @@
       btn.disabled = true;
       btn.textContent = 'Rendering...';
       try {
-        const W = 1080, H = 1350;
-        const canvas = document.createElement('canvas');
-        canvas.width = W; canvas.height = H;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#F6EFE4'; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#FCF9F4'; ctx.fillRect(54, 54, W - 108, H - 108);
-        ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108);
+        const W = 1080;
+        const matchedSyrup = findMatchingSyrup(r.syrup_name);
+        const ingredientItems = parseToItems(r.ingredients);
+        const syrupIngredientItems = matchedSyrup ? parseToItems(matchedSyrup.ingredients) : [];
+        const syrupStepItems = matchedSyrup ? parseToItems(matchedSyrup.steps) : [];
 
-        ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText("SINDU'S MATCHA BOOK  •  RECIPE CARD", W / 2, 134);
+        const measureCanvas = document.createElement('canvas');
+        measureCanvas.width = W;
+        measureCanvas.height = 100;
+        const mctx = measureCanvas.getContext('2d');
 
         const customPhoto = getRecipePhoto(r);
         const artUrl = customPhoto || getDrinkWatercolorDataUrl(r);
@@ -1148,6 +1153,45 @@
           im.onerror = reject;
           im.src = artUrl;
         });
+
+        let estY = customPhoto ? 535 : 435;
+        mctx.font = customPhoto ? '600 56px "Cormorant Garamond", Georgia, serif' : '600 58px "Cormorant Garamond", Georgia, serif';
+        estY += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - 180, 2).length * (customPhoto ? 66 : 68);
+        mctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
+        estY += 18 + measureWrappedLines(mctx, [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  '), W - 200, 2).length * 38;
+        estY += 120;
+        mctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
+        ingredientItems.slice(0, 7).forEach(line => {
+          estY += measureWrappedLines(mctx, `• ${line}`, W - 280, 2).length * 42;
+        });
+
+        if (r.syrup_name || matchedSyrup) {
+          estY += 96;
+          if (matchedSyrup?.ratio) {
+            mctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
+            estY += measureWrappedLines(mctx, matchedSyrup.ratio, W - 340, 2).length * 36 + 12;
+          }
+          mctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+          syrupIngredientItems.slice(0, 6).forEach(line => {
+            estY += measureWrappedLines(mctx, `• ${line}`, W - 340, 2).length * 38;
+          });
+          estY += 56;
+          syrupStepItems.slice(0, 5).forEach(line => {
+            estY += measureWrappedLines(mctx, line, W - 340, 2).length * 38;
+          });
+          estY += 70;
+        }
+
+        const H = Math.max(1350, estY + 120);
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#F6EFE4'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#FCF9F4'; ctx.fillRect(54, 54, W - 108, H - 108);
+        ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108);
+
+        ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText("SINDU'S MATCHA BOOK  •  RECIPE CARD", W / 2, 134);
 
         let y;
         if (customPhoto) {
@@ -1185,9 +1229,58 @@
 
         ctx.fillStyle = '#4A3528'; ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
         let iy = y + 120;
-        parseToItems(r.ingredients).slice(0, 7).forEach(line => {
+        ingredientItems.slice(0, 7).forEach(line => {
           iy = wrapCanvasText(ctx, `• ${line}`, 140, iy, W - 280, 42, 2);
         });
+
+        if (r.syrup_name || matchedSyrup) {
+          const boxTop = iy + 26;
+          const boxX = 120;
+          const boxW = W - 240;
+          let sy = boxTop + 44;
+
+          ctx.fillStyle = '#ECE1D1';
+          ctx.strokeStyle = '#B89F82';
+          ctx.lineWidth = 2;
+
+          const tempCanvas = document.createElement('canvas');
+          tempCanvas.width = 1; tempCanvas.height = 1;
+          const boxBottomEstimate = H - 84;
+          ctx.fillRect(boxX, boxTop, boxW, Math.max(180, boxBottomEstimate - boxTop));
+          ctx.strokeRect(boxX, boxTop, boxW, Math.max(180, boxBottomEstimate - boxTop));
+
+          ctx.fillStyle = '#9A6434'; ctx.font = '600 16px Inter, sans-serif';
+          ctx.fillText('HOUSE SYRUP RECIPE', boxX + 32, sy);
+          sy += 42;
+
+          ctx.fillStyle = '#2E1F16'; ctx.font = '600 38px "Cormorant Garamond", Georgia, serif';
+          sy = wrapCanvasText(ctx, getSyrupTitle(matchedSyrup || { name: r.syrup_name }), boxX + 32, sy, boxW - 64, 46, 2);
+
+          if (matchedSyrup?.ratio) {
+            ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
+            sy = wrapCanvasText(ctx, [matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '), boxX + 32, sy + 6, boxW - 64, 34, 2);
+          }
+
+          if (syrupIngredientItems.length) {
+            ctx.fillStyle = '#9A6434'; ctx.font = '600 15px Inter, sans-serif';
+            ctx.fillText('SYRUP INGREDIENTS', boxX + 32, sy + 28);
+            sy += 62;
+            ctx.fillStyle = '#4A3528'; ctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+            syrupIngredientItems.slice(0, 6).forEach(line => {
+              sy = wrapCanvasText(ctx, `• ${line}`, boxX + 32, sy, boxW - 64, 38, 2);
+            });
+          }
+
+          if (syrupStepItems.length) {
+            ctx.fillStyle = '#9A6434'; ctx.font = '600 15px Inter, sans-serif';
+            ctx.fillText('SYRUP METHOD', boxX + 32, sy + 28);
+            sy += 62;
+            ctx.fillStyle = '#4A3528'; ctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+            syrupStepItems.slice(0, 5).forEach((line, idx) => {
+              sy = wrapCanvasText(ctx, `${idx + 1}. ${line}`, boxX + 32, sy, boxW - 64, 38, 2);
+            });
+          }
+        }
 
         const slug = String(r.name || 'matcha-drink').toLowerCase().replace(/[^a-z0-9]+/g, '-');
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
