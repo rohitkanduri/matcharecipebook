@@ -210,7 +210,7 @@
       display: block;
       object-fit: cover;
       border-bottom: 1px solid var(--border);
-      background: var(--bg-sidebar);
+      background: #FFFFFF;
     }
 
     .card-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
@@ -242,7 +242,7 @@
     .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
     .modal-top-actions { display: flex; align-items: center; gap: 8px; }
     .btn-close { background: transparent; border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 3px; cursor: pointer; color: var(--ink-deep); }
-    .detail-hero { width: 100%; aspect-ratio: 16 / 9; max-height: 280px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); margin-bottom: 18px; background: var(--bg-sidebar); }
+    .detail-hero { width: 100%; aspect-ratio: 16 / 9; max-height: 280px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); margin-bottom: 18px; background: #FFFFFF; }
     .detail-title { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--ink-deep); margin: 0 0 10px; font-size: 28px; font-weight: 600; }
     .detail-section { padding: 14px 0; border-top: 1px solid var(--border); }
     .detail-section h4 { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); }
@@ -525,23 +525,60 @@
       };
     }
 
+    // Color-only organic blotch palettes inspired by the soft rose-to-peach wash
     function getWatercolorPalette(recipe) {
       const hay = `${recipe.name || ''} ${recipe.tags || ''} ${recipe.syrup_name || ''}`.toLowerCase();
       if (hay.includes('strawberry') || hay.includes('hibiscus') || hay.includes('rose')) {
-        return { base: '#F5EAE4', primary: 'rgba(194, 118, 118, 0.42)', secondary: 'rgba(110, 145, 92, 0.34)', accent: 'rgba(154, 100, 52, 0.25)' };
+        return { top: [247, 138, 178], bottom: [248, 194, 176], rim: [232, 108, 154] };
       }
-      if (hay.includes('yuzu') || hay.includes('citrus') || hay.includes('tangy') || hay.includes('maple')) {
-        return { base: '#F6EFE0', primary: 'rgba(205, 162, 74, 0.42)', secondary: 'rgba(104, 143, 86, 0.30)', accent: 'rgba(154, 100, 52, 0.28)' };
+      if (hay.includes('yuzu') || hay.includes('citrus') || hay.includes('tangy')) {
+        return { top: [246, 204, 104], bottom: [244, 162, 128], rim: [224, 174, 72] };
       }
-      if (hay.includes('sesame') || hay.includes('nutty') || hay.includes('pecan') || hay.includes('cookie')) {
-        return { base: '#F1E8DC', primary: 'rgba(112, 92, 78, 0.38)', secondary: 'rgba(154, 100, 52, 0.30)', accent: 'rgba(99, 135, 82, 0.26)' };
+      if (hay.includes('maple') || hay.includes('pecan') || hay.includes('cookie') || hay.includes('sesame') || hay.includes('nutty')) {
+        return { top: [216, 166, 134], bottom: [238, 204, 172], rim: [176, 122, 92] };
       }
       if (hay.includes('lavender') || hay.includes('herbal')) {
-        return { base: '#EFEAF2', primary: 'rgba(133, 116, 168, 0.34)', secondary: 'rgba(99, 135, 82, 0.36)', accent: 'rgba(184, 159, 130, 0.24)' };
+        return { top: [194, 164, 224], bottom: [236, 194, 212], rim: [158, 126, 196] };
       }
-      return { base: '#EFF3E8', primary: 'rgba(99, 135, 82, 0.42)', secondary: 'rgba(168, 196, 142, 0.48)', accent: 'rgba(154, 100, 52, 0.22)' };
+      return { top: [154, 196, 138], bottom: [218, 228, 176], rim: [108, 158, 96] };
     }
 
+    function rgba(rgb, a) {
+      return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`;
+    }
+
+    function traceScallopedBlotch(ctx, cx, cy, rx, ry, rng, points = 42, wobble = 0.22) {
+      const pts = [];
+      const phase1 = rng() * Math.PI * 2;
+      const phase2 = rng() * Math.PI * 2;
+      for (let i = 0; i < points; i++) {
+        const t = (i / points) * Math.PI * 2;
+        const wave =
+          1 +
+          Math.sin(t * 3 + phase1) * wobble * 0.55 +
+          Math.cos(t * 5 + phase2) * wobble * 0.35 +
+          (rng() - 0.5) * wobble * 0.5;
+        pts.push({
+          x: cx + Math.cos(t) * rx * wave,
+          y: cy + Math.sin(t) * ry * wave
+        });
+      }
+      ctx.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        const curr = pts[i];
+        const next = pts[(i + 1) % pts.length];
+        const midX = (curr.x + next.x) / 2;
+        const midY = (curr.y + next.y) / 2;
+        if (i === 0) {
+          const prev = pts[pts.length - 1];
+          ctx.moveTo((prev.x + curr.x) / 2, (prev.y + curr.y) / 2);
+        }
+        ctx.quadraticCurveTo(curr.x, curr.y, midX, midY);
+      }
+      ctx.closePath();
+    }
+
+    // Cross-browser deterministic watercolor blotch (no ctx.filter dependency)
     function getDrinkWatercolorDataUrl(recipe) {
       const key = `${recipe.name || ''}|${recipe.temp || ''}|${recipe.tags || ''}|${recipe.syrup_name || ''}`;
       if (watercolorCache.has(key)) return watercolorCache.get(key);
@@ -554,66 +591,79 @@
       const rng = mulberry32(hashSeed(key));
       const pal = getWatercolorPalette(recipe);
 
-      ctx.fillStyle = pal.base;
+      ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, W, H);
 
-      const paintWash = (cx, cy, rx, ry, color, lobes = 9) => {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate((rng() - 0.5) * 1.2);
+      // Soft outer pigment aura
+      for (let i = 0; i < 6; i++) {
+        const angle = (i / 6) * Math.PI * 2 + rng() * 0.5;
+        const cx = W * 0.5 + Math.cos(angle) * (46 + rng() * 28);
+        const cy = H * 0.5 + Math.sin(angle) * (24 + rng() * 18);
+        const r = 115 + rng() * 45;
+        const col = i < 3 ? pal.top : pal.bottom;
+        const g = ctx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r);
+        g.addColorStop(0, rgba(col, 0.24));
+        g.addColorStop(0.65, rgba(col, 0.10));
+        g.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = g;
         ctx.beginPath();
-        for (let i = 0; i <= lobes; i++) {
-          const angle = (i / lobes) * Math.PI * 2;
-          const jitter = 0.78 + rng() * 0.38;
-          const x = Math.cos(angle) * rx * jitter;
-          const y = Math.sin(angle) * ry * jitter;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.fillStyle = color;
-        ctx.filter = 'blur(26px)';
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
-      };
+      }
 
-      paintWash(W * 0.26, H * 0.54, 180, 120, pal.primary, 10);
-      paintWash(W * 0.70, H * 0.46, 195, 130, pal.secondary, 11);
-      paintWash(W * 0.50, H * 0.32, 130, 88, pal.accent, 8);
+      // Layered watercolor washes (top to bottom gradient feel)
+      const layers = [
+        { dx: -10, dy: -8, rx: 132, ry: 96, col: pal.top, alpha: 0.34, rim: 0.16 },
+        { dx: 18, dy: -22, rx: 112, ry: 82, col: pal.rim, alpha: 0.28, rim: 0.22 },
+        { dx: -18, dy: 24, rx: 124, ry: 88, col: pal.bottom, alpha: 0.38, rim: 0.15 },
+        { dx: 12, dy: 16, rx: 98, ry: 76, col: pal.bottom, alpha: 0.30, rim: 0.12 }
+      ];
 
-      // Soft botanical leaf silhouettes
-      const drawLeaf = (x, y, len, wid, angle, fill) => {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(angle);
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.quadraticCurveTo(len * 0.55, -wid, len, 0);
-        ctx.quadraticCurveTo(len * 0.55, wid, 0, 0);
-        ctx.fillStyle = fill;
+      layers.forEach((l) => {
+        const cx = W * 0.5 + l.dx + (rng() - 0.5) * 16;
+        const cy = H * 0.5 + l.dy + (rng() - 0.5) * 12;
+        traceScallopedBlotch(ctx, cx, cy, l.rx, l.ry, rng, 48, 0.24);
+        const grad = ctx.createRadialGradient(cx, cy - l.ry * 0.2, 10, cx, cy, Math.max(l.rx, l.ry) * 1.15);
+        grad.addColorStop(0, rgba(l.col, l.alpha * 0.65));
+        grad.addColorStop(0.75, rgba(l.col, l.alpha));
+        grad.addColorStop(1, rgba(l.col, l.alpha * 0.25));
+        ctx.fillStyle = grad;
         ctx.fill();
-        ctx.beginPath();
-        ctx.moveTo(4, 0);
-        ctx.lineTo(len * 0.88, 0);
-        ctx.strokeStyle = 'rgba(46, 31, 22, 0.24)';
-        ctx.lineWidth = 1.4;
+
+        // Subtle watercolor drying rim
+        ctx.strokeStyle = rgba(pal.rim, l.rim);
+        ctx.lineWidth = 2.2;
         ctx.stroke();
-        ctx.restore();
-      };
+      });
 
-      const baseAngle = -0.55 + (rng() - 0.5) * 0.4;
-      drawLeaf(W * 0.5, H * 0.68, 135, 36, baseAngle - 0.45, 'rgba(74, 107, 59, 0.34)');
-      drawLeaf(W * 0.5, H * 0.64, 150, 40, baseAngle + 0.38, 'rgba(99, 135, 82, 0.30)');
-      drawLeaf(W * 0.5, H * 0.56, 115, 28, baseAngle - 1.05, 'rgba(154, 100, 52, 0.20)');
-
-      // Fine paper grain speckles
-      for (let i = 0; i < 160; i++) {
-        const px = rng() * W;
-        const py = rng() * H;
-        const r = 0.6 + rng() * 1.4;
-        ctx.fillStyle = rng() > 0.5 ? 'rgba(46, 31, 22, 0.045)' : 'rgba(252, 249, 244, 0.14)';
+      // Luminous inner watercolor blooms (like backrun/lift highlights in the reference)
+      const blooms = [
+        { x: W * 0.48, y: H * 0.61, r: 68, a: 0.62 },
+        { x: W * 0.44, y: H * 0.36, r: 34, a: 0.45 },
+        { x: W * 0.58, y: H * 0.45, r: 28, a: 0.32 }
+      ];
+      blooms.forEach((b) => {
+        const bx = b.x + (rng() - 0.5) * 18;
+        const by = b.y + (rng() - 0.5) * 14;
+        const bg = ctx.createRadialGradient(bx, by, 2, bx, by, b.r);
+        bg.addColorStop(0, `rgba(255, 255, 255, ${b.a})`);
+        bg.addColorStop(0.7, `rgba(255, 253, 250, ${b.a * 0.45})`);
+        bg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = bg;
         ctx.beginPath();
-        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Tiny pigment flecks
+      for (let i = 0; i < 12; i++) {
+        const angle = rng() * Math.PI * 2;
+        const dist = 28 + rng() * 92;
+        const px = W * 0.5 + Math.cos(angle) * dist * 1.25;
+        const py = H * 0.5 + Math.sin(angle) * dist * 0.85;
+        ctx.fillStyle = rgba(pal.rim, 0.25 + rng() * 0.25);
+        ctx.beginPath();
+        ctx.arc(px, py, 0.8 + rng() * 1.3, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -691,7 +741,7 @@
         const artSrc = r.photo_url || getDrinkWatercolorDataUrl(r);
         return `
           <article class="card" onclick="openRecipe(${idx})">
-            <img class="card-art" src="${escapeHtml(artSrc)}" alt="" loading="lazy" />
+            <img class="card-art" src="${escapeHtml(artSrc)}" alt="" />
             <div class="card-body">
               <div class="card-top-row">
                 <span class="card-index">Plate No. ${String(idx + 1).padStart(2, '0')}</span>
