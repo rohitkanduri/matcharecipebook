@@ -149,3 +149,3622 @@
 
     .cover-center {
       width: 100%;
+      max-width: 560px;
+      margin: auto 0;
+      padding: 14px 0;
+    }
+
+    .watercolor-plant {
+      width: clamp(124px, 34vw, 172px);
+      height: clamp(124px, 34vw, 172px);
+      margin: 0 auto 12px;
+      opacity: 0;
+      transform: scale(0.9) translateY(8px);
+      animation: plantBloom 1.3s var(--ease-bloom) 0.25s forwards;
+    }
+    .watercolor-plant svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+    .plant-wash {
+      filter: url(#plant-watercolor);
+      mix-blend-mode: multiply;
+    }
+    .plant-vein {
+      stroke-dasharray: 160;
+      stroke-dashoffset: 160;
+      animation: drawStroke 1.6s var(--ease-editorial) 0.55s forwards;
+    }
+
+    .cover-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(40px, 11vw, 76px);
+      line-height: 0.98;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink-deep);
+      margin: 0;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: coverRise 1s var(--ease-editorial) 0.45s forwards;
+    }
+    .cover-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--matcha-deep);
+    }
+
+    .cover-rule {
+      width: 52px;
+      height: 1px;
+      background: var(--brass);
+      margin: 18px auto;
+      opacity: 0;
+      transform: scaleX(0.3);
+      animation: coverRuleExpand 0.9s var(--ease-editorial) 0.65s forwards;
+    }
+
+    .cover-dedication {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(16.5px, 4.2vw, 20px);
+      line-height: 1.45;
+      color: var(--ink-sage);
+      margin: 0 auto;
+      max-width: 430px;
+      padding: 0 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: coverRise 1s var(--ease-editorial) 0.75s forwards;
+    }
+
+    .cover-scroll-cue {
+      position: relative;
+      z-index: 4;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      color: var(--ink-deep);
+      opacity: 0;
+      animation: coverFadeIn 1s var(--ease-editorial) 1s forwards;
+    }
+    .cover-scroll-cue span {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-sage);
+      transition: color 0.2s ease;
+    }
+    .cover-scroll-cue:hover span {
+      color: var(--ink-deep);
+    }
+    .scroll-thread {
+      width: 1px;
+      height: 28px;
+      background: var(--border-strong);
+      position: relative;
+      overflow: hidden;
+    }
+    .scroll-thread::after {
+      content: "";
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--ink-deep);
+      animation: threadDrop 2.1s var(--ease-editorial) infinite;
+    }
+
+    @keyframes coverFadeIn { to { opacity: 1; } }
+    @keyframes plantBloom { to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes coverRise { to { opacity: 1; transform: translateY(0); } }
+    @keyframes coverRuleExpand { to { opacity: 1; transform: scaleX(1); } }
+    @keyframes drawStroke { to { stroke-dashoffset: 0; } }
+    @keyframes threadDrop {
+      0% { top: -100%; }
+      55% { top: 0%; }
+      100% { top: 100%; }
+    }
+
+    /* =========================================================
+       FULL-SCREEN INTERACTIVE BOOK INTERIOR & LEFT TOC
+       ========================================================= */
+    .book-interior {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      z-index: 3;
+      box-shadow: 0 -16px 36px rgba(46, 31, 22, 0.10);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (min-width: 900px) {
+      .book-interior {
+        grid-template-columns: 285px minmax(0, 1fr);
+      }
+    }
+    @media (min-width: 1280px) {
+      .book-interior {
+        grid-template-columns: 315px minmax(0, 1fr);
+      }
+    }
+
+    .toc-sidebar {
+      min-width: 0;
+      width: 100%;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border-strong);
+      padding: max(14px, env(safe-area-inset-top)) 16px 14px;
+      z-index: 20;
+    }
+
+    @media (min-width: 900px) {
+      .toc-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        border-bottom: none;
+        border-right: 1px solid var(--border-strong);
+        padding: 32px 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    }
+
+    .toc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 900px) {
+      .toc-header {
+        display: block;
+        border-bottom: 1px solid var(--border-strong);
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+      }
+    }
+
+    .cover-return {
+      background: none;
+      border: none;
+      color: var(--ink-sage);
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 4px 0;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .cover-return:hover { color: var(--ink-deep); }
+
+    .toc-book-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      line-height: 1.1;
+      font-weight: 600;
+      color: var(--ink-deep);
+      margin: 0;
+    }
+    @media (min-width: 900px) {
+      .toc-book-title {
+        font-size: 25px;
+        margin: 8px 0 2px;
+      }
+    }
+    .toc-book-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--matcha-deep);
+    }
+
+    .toc-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin: 0 0 10px;
+      display: none;
+    }
+    @media (min-width: 900px) {
+      .toc-eyebrow { display: block; }
+    }
+
+    .toc-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+    @media (min-width: 900px) {
+      .toc-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+
+    .toc-item {
+      width: 100%;
+      min-width: 0;
+      text-align: left;
+      background: rgba(252, 249, 244, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      color: var(--ink-body);
+      transition: all 0.18s ease;
+    }
+    @media (min-width: 900px) {
+      .toc-item {
+        background: transparent;
+        border-color: transparent;
+        padding: 10px 12px;
+        align-items: baseline;
+        gap: 10px;
+      }
+    }
+    .toc-item:hover {
+      background: rgba(252, 249, 244, 0.72);
+      border-color: var(--border);
+    }
+    .toc-item.active {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink-deep);
+      box-shadow: 0 2px 8px rgba(46, 31, 22, 0.08);
+    }
+    .toc-item-left {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+    @media (min-width: 900px) {
+      .toc-item-left { gap: 10px; }
+    }
+    .toc-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+    @media (min-width: 900px) {
+      .toc-num { font-size: 15px; min-width: 24px; }
+    }
+    .toc-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    @media (min-width: 900px) {
+      .toc-label { font-size: 18px; }
+    }
+    .toc-count {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-deep);
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .toc-subindex {
+      display: none;
+    }
+    @media (min-width: 900px) {
+      .toc-subindex {
+        display: block;
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border-strong);
+      }
+    }
+    .toc-season-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .toc-season-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-body);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .toc-season-btn:hover,
+    .toc-season-btn.active {
+      background: var(--ink-deep);
+      color: var(--surface);
+      border-color: var(--ink-deep);
+    }
+
+    .toc-footer {
+      display: none;
+    }
+    @media (min-width: 900px) {
+      .toc-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-strong);
+        margin-top: auto;
+      }
+    }
+
+    /* Right Reading Canvas (Warm Oat-Cream) */
+    .book-canvas {
+      min-width: 0;
+      width: 100%;
+      padding: 20px 16px 96px;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 900px) {
+      .book-canvas {
+        padding: clamp(22px, 3.5vw, 42px) clamp(20px, 4vw, 48px) 96px;
+      }
+    }
+
+    .chapter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .chapter-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+    .chapter-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      margin: 0;
+      font-size: clamp(30px, 7vw, 44px);
+      line-height: 1.04;
+      font-weight: 600;
+      color: var(--ink-deep);
+    }
+    .chapter-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--matcha-deep);
+    }
+    .chapter-subtitle {
+      margin: 6px 0 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.4;
+      color: var(--ink-sage);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .header-actions { width: auto; }
+    }
+    .btn-editorial {
+      background: var(--surface);
+      color: var(--ink-deep);
+      border: 1px solid var(--ink-deep);
+      border-radius: 3px;
+      padding: 9px 13px;
+      font-family: 'Inter', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-editorial:hover, .btn-editorial:active {
+      background: var(--ink-deep);
+      color: var(--surface);
+    }
+    .btn-editorial.social {
+      background: var(--matcha-soft);
+      border-color: var(--matcha-deep);
+      color: var(--matcha-deep);
+    }
+    .btn-editorial.social:hover {
+      background: var(--matcha-deep);
+      color: var(--surface);
+    }
+    .btn-editorial.primary {
+      background: var(--ink-deep);
+      color: var(--surface);
+    }
+    .btn-editorial.primary:hover {
+      background: #463022;
+    }
+
+    .chapter-view {
+      display: none;
+      min-width: 0;
+    }
+    .chapter-view.active {
+      display: block;
+      animation: chapterFade 0.35s var(--ease-editorial);
+    }
+    @keyframes chapterFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Search & Filter Toolbar */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .search-box {
+      width: 100%;
+      padding: 12px 14px 12px 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink-deep);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    @media (min-width: 768px) {
+      .search-box { font-size: 14.5px; }
+    }
+    .search-box::placeholder {
+      color: var(--ink-muted);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+    }
+    .search-box:focus {
+      border-color: var(--ink-deep);
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    /* Apothecary Mood Selector */
+    .mood-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 720px) {
+      .mood-panel { padding: 18px 20px; margin-bottom: 24px; }
+    }
+    .mood-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .mood-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink-deep);
+    }
+    .btn-clear {
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--brass);
+      padding: 0 0 1px;
+      color: var(--brass);
+      font-weight: 600;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: none;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .filter-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .filter-group.full {
+        grid-column: 1 / -1;
+      }
+    }
+    .tag-group-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+      margin: 0 0 7px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sticker-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-sidebar);
+      color: var(--ink-body);
+      border-radius: 3px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+    .sticker-pill:hover {
+      border-color: var(--ink-deep);
+    }
+    .sticker-pill.active {
+      background: var(--ink-deep);
+      color: var(--surface);
+      border-color: var(--ink-deep);
+    }
+
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-sage);
+      font-weight: 600;
+    }
+    .sync-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .sync-dot.live { background: var(--matcha-deep); }
+
+    /* Full-Width Fluid Recipe Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    @media (min-width: 620px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 22px;
+      }
+    }
+    .card {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition:
+        transform 0.22s var(--ease-editorial),
+        border-color 0.2s ease,
+        box-shadow 0.25s ease;
+    }
+    .card:hover {
+      border-color: var(--ink-deep);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(46, 31, 22, 0.10);
+    }
+    /* Watercolor Botanical & Ingredient Plate on Card Front */
+    .card-img {
+      height: 188px;
+      width: 100%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(252, 249, 244, 0.94) 0%, rgba(242, 233, 219, 0.88) 65%, rgba(232, 220, 202, 0.96) 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 12px;
+    }
+    .card-img::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(154, 100, 52, 0.22);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .card-watercolor-art {
+      width: 138px;
+      height: 138px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s var(--ease-editorial);
+      z-index: 1;
+    }
+    .card-watercolor-art svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+    .card:hover .card-watercolor-art {
+      transform: scale(1.06) translateY(-2px);
+    }
+    .temp-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      background: rgba(252, 249, 244, 0.92);
+      border: 1px solid var(--border-strong);
+      padding: 3px 9px;
+      border-radius: 2px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-deep);
+    }
+    .social-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: var(--matcha-soft);
+      border: 1px solid var(--matcha-mid);
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--matcha-deep);
+    }
+    .card-body {
+      padding: 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-index {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 5px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      line-height: 1.18;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--ink-deep);
+    }
+    .card-ratio {
+      font-size: 12.5px;
+      color: var(--ink-sage);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+    }
+    .mini-sticker {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border);
+      color: var(--ink-body);
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+    .mini-sticker.social-tag {
+      background: var(--matcha-soft);
+      border-color: var(--matcha-mid);
+      color: var(--matcha-deep);
+      font-weight: 600;
+    }
+    .syrup-indicator {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--ink-deep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .syrup-indicator span {
+      color: var(--matcha-deep);
+      background: var(--matcha-soft);
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Formatted Bulleted & Numbered Lists for Ingredients & Steps */
+    .editorial-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-body);
+    }
+    .editorial-list li {
+      margin-bottom: 7px;
+      padding-left: 4px;
+    }
+    .editorial-list li:last-child {
+      margin-bottom: 0;
+    }
+    ol.editorial-list {
+      list-style-type: decimal;
+    }
+    ol.editorial-list li::marker {
+      color: var(--brass);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    ul.editorial-list {
+      list-style-type: disc;
+    }
+    ul.editorial-list li::marker {
+      color: var(--brass);
+    }
+    .syrup-card .editorial-list,
+    .syrup-box .editorial-list {
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    /* Chapter II: House Syrup Apothecary Grid */
+    .syrup-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    @media (min-width: 680px) {
+      .syrup-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 22px;
+      }
+    }
+    .syrup-card {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .syrup-card-yield {
+      font-size: 11.5px;
+      color: var(--ink-sage);
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .syrup-card h4 {
+      margin: 14px 0 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .syrup-paired-link {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    /* =========================================================
+       CHAPTER III: BELI-STYLE MATCHA POWDER RANKINGS
+       ========================================================= */
+    .beli-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tier-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tier-tab {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-body);
+      border-radius: 3px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tier-tab.active {
+      background: var(--ink-deep);
+      color: var(--surface);
+      border-color: var(--ink-deep);
+    }
+
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .rank-card {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .rank-card {
+        padding: 18px 20px;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 18px;
+      }
+    }
+    .rank-card:hover {
+      border-color: var(--ink-deep);
+      box-shadow: 0 6px 18px rgba(46, 31, 22, 0.08);
+    }
+
+    .rank-medal {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .rank-medal { width: 58px; height: 58px; }
+    }
+    .rank-medal.tier-loved {
+      background: var(--matcha-soft);
+      border-color: var(--matcha-mid);
+      color: var(--matcha-deep);
+    }
+    .rank-medal.tier-liked {
+      background: var(--amber-soft);
+      border-color: var(--brass);
+      color: var(--ink-deep);
+    }
+    .rank-medal.tier-meh {
+      background: var(--rose-soft);
+      border-color: #C29182;
+      color: var(--ink-body);
+    }
+    .rank-score {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .rank-pos {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    .rank-main {
+      min-width: 0;
+    }
+    .rank-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .rank-brand {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .tier-pill {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+    .tier-pill.loved { background: var(--matcha-soft); color: var(--matcha-deep); }
+    .tier-pill.liked { background: var(--amber-soft); color: var(--ink-deep); }
+    .tier-pill.meh { background: var(--rose-soft); color: var(--ink-body); }
+
+    .rank-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink-deep);
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+    .rank-note {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .rank-actions-col {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    @media (min-width: 640px) {
+      .rank-actions-col {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-end;
+        border-top: none;
+        padding-top: 0;
+        gap: 8px;
+      }
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--bg-sidebar);
+      color: var(--ink-deep);
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      padding: 7px 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all 0.16s ease;
+    }
+    .link-btn:hover {
+      background: var(--ink-deep);
+      color: var(--surface);
+      border-color: var(--ink-deep);
+    }
+    .link-btn.matcha-accent {
+      background: var(--matcha-soft);
+      border-color: var(--matcha-deep);
+      color: var(--matcha-deep);
+    }
+    .link-btn.matcha-accent:hover {
+      background: var(--matcha-deep);
+      color: var(--surface);
+    }
+    .nudge-group {
+      display: inline-flex;
+      gap: 4px;
+      margin-left: auto;
+    }
+    .nudge-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-sage);
+      border-radius: 3px;
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .nudge-btn:hover:not(:disabled) {
+      border-color: var(--ink-deep);
+      color: var(--ink-deep);
+    }
+    .nudge-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Beli Pairwise Head-to-Head Arena inside Modal */
+    .tier-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .tier-choice-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      color: var(--ink-deep);
+      border-radius: 4px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .tier-choice-btn small {
+      display: block;
+      font-weight: 400;
+      font-size: 10px;
+      color: var(--ink-sage);
+      margin-top: 2px;
+    }
+    .tier-choice-btn.selected-loved {
+      background: var(--matcha-soft);
+      border-color: var(--matcha-deep);
+      color: var(--matcha-deep);
+    }
+    .tier-choice-btn.selected-liked {
+      background: var(--amber-soft);
+      border-color: var(--brass);
+      color: var(--ink-deep);
+    }
+    .tier-choice-btn.selected-meh {
+      background: var(--rose-soft);
+      border-color: #B47B6E;
+      color: var(--ink-deep);
+    }
+
+    .duel-box {
+      text-align: center;
+      padding: 10px 4px;
+    }
+    .duel-cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    @media (min-width: 520px) {
+      .duel-cards {
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 12px;
+      }
+    }
+    .duel-pick {
+      background: var(--bg-sidebar);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 18px 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+    .duel-pick:hover {
+      background: var(--matcha-soft);
+      border-color: var(--matcha-deep);
+      transform: translateY(-2px);
+    }
+    .duel-pick .brand {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 6px;
+    }
+    .duel-pick .name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink-deep);
+      line-height: 1.15;
+    }
+    .duel-vs {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--brass);
+    }
+
+    /* Chapter IV: Whisking & Ratio Guide */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    @media (min-width: 620px) {
+      .guide-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+      }
+    }
+    .guide-card {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .guide-spec {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .guide-spec:last-of-type {
+      border-bottom: none;
+      margin-bottom: 10px;
+    }
+    .guide-spec span:first-child {
+      color: var(--ink-sage);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+    .guide-spec span:last-child {
+      color: var(--ink-deep);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Mobile Floating Action Buttons */
+    .mobile-fab-bar {
+      position: fixed;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      right: 14px;
+      left: 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .mobile-fab-bar .fab {
+      pointer-events: auto;
+    }
+    .fab {
+      background: var(--ink-deep);
+      color: var(--surface);
+      border: 1px solid var(--ink-deep);
+      border-radius: 3px;
+      padding: 10px 12px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(46, 31, 22, 0.25);
+      cursor: pointer;
+    }
+    .fab.social {
+      background: var(--matcha-soft);
+      border-color: var(--matcha-deep);
+      color: var(--matcha-deep);
+    }
+    .fab.secondary {
+      background: var(--surface);
+      color: var(--ink-deep);
+    }
+    @media (min-width: 900px) {
+      .mobile-fab-bar { display: none; }
+    }
+
+    /* Folio Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(46, 31, 22, 0.48);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 680px;
+      max-height: 91svh;
+      overflow-y: auto;
+      border-top: 1px solid var(--border-strong);
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      padding: 22px 18px max(32px, env(safe-area-inset-bottom));
+      animation: slideUp 0.26s var(--ease-editorial);
+    }
+    @media (min-width: 680px) {
+      .modal-backdrop { align-items: center; padding: 24px; }
+      .modal-sheet {
+        border-radius: var(--radius);
+        max-height: 88vh;
+        padding: 26px 24px 38px;
+        border: 1px solid var(--border-strong);
+      }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 3px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--ink-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-close:hover { border-color: var(--ink-deep); }
+    .detail-hero {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .detail-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--ink-deep);
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.12;
+      font-weight: 600;
+    }
+    .detail-section {
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+    .detail-section h4 {
+      margin: 0 0 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--brass);
+    }
+    .detail-text {
+      margin: 0;
+      white-space: pre-line;
+      line-height: 1.65;
+      font-size: 14px;
+      color: var(--ink-body);
+    }
+    .syrup-box {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .syrup-box-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+    .syrup-box h4 {
+      margin: 0 0 6px;
+      color: var(--ink-deep);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+    }
+    .syrup-subhead {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin: 12px 0 6px;
+    }
+
+    /* Social Link Importer Input Row */
+    .url-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .url-input-row .form-control {
+      flex: 1;
+      min-width: 0;
+    }
+    .btn-inline {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-deep);
+      border-radius: 4px;
+      padding: 0 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-inline:hover {
+      background: var(--ink-deep);
+      color: var(--surface);
+      border-color: var(--ink-deep);
+    }
+    .social-status-banner {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 4px;
+      background: var(--matcha-soft);
+      border: 1px solid var(--matcha-mid);
+      color: var(--matcha-deep);
+      font-size: 12px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: var(--ink-deep);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      color: var(--ink-deep);
+      font-family: inherit;
+      font-size: 16px;
+    }
+    @media (min-width: 768px) {
+      .form-control { font-size: 14px; }
+    }
+    .form-control::placeholder { color: var(--ink-muted); }
+    .form-control:focus { outline: none; border-color: var(--ink-deep); background: var(--surface); }
+    textarea.form-control { min-height: 82px; resize: vertical; line-height: 1.5; }
+    .btn-submit {
+      width: 100%;
+      background: var(--ink-deep);
+      color: var(--surface);
+      border: none;
+      border-radius: 3px;
+      padding: 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+    .toast {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink-deep);
+      color: var(--surface);
+      border: 1px solid var(--brass);
+      padding: 10px 18px;
+      border-radius: 3px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+      z-index: 100;
+      white-space: nowrap;
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cover-frame, .watercolor-plant {
+        transition: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Watercolor Plant SVG Filter Defs -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="plant-watercolor" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="8" result="leafNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="leafNoise" scale="5.5" xChannelSelector="R" yChannelSelector="G" result="leafDisplaced" />
+        <feGaussianBlur in="leafDisplaced" stdDeviation="0.9" />
+      </filter>
+
+      <radialGradient id="plant-halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#D4B895" stop-opacity="0.34" />
+        <stop offset="65%" stop-color="#B0936E" stop-opacity="0.16" />
+        <stop offset="100%" stop-color="#4A6B3E" stop-opacity="0.0" />
+      </radialGradient>
+
+      <linearGradient id="leaf-wash-young" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#A8C48E" stop-opacity="0.74" />
+        <stop offset="55%" stop-color="#799D63" stop-opacity="0.84" />
+        <stop offset="100%" stop-color="#517541" stop-opacity="0.90" />
+      </linearGradient>
+
+      <linearGradient id="leaf-wash-ceremonial" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="#8BAE74" stop-opacity="0.76" />
+        <stop offset="60%" stop-color="#5D824B" stop-opacity="0.88" />
+        <stop offset="100%" stop-color="#3B5D30" stop-opacity="0.94" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- FULL-SCREEN BOOK COVER ENTRANCE -->
+  <section id="bookCover" class="book-cover" aria-label="Book Cover">
+    <div id="coverFrame" class="cover-frame">
+      <div class="cover-top-meta">Edition I &nbsp;•&nbsp; Private Tea Compendium</div>
+
+      <div class="cover-center">
+        <div class="watercolor-plant" aria-hidden="true">
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="92" r="56" fill="url(#plant-halo)" />
+
+            <path class="plant-wash" fill="url(#leaf-wash-ceremonial)" d="M88,124 C65,123 41,111 28,92 C48,86 73,93 90,113 Z" />
+            <path class="plant-wash" fill="#3B5D30" fill-opacity="0.28" d="M88,124 C68,122 46,113 33,96 C52,99 72,108 88,124 Z" />
+
+            <path class="plant-wash" fill="url(#leaf-wash-ceremonial)" d="M92,110 C115,109 140,96 153,76 C132,71 107,79 91,99 Z" />
+            <path class="plant-wash" fill="#3B5D30" fill-opacity="0.26" d="M92,110 C112,108 135,98 148,80 C129,84 109,94 92,110 Z" />
+
+            <path class="plant-wash" fill="url(#leaf-wash-young)" d="M90,88 C68,84 48,68 40,46 C61,44 81,56 92,78 Z" />
+            <path class="plant-wash" fill="url(#leaf-wash-young)" d="M91,74 C112,70 131,55 138,34 C117,33 98,45 90,66 Z" />
+
+            <path class="plant-wash" fill="url(#leaf-wash-young)" d="M90,54 C84,39 85,22 92,12 C98,23 98,39 92,54 Z" />
+            <path class="plant-wash" fill="#9AB388" fill-opacity="0.55" d="M90,52 C79,43 74,31 76,21 C85,27 90,38 91,52 Z" />
+
+            <path class="plant-vein" d="M89,162 C91,134 90,94 91,52" stroke="#5E4634" stroke-width="1.45" stroke-linecap="round" />
+            <path class="plant-vein" d="M89,122 C69,115 48,104 31,93" stroke="#364E2C" stroke-width="0.95" stroke-linecap="round" />
+            <path class="plant-vein" d="M91,108 C111,100 132,89 150,78" stroke="#364E2C" stroke-width="0.95" stroke-linecap="round" />
+            <path class="plant-vein" d="M90,86 C72,76 55,62 42,48" stroke="#3B5D30" stroke-width="0.85" stroke-linecap="round" />
+            <path class="plant-vein" d="M91,72 C108,62 124,49 136,36" stroke="#3B5D30" stroke-width="0.85" stroke-linecap="round" />
+            <path class="plant-vein" d="M68,113 L59,102 M56,107 L47,97 M112,99 L121,88 M124,93 L133,82 M70,73 L64,61 M110,60 L116,48" stroke="#3B5D30" stroke-opacity="0.65" stroke-width="0.7" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 class="cover-title">Sindu’s<br><em>Matcha</em> Book</h1>
+        <div class="cover-rule"></div>
+        <p class="cover-dedication">A curated archive of ceremonial whisks, house-reduced syrups, and ranked tea tins.</p>
+      </div>
+
+      <button type="button" class="cover-scroll-cue" onclick="openBookToPageOne()">
+        <span>Scroll to Open</span>
+        <div class="scroll-thread"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- FULL-SCREEN INTERACTIVE BOOK INTERIOR -->
+  <div id="bookInterior" class="book-interior">
+
+    <!-- LEFT INDEXED TABLE OF CONTENTS -->
+    <aside class="toc-sidebar" aria-label="Table of Contents">
+      <div>
+        <div class="toc-header">
+          <div class="toc-book-title">Sindu’s <em>Matcha</em> Book</div>
+          <button type="button" class="cover-return" onclick="returnToCover()">↑ Cover</button>
+        </div>
+
+        <div class="toc-eyebrow">Table of Contents</div>
+        <nav class="toc-nav" aria-label="Book Chapters">
+          <button type="button" class="toc-item active" data-chapter="drinks" onclick="switchChapter('drinks')">
+            <span class="toc-item-left">
+              <span class="toc-num">I.</span>
+              <span class="toc-label">Drink Index</span>
+            </span>
+            <span id="tocDrinkCount" class="toc-count">5</span>
+          </button>
+
+          <button type="button" class="toc-item" data-chapter="syrups" onclick="switchChapter('syrups')">
+            <span class="toc-item-left">
+              <span class="toc-num">II.</span>
+              <span class="toc-label">Syrups</span>
+            </span>
+            <span id="tocSyrupCount" class="toc-count">5</span>
+          </button>
+
+          <button type="button" class="toc-item" data-chapter="rankings" onclick="switchChapter('rankings')">
+            <span class="toc-item-left">
+              <span class="toc-num">III.</span>
+              <span class="toc-label">Rankings</span>
+            </span>
+            <span id="tocPowderCount" class="toc-count">4</span>
+          </button>
+
+          <button type="button" class="toc-item" data-chapter="ratios" onclick="switchChapter('ratios')">
+            <span class="toc-item-left">
+              <span class="toc-num">IV.</span>
+              <span class="toc-label">Ratios</span>
+            </span>
+            <span class="toc-count">4</span>
+          </button>
+        </nav>
+
+        <div class="toc-subindex">
+          <div class="toc-eyebrow">Index by Season</div>
+          <div class="toc-season-links" id="tocSeasonLinks"></div>
+        </div>
+      </div>
+
+      <div class="toc-footer">
+        <button type="button" class="btn-editorial social" style="width:100%;" onclick="openSocialModal()">+ Import Social Link</button>
+        <button type="button" class="btn-editorial" style="width:100%;" onclick="openRankModal()">+ Rank a Matcha Tin</button>
+        <button type="button" class="btn-editorial primary" style="width:100%;" onclick="openAddModal()">+ Archive New Drink</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT READING PANE -->
+    <main class="book-canvas">
+
+      <!-- CHAPTER I: THE DRINK INDEX -->
+      <section id="chapter-drinks" class="chapter-view active">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter I &nbsp;•&nbsp; Compendium Archive</div>
+            <h2 class="chapter-title">The <em>Drink</em> Index</h2>
+            <p class="chapter-subtitle">Browse every recorded latte, cloud, fizz, and saved social media inspiration.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-editorial social" onclick="openSocialModal()">+ Import Social Link</button>
+            <button type="button" class="btn-editorial" onclick="surpriseMe()">Curator’s Choice</button>
+            <button type="button" class="btn-editorial primary" onclick="openAddModal()">+ Archive New Drink</button>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" class="search-box" placeholder="Search by drink title, botanical, social media, or syrup..." oninput="renderRecipes()" />
+        </div>
+
+        <section class="mood-panel">
+          <div class="mood-header">
+            <h3 class="mood-title">Filter by Profile &amp; Season</h3>
+            <button id="clearFiltersBtn" class="btn-clear" onclick="clearFilters()">Clear Selection</button>
+          </div>
+
+          <div class="filter-grid">
+            <div class="filter-group">
+              <div class="tag-group-label">Season</div>
+              <div class="tag-row" id="seasonTags"></div>
+            </div>
+
+            <div class="filter-group">
+              <div class="tag-group-label">Preparation &amp; Texture</div>
+              <div class="tag-row" id="tempTags"></div>
+            </div>
+
+            <div class="filter-group">
+              <div class="tag-group-label">Source</div>
+              <div class="tag-row" id="sourceTags"></div>
+            </div>
+
+            <div class="filter-group full">
+              <div class="tag-group-label">Tasting Notes</div>
+              <div class="tag-row" id="flavorTags"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="results-bar">
+          <span id="recipeCount">Loading Archive...</span>
+          <span id="syncStatus"><span class="sync-dot"></span>Connecting</span>
+        </div>
+
+        <div id="recipeGrid" class="grid"></div>
+      </section>
+
+      <!-- CHAPTER II: HOUSE SYRUP APOTHECARY -->
+      <section id="chapter-syrups" class="chapter-view">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter II &nbsp;•&nbsp; House Reductions</div>
+            <h2 class="chapter-title">Syrup <em>Apothecary</em></h2>
+            <p class="chapter-subtitle">Small-batch botanical syrups, cordials, and compotes paired with your matcha archive.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-editorial primary" onclick="openAddModal()">+ Record Syrup with Drink</button>
+          </div>
+        </div>
+
+        <div id="syrupGrid" class="syrup-grid"></div>
+      </section>
+
+      <!-- CHAPTER III: BELI-STYLE MATCHA POWDER RANKINGS -->
+      <section id="chapter-rankings" class="chapter-view">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter III &nbsp;•&nbsp; Personal Tea Leaderboard</div>
+            <h2 class="chapter-title">Matcha <em>Rankings</em></h2>
+            <p class="chapter-subtitle">Head-to-head ranked tins, origins, tasting notes, and links to restock favorites.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-editorial primary" onclick="openRankModal()">+ Rank a Matcha</button>
+          </div>
+        </div>
+
+        <div class="beli-toolbar">
+          <div class="tier-tabs" id="powderTierTabs">
+            <button type="button" class="tier-tab active" data-tier="all" onclick="setPowderTierFilter('all')">All Ranked</button>
+            <button type="button" class="tier-tab" data-tier="loved" onclick="setPowderTierFilter('loved')">Loved It</button>
+            <button type="button" class="tier-tab" data-tier="liked" onclick="setPowderTierFilter('liked')">Liked It</button>
+            <button type="button" class="tier-tab" data-tier="meh" onclick="setPowderTierFilter('meh')">Not For Me</button>
+          </div>
+          <span style="font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-sage); font-weight:600;">
+            Ranked via Pairwise Comparison
+          </span>
+        </div>
+
+        <div id="powderRankingList" class="ranking-list"></div>
+      </section>
+
+      <!-- CHAPTER IV: WHISKING & RATIO GUIDE -->
+      <section id="chapter-ratios" class="chapter-view">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter IV &nbsp;•&nbsp; Preparation Reference</div>
+            <h2 class="chapter-title">Whisking &amp; <em>Ratios</em></h2>
+            <p class="chapter-subtitle">Standard water temperatures, gram weights, and chasen techniques for consistent micro-foam.</p>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <div class="card-index">Preparation 01</div>
+            <h3 class="card-title">Iced Ceremonial Latte</h3>
+            <div class="guide-spec"><span>Matcha</span><span>3.0g – 3.5g (2 chashaku)</span></div>
+            <div class="guide-spec"><span>Water</span><span>35ml at 175°F (80°C)</span></div>
+            <div class="guide-spec"><span>Milk &amp; Syrup</span><span>110ml milk + 15ml syrup</span></div>
+            <p class="detail-text" style="font-size:13px; color:var(--ink-sage);">Sift matcha first. Whisk in a brisk “M” motion for 20 seconds until glossy micro-foam forms, then float slowly over iced milk.</p>
+          </article>
+
+          <article class="guide-card">
+            <div class="card-index">Preparation 02</div>
+            <h3 class="card-title">Cold-Whisked Velvet</h3>
+            <div class="guide-spec"><span>Matcha</span><span>3.5g first-harvest</span></div>
+            <div class="guide-spec"><span>Liquid Base</span><span>40ml cold milk (38°F)</span></div>
+            <div class="guide-spec"><span>Pour Over</span><span>100ml milk + ice</span></div>
+            <p class="detail-text" style="font-size:13px; color:var(--ink-sage);">Whisking directly in cold milk mutes bitterness and highlights creamy L-theanine sweetness—ideal for nutty or floral syrups.</p>
+          </article>
+
+          <article class="guide-card">
+            <div class="card-index">Preparation 03</div>
+            <h3 class="card-title">Traditional Usucha</h3>
+            <div class="guide-spec"><span>Matcha</span><span>2.0g ceremonial</span></div>
+            <div class="guide-spec"><span>Water</span><span>65ml at 165°F–170°F</span></div>
+            <div class="guide-spec"><span>Finish</span><span>Fine jade crema</span></div>
+            <p class="detail-text" style="font-size:13px; color:var(--ink-sage);">Pre-warm the chawan, discard water, and whisk rapidly near the surface to break large bubbles into a tight, creamy foam.</p>
+          </article>
+
+          <article class="guide-card">
+            <div class="card-index">Preparation 04</div>
+            <h3 class="card-title">Cloud Cream Topper</h3>
+            <div class="guide-spec"><span>Heavy Cream</span><span>30ml cold whipping cream</span></div>
+            <div class="guide-spec"><span>Sweetener</span><span>5–8ml house syrup</span></div>
+            <div class="guide-spec"><span>Texture</span><span>Thick, ribbon-pourable</span></div>
+            <p class="detail-text" style="font-size:13px; color:var(--ink-sage);">Froth cold cream and syrup for 12–15 seconds until thickened like melted ice cream so it suspends cleanly above the matcha.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Quick-Action Bar -->
+  <div class="mobile-fab-bar">
+    <button type="button" class="fab social" onclick="openSocialModal()">+ Social</button>
+    <button type="button" class="fab secondary" onclick="openRankModal()">+ Rank</button>
+    <button type="button" class="fab" onclick="openAddModal()">+ Drink</button>
+  </div>
+
+  <!-- Recipe Folio Modal -->
+  <div id="detailModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'detailModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span id="detailTemp" class="mini-sticker" style="text-transform:uppercase; letter-spacing:0.12em;"></span>
+        <button class="btn-close" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Import Social Media Recipe Modal -->
+  <div id="socialModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'socialModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div>
+          <div class="chapter-kicker" style="margin-bottom:2px;">Auto-Tagged • From Social Media</div>
+          <h2 class="mood-title">Import Reel, TikTok, or Post</h2>
+        </div>
+        <button class="btn-close" onclick="closeModal('socialModal')">✕</button>
+      </div>
+
+      <form id="socialForm" onsubmit="submitSocialRecipe(event)">
+        <div class="form-group">
+          <label>Social Media Link (Instagram Reel, TikTok, YouTube, etc.) *</label>
+          <div class="url-input-row">
+            <input type="url" id="socUrl" class="form-control" placeholder="https://www.instagram.com/reel/... or tiktok.com/..." required oninput="handleSocialUrlChange()" />
+            <button type="button" class="btn-inline" onclick="pasteSocialUrl()">Paste</button>
+            <button type="button" class="btn-inline" id="socFetchBtn" onclick="fetchSocialMetadata()">Fetch</button>
+          </div>
+          <div id="socStatusBanner" class="social-status-banner"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Drink Title *</label>
+          <input type="text" id="socName" class="form-control" placeholder="e.g., Honey Lavender Cloud Matcha" required />
+        </div>
+
+        <div class="form-group">
+          <label>Paste Caption or Notes (Optional — auto-fills ingredients &amp; steps)</label>
+          <textarea id="socCaption" class="form-control" placeholder="Optional: copy &amp; paste the caption from the Reel/TikTok here, or leave blank to save the link directly." oninput="parseSocialCaptionPreview()"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Serving Style</label>
+          <select id="socTemp" class="form-control">
+            <option value="Iced">Iced</option>
+            <option value="Cloud / Foam">Cloud / Foam</option>
+            <option value="Hot">Hot</option>
+            <option value="Fizzy">Fizzy</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Tags (Automatically includes “From Social Media”)</label>
+          <div class="tag-row" id="socialFormTagSelector"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Ingredients (Editable)</label>
+          <textarea id="socIngredients" class="form-control" placeholder="Leave blank to save as a quick social bookmark, or list ingredients here..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Preparation Steps (Editable)</label>
+          <textarea id="socSteps" class="form-control" placeholder="Leave blank to link directly to the video, or add notes/steps..."></textarea>
+        </div>
+
+        <button type="submit" id="socSubmitBtn" class="btn-submit">Save Social Media Recipe</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Manual Recipe Modal -->
+  <div id="addModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'addModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="mood-title">New Compendium Entry</h2>
+        <button class="btn-close" onclick="closeModal('addModal')">✕</button>
+      </div>
+
+      <form id="recipeForm" onsubmit="submitRecipe(event)">
+        <div class="form-group">
+          <label>Drink Title *</label>
+          <input type="text" id="fName" class="form-control" placeholder="e.g., Honey Lavender Matcha Latte" required />
+        </div>
+
+        <div class="form-group">
+          <label>Photograph (Optional — shown inside recipe sheet)</label>
+          <input type="file" id="fPhoto" class="form-control" accept="image/*" />
+        </div>
+
+        <div class="form-group">
+          <label>Tasting, Source &amp; Season Tags</label>
+          <div class="tag-row" id="formTagSelector"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Serving Style *</label>
+          <select id="fTemp" class="form-control">
+            <option value="Iced">Iced</option>
+            <option value="Hot">Hot</option>
+            <option value="Cloud / Foam">Cloud / Foam</option>
+            <option value="Fizzy">Fizzy</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Matcha Ratio &amp; Temperature</label>
+          <input type="text" id="fRatio" class="form-control" placeholder="e.g., 3g ceremonial matcha + 35ml water (175°F)" />
+        </div>
+
+        <div class="form-group">
+          <label>Ingredients *</label>
+          <textarea id="fIngredients" class="form-control" placeholder="3g ceremonial matcha&#10;120ml oat milk&#10;15ml house syrup&#10;Ice" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Method (one step per line) *</label>
+          <textarea id="fSteps" class="form-control" placeholder="Sift and whisk matcha until micro-foam forms.&#10;Pour milk and syrup over ice, then float matcha on top." required></textarea>
+        </div>
+
+        <div class="syrup-box">
+          <div class="syrup-box-eyebrow">Apothecary Reduction</div>
+          <h4>House Syrup Pairing (Optional)</h4>
+          <p style="font-size:12.5px; color:var(--ink-sage); margin:0 0 12px;">Record a custom syrup alongside this entry.</p>
+          <div class="form-group">
+            <label>Syrup Name</label>
+            <input type="text" id="sName" class="form-control" placeholder="e.g., Toasted Brown Sugar & Ginger" />
+          </div>
+          <div class="form-group">
+            <label>Yield &amp; Shelf Life</label>
+            <input type="text" id="sYield" class="form-control" placeholder="e.g., Makes 1 cup • Keeps 2 weeks refrigerated" />
+          </div>
+          <div class="form-group">
+            <label>Syrup Ingredients</label>
+            <textarea id="sIngredients" class="form-control" placeholder="1/2 cup dark brown sugar&#10;1/2 cup water&#10;4 slices fresh ginger"></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Reduction Steps</label>
+            <textarea id="sSteps" class="form-control" placeholder="Simmer for 6 minutes until glossy.&#10;Cool completely and strain into a glass bottle."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">Save Entry to Archive</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Beli-Style Rank a Matcha Modal -->
+  <div id="rankModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'rankModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="mood-title" id="rankModalTitle">Rank a Matcha Tin</h2>
+        <button class="btn-close" onclick="closeModal('rankModal')">✕</button>
+      </div>
+
+      <form id="rankFormStep1" onsubmit="startBeliComparison(event)">
+        <div class="form-group">
+          <label>Matcha Tin / Cultivar Name *</label>
+          <input type="text" id="pName" class="form-control" placeholder="e.g., Sayaka, Isuzu, or Ceremonial First Harvest" required />
+        </div>
+
+        <div class="form-group">
+          <label>Brand / Tea House *</label>
+          <input type="text" id="pBrand" class="form-control" placeholder="e.g., Ippodo Tea, Marukyu Koyamaen, Nami Matcha" required />
+        </div>
+
+        <div class="form-group">
+          <label>Origin / Harvest Notes (Optional)</label>
+          <input type="text" id="pOrigin" class="form-control" placeholder="e.g., Uji, Kyoto • First Harvest" />
+        </div>
+
+        <div class="form-group">
+          <label>Link to the Matcha (Optional)</label>
+          <input type="url" id="pLink" class="form-control" placeholder="https://..." />
+        </div>
+
+        <div class="form-group">
+          <label>How Did You Feel About It? *</label>
+          <div class="tier-choice-grid">
+            <button type="button" class="tier-choice-btn selected-loved" data-tier="loved" onclick="selectInitialTier('loved')">
+              Loved It
+              <small>Top-shelf rotation</small>
+            </button>
+            <button type="button" class="tier-choice-btn" data-tier="liked" onclick="selectInitialTier('liked')">
+              Liked It
+              <small>Solid daily whisk</small>
+            </button>
+            <button type="button" class="tier-choice-btn" data-tier="meh" onclick="selectInitialTier('meh')">
+              Not For Me
+              <small>Too bitter / flat</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Tasting Notes &amp; Thoughts *</label>
+          <textarea id="pNote" class="form-control" placeholder="e.g., Creamy umami, zero astringency, vibrant jade foam—holds up great with oat milk." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Next: Compare &amp; Place Rank →</button>
+      </form>
+
+      <div id="rankDuelStep2" style="display:none;">
+        <div class="duel-box">
+          <div class="chapter-kicker">Head-to-Head Placement</div>
+          <h3 class="detail-title" style="font-size:24px;">Which matcha do you prefer?</h3>
+          <p style="font-size:13px; color:var(--ink-sage); margin:0;">
+            Tap your favorite to place <strong id="duelNewNameLabel"></strong> in your ranked list.
+          </p>
+
+          <div class="duel-cards">
+            <button type="button" class="duel-pick" onclick="resolveDuel('new')">
+              <div class="brand" id="duelNewBrand"></div>
+              <div class="name" id="duelNewName"></div>
+            </button>
+
+            <div class="duel-vs">vs.</div>
+
+            <button type="button" class="duel-pick" onclick="resolveDuel('existing')">
+              <div class="brand" id="duelOldBrand"></div>
+              <div class="name" id="duelOldName"></div>
+            </button>
+          </div>
+
+          <button type="button" class="btn-clear" style="display:inline-block;" onclick="finishBeliPlacement(duelMidIndex)">
+            Skip &amp; Place Here
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwEZvQXlG6MFWZZPWPRcjTvMXijXMXFXJPA-dZhqzqG-oCMxqfzkWQOya7vwH2dutJx/exec";
+    const POWDER_STORAGE_KEY = "sindus_matcha_powder_rankings_v1";
+    const SOCIAL_CACHE_KEY = "sindus_social_recipes_cache_v1";
+
+    /* =========================================================
+       GENERATE 180x180 APPLE-TOUCH-ICON FROM BOOK COVER ARTWORK
+       ========================================================= */
+    function buildCoverHomeScreenIcon() {
+      try {
+        const size = 180;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        ctx.fillStyle = "#EFE5D6";
+        ctx.fillRect(0, 0, size, size);
+
+        const grad = ctx.createRadialGradient(90, 90, 12, 90, 90, 95);
+        grad.addColorStop(0, "rgba(252, 249, 244, 0.95)");
+        grad.addColorStop(0.65, "rgba(239, 229, 214, 0.65)");
+        grad.addColorStop(1, "rgba(226, 212, 192, 0.85)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.strokeStyle = "#B89F82";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(11, 11, size - 22, size - 22);
+
+        ctx.strokeStyle = "rgba(154, 100, 52, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(15, 15, size - 30, size - 30);
+
+        const plantSvg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" fill="none">
+            <defs>
+              <filter id="icon-wc" x="-20%" y="-20%" width="140%" height="140%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="8" result="leafNoise" />
+                <feDisplacementMap in="SourceGraphic" in2="leafNoise" scale="5.5" xChannelSelector="R" yChannelSelector="G" result="leafDisplaced" />
+                <feGaussianBlur in="leafDisplaced" stdDeviation="0.9" />
+              </filter>
+              <radialGradient id="icon-halo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#D4B895" stop-opacity="0.38" />
+                <stop offset="65%" stop-color="#B0936E" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#4A6B3E" stop-opacity="0.0" />
+              </radialGradient>
+              <linearGradient id="icon-young" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#A8C48E" stop-opacity="0.78" />
+                <stop offset="55%" stop-color="#799D63" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#517541" stop-opacity="0.94" />
+              </linearGradient>
+              <linearGradient id="icon-ceremonial" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#8BAE74" stop-opacity="0.80" />
+                <stop offset="60%" stop-color="#5D824B" stop-opacity="0.90" />
+                <stop offset="100%" stop-color="#3B5D30" stop-opacity="0.96" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(18, 18) scale(0.8)">
+              <circle filter="url(#icon-wc)" cx="90" cy="92" r="56" fill="url(#icon-halo)" />
+              <path filter="url(#icon-wc)" fill="url(#icon-ceremonial)" d="M88,124 C65,123 41,111 28,92 C48,86 73,93 90,113 Z" />
+              <path filter="url(#icon-wc)" fill="#3B5D30" fill-opacity="0.28" d="M88,124 C68,122 46,113 33,96 C52,99 72,108 88,124 Z" />
+              <path filter="url(#icon-wc)" fill="url(#icon-ceremonial)" d="M92,110 C115,109 140,96 153,76 C132,71 107,79 91,99 Z" />
+              <path filter="url(#icon-wc)" fill="#3B5D30" fill-opacity="0.26" d="M92,110 C112,108 135,98 148,80 C129,84 109,94 92,110 Z" />
+              <path filter="url(#icon-wc)" fill="url(#icon-young)" d="M90,88 C68,84 48,68 40,46 C61,44 81,56 92,78 Z" />
+              <path filter="url(#icon-wc)" fill="url(#icon-young)" d="M91,74 C112,70 131,55 138,34 C117,33 98,45 90,66 Z" />
+              <path filter="url(#icon-wc)" fill="url(#icon-young)" d="M90,54 C84,39 85,22 92,12 C98,23 98,39 92,54 Z" />
+              <path filter="url(#icon-wc)" fill="#9AB388" fill-opacity="0.55" d="M90,52 C79,43 74,31 76,21 C85,27 90,38 91,52 Z" />
+              <path d="M89,162 C91,134 90,94 91,52" stroke="#5E4634" stroke-width="1.65" stroke-linecap="round" />
+              <path d="M89,122 C69,115 48,104 31,93" stroke="#364E2C" stroke-width="1.05" stroke-linecap="round" />
+              <path d="M91,108 C111,100 132,89 150,78" stroke="#364E2C" stroke-width="1.05" stroke-linecap="round" />
+              <path d="M90,86 C72,76 55,62 42,48" stroke="#3B5D30" stroke-width="0.95" stroke-linecap="round" />
+              <path d="M91,72 C108,62 124,49 136,36" stroke="#3B5D30" stroke-width="0.95" stroke-linecap="round" />
+              <path d="M68,113 L59,102 M56,107 L47,97 M112,99 L121,88 M124,93 L133,82 M70,73 L64,61 M110,60 L116,48" stroke="#3B5D30" stroke-opacity="0.65" stroke-width="0.75" stroke-linecap="round" />
+            </g>
+          </svg>
+        `;
+
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, size, size);
+          const pngDataUrl = canvas.toDataURL("image/png");
+          const touchLink = document.getElementById("appleTouchIcon");
+          const favLink = document.getElementById("faviconIcon");
+          if (touchLink) touchLink.href = pngDataUrl;
+          if (favLink) favLink.href = pngDataUrl;
+        };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(plantSvg);
+      } catch (e) {}
+    }
+
+    /* =========================================================
+       BOTANICAL WATERCOLOR VIGNETTE ENGINE FOR DRINK CARDS
+       Uses the exact #plant-watercolor filter & hand-drawn ink lines
+       ========================================================= */
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function getRecipeWatercolorSVG(recipe) {
+      const text = `${recipe.name || ''} ${recipe.syrup_name || ''} ${recipe.tags || ''}`.toLowerCase();
+      const temp = (recipe.temp || '').toLowerCase();
+
+      // 1. Honey + Lavender (Honey pot with lavender sprigs sticking out)
+      if (text.includes('lavender') && text.includes('honey')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="96" r="56" fill="#E6D2B5" fill-opacity="0.34" />
+            <!-- Lavender stems & florets emerging from honey pot -->
+            <g class="plant-wash">
+              <ellipse cx="64" cy="48" rx="5.5" ry="12" transform="rotate(-24 64 48)" fill="#8B73B3" fill-opacity="0.82" />
+              <ellipse cx="59" cy="60" rx="5" ry="10" transform="rotate(-24 59 60)" fill="#755DA0" fill-opacity="0.78" />
+              <ellipse cx="86" cy="36" rx="5.5" ry="13" transform="rotate(-6 86 36)" fill="#967EC0" fill-opacity="0.84" />
+              <ellipse cx="87" cy="49" rx="5" ry="10" transform="rotate(-6 87 49)" fill="#7B62A6" fill-opacity="0.78" />
+              <ellipse cx="114" cy="46" rx="5.5" ry="12" transform="rotate(22 114 46)" fill="#8B73B3" fill-opacity="0.82" />
+              <ellipse cx="119" cy="58" rx="5" ry="10" transform="rotate(22 119 58)" fill="#6D5498" fill-opacity="0.78" />
+              <path d="M84,84 C74,74 63,68 54,66 C65,64 76,70 84,84 Z" fill="#6F8F5C" fill-opacity="0.75" />
+              <path d="M97,84 C107,74 118,68 127,66 C116,64 105,70 97,84 Z" fill="#5D7D4B" fill-opacity="0.75" />
+            </g>
+            <!-- Botanical stems -->
+            <path d="M83,88 C76,72 67,56 60,40" stroke="#4D683E" stroke-width="1.15" stroke-linecap="round" />
+            <path d="M90,86 C89,68 88,50 86,30" stroke="#4D683E" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M98,88 C105,72 113,56 120,39" stroke="#4D683E" stroke-width="1.15" stroke-linecap="round" />
+            <!-- Honey Pot Body & Rim -->
+            <path class="plant-wash" d="M62,88 C48,104 50,136 68,148 C82,153 98,153 112,148 C130,136 132,104 118,88 Z" fill="#D9983E" fill-opacity="0.82" />
+            <path class="plant-wash" d="M90,88 C104,90 124,104 122,130 C119,144 106,150 90,151 Z" fill="#B57122" fill-opacity="0.34" />
+            <!-- Golden Honey Drip on Rim -->
+            <path class="plant-wash" d="M60,84 C72,80 108,80 120,84 C122,90 114,93 108,92 C104,92 103,104 99,104 C95,104 95,91 89,91 C82,91 74,94 64,91 C59,90 58,86 60,84 Z" fill="#F2B84B" fill-opacity="0.90" />
+            <!-- Fine Ink Contours -->
+            <path d="M63,88 C49,104 51,135 69,147 C82,152 98,152 111,147 C129,135 131,104 117,88" stroke="#5E4634" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M61,84 C75,80 105,80 119,84 C121,89 114,92 108,91 C104,91 103,103 99,103 C95,103 95,90 89,90 C81,90 73,93 64,90 C59,89 59,85 61,84 Z" stroke="#5E4634" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+
+      // 2. Lavender (without honey)
+      if (text.includes('lavender')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="92" r="54" fill="#DDD2EA" fill-opacity="0.45" />
+            <g class="plant-wash">
+              <ellipse cx="66" cy="56" rx="6" ry="15" transform="rotate(-20 66 56)" fill="#8E75B8" fill-opacity="0.82" />
+              <ellipse cx="61" cy="72" rx="5.5" ry="12" transform="rotate(-20 61 72)" fill="#73599E" fill-opacity="0.78" />
+              <ellipse cx="90" cy="42" rx="6.5" ry="17" fill="#9A81C4" fill-opacity="0.85" />
+              <ellipse cx="90" cy="60" rx="5.5" ry="13" fill="#785EA3" fill-opacity="0.78" />
+              <ellipse cx="115" cy="56" rx="6" ry="15" transform="rotate(20 115 56)" fill="#8E75B8" fill-opacity="0.82" />
+              <ellipse cx="120" cy="72" rx="5.5" ry="12" transform="rotate(20 120 72)" fill="#6D5397" fill-opacity="0.78" />
+              <path d="M89,115 C70,111 54,99 47,84 C64,83 80,93 89,115 Z" fill="#6F8F5C" fill-opacity="0.75" />
+              <path d="M91,115 C110,111 126,99 133,84 C116,83 100,93 91,115 Z" fill="#587846" fill-opacity="0.78" />
+            </g>
+            <path d="M88,154 C84,122 74,84 62,48" stroke="#4D683E" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M90,156 C90,120 90,78 90,34" stroke="#4D683E" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M92,154 C96,122 106,84 118,48" stroke="#4D683E" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 3. Strawberry + Cloud (Strawberry sitting on a fluffy cloud)
+      if (text.includes('strawberry') && (text.includes('cloud') || text.includes('foam') || temp.includes('cloud'))) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="56" fill="#F2D8D5" fill-opacity="0.38" />
+            <!-- Ripe Ruby Strawberry Sitting Atop Cloud -->
+            <g class="plant-wash">
+              <path d="M90,42 C72,42 64,56 68,74 C72,90 83,102 90,105 C97,102 108,90 112,74 C116,56 108,42 90,42 Z" fill="#D45353" fill-opacity="0.86" />
+              <path d="M90,42 C104,43 114,56 111,74 C107,89 97,101 90,105 Z" fill="#A83539" fill-opacity="0.34" />
+              <!-- Leafy Strawberry Crown -->
+              <path d="M90,44 C78,36 69,39 67,46 C76,47 83,46 90,44 Z" fill="#5D824B" fill-opacity="0.88" />
+              <path d="M90,44 C102,36 111,39 113,46 C104,47 97,46 90,44 Z" fill="#4A6B3B" fill-opacity="0.88" />
+              <path d="M90,44 C86,33 90,27 93,27 C95,33 93,39 90,44 Z" fill="#6F945A" fill-opacity="0.90" />
+            </g>
+            <!-- Soft Whipped Cream Cloud Below -->
+            <g class="plant-wash">
+              <path d="M44,132 C34,132 28,124 31,115 C34,106 44,102 53,105 C58,94 72,90 84,96 C93,91 107,93 113,102 C123,99 135,103 139,112 C144,121 138,132 127,132 Z" fill="#EFE4D6" fill-opacity="0.95" />
+              <path d="M46,132 C72,135 108,135 130,131 C135,127 136,121 132,118 C110,124 68,125 44,121 Z" fill="#C9B69E" fill-opacity="0.45" />
+            </g>
+            <!-- Ink Outlines & Strawberry Seeds -->
+            <path d="M72,54 C66,64 68,80 78,94 M108,54 C114,64 112,80 102,94" stroke="#6E282A" stroke-width="1.05" stroke-linecap="round" />
+            <path d="M81,58 L81,60 M91,55 L91,57 M100,60 L100,62 M77,70 L77,72 M87,68 L87,70 M96,71 L96,73 M83,81 L83,83 M93,82 L93,84 M89,92 L89,94" stroke="#F7DFB9" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M43,132 C34,131 29,123 32,115 C35,107 44,103 53,106 C57,98 66,94 75,95 M106,96 C110,97 113,100 115,103 C124,100 135,104 139,112 C143,121 137,131 127,132" stroke="#7A624E" stroke-width="1.15" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 4. Strawberry (with optional balsamic/berry notes)
+      if (text.includes('strawberry') || text.includes('berry') || text.includes('raspberry')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="92" r="54" fill="#F2D8D5" fill-opacity="0.42" />
+            <g class="plant-wash">
+              <path d="M90,54 C66,54 55,74 61,99 C67,121 81,137 90,141 C99,137 113,121 119,99 C125,74 114,54 90,54 Z" fill="#D45353" fill-opacity="0.86" />
+              <path d="M90,54 C110,55 122,74 118,99 C112,120 99,136 90,141 Z" fill="#9E2F34" fill-opacity="0.34" />
+              <path d="M90,56 C74,45 61,49 58,59 C70,60 80,59 90,56 Z" fill="#5D824B" fill-opacity="0.88" />
+              <path d="M90,56 C106,45 119,49 122,59 C110,60 100,59 90,56 Z" fill="#4A6B3B" fill-opacity="0.88" />
+              <path d="M90,56 C85,40 90,32 94,32 C97,40 94,48 90,56 Z" fill="#6F945A" fill-opacity="0.90" />
+              <!-- Balsamic / Nectar Droplet -->
+              <path d="M126,114 C121,122 120,129 126,132 C132,129 131,122 126,114 Z" fill="#5E2934" fill-opacity="0.78" />
+            </g>
+            <path d="M90,54 C66,54 55,74 61,99 C67,121 81,137 90,141 C99,137 113,121 119,99 C125,74 114,54 90,54 Z" stroke="#6E282A" stroke-width="1.2" />
+            <path d="M77,74 L77,77 M90,71 L90,74 M103,75 L103,78 M72,89 L72,92 M84,87 L84,90 M97,88 L97,91 M108,91 L108,94 M78,104 L78,107 M90,103 L90,106 M101,105 L101,108 M85,119 L85,122 M95,119 L95,122 M90,130 L90,133" stroke="#F7DFB9" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 5. Black Sesame / Sesame Cream (Pile of black sesame seeds + cream swirl)
+      if (text.includes('sesame')) {
+        const seeds = [
+          [90,82,12],[78,86,-22],[102,87,28],[68,94,-15],[84,94,8],[96,95,-18],[112,95,20],
+          [58,104,-28],[73,103,14],[89,104,-8],[105,103,24],[121,105,-12],
+          [48,114,18],[64,113,-16],[80,114,12],[95,113,-24],[111,114,16],[129,115,-18],
+          [42,124,-10],[57,124,22],[72,125,-14],[88,124,6],[104,125,-16],[120,124,20],[136,125,-8],
+          [52,131,14],[68,131,-8],[84,132,18],[100,131,-12],[116,132,10],[128,131,-22]
+        ];
+        const seedSvg = seeds.map(([x, y, rot]) =>
+          `<ellipse cx="${x}" cy="${y}" rx="3.1" ry="1.8" transform="rotate(${rot} ${x} ${y})" fill="#2C2523" />`
+        ).join('');
+
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="96" r="56" fill="#DDD4C7" fill-opacity="0.45" />
+            <!-- Soft Cream Swirl Ribbon Behind Mound -->
+            <path class="plant-wash" d="M44,96 C54,72 80,62 106,68 C126,72 138,88 134,104 C126,88 106,80 86,82 C68,84 54,92 44,96 Z" fill="#EFE4D2" fill-opacity="0.95" />
+            <!-- Charcoal-Slate Watercolor Mound Base -->
+            <path class="plant-wash" d="M36,128 C48,104 68,78 90,78 C112,78 132,104 144,128 C124,135 56,135 36,128 Z" fill="#4A4340" fill-opacity="0.62" />
+            <path class="plant-wash" d="M90,78 C112,78 132,104 144,128 C124,133 106,134 90,133 Z" fill="#292321" fill-opacity="0.35" />
+            <!-- Individual Roasted Black Sesame Seeds -->
+            <g>${seedSvg}</g>
+            <!-- Fine Ink Mound Line -->
+            <path d="M35,128 C58,135 122,135 145,128" stroke="#5E4634" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M48,92 C58,72 82,63 106,68 C122,71 133,82 135,96" stroke="#8C735B" stroke-width="1" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 6. Maple / Pecan / Walnut / Nutty Cloud
+      if (text.includes('pecan') || text.includes('maple') || text.includes('walnut') || text.includes('hazelnut')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="56" fill="#EAD7BE" fill-opacity="0.42" />
+            <!-- Amber Maple Drop & Botanical Leaf -->
+            <g class="plant-wash">
+              <path d="M68,42 C60,54 58,64 68,69 C78,64 76,54 68,42 Z" fill="#C97B36" fill-opacity="0.86" />
+              <!-- Toasted Pecan Halves -->
+              <ellipse cx="96" cy="74" rx="18" ry="11" transform="rotate(-14 96 74)" fill="#8F5632" fill-opacity="0.86" />
+              <ellipse cx="114" cy="86" rx="15" ry="9.5" transform="rotate(18 114 86)" fill="#A3663E" fill-opacity="0.84" />
+            </g>
+            <!-- Pecan Ridges & Maple Ink -->
+            <path d="M81,78 C91,73 102,71 112,70 M83,82 C93,77 103,75 112,74" stroke="#4D2B16" stroke-width="1.05" stroke-linecap="round" />
+            <path d="M102,82 C110,84 118,87 126,90" stroke="#4D2B16" stroke-width="1" stroke-linecap="round" />
+            <!-- Whipped Cloud Base -->
+            <g class="plant-wash">
+              <path d="M42,130 C32,130 27,122 30,113 C33,104 43,100 52,103 C57,92 71,88 83,94 C92,89 106,91 112,100 C122,97 134,101 138,110 C143,119 137,130 126,130 Z" fill="#EFE4D6" fill-opacity="0.95" />
+            </g>
+            <path d="M42,130 C32,130 27,122 30,113 C33,104 43,100 52,103 C57,92 71,88 83,94 C92,89 106,91 112,100 C122,97 134,101 138,110 C143,119 137,130 126,130 Z" stroke="#7A624E" stroke-width="1.15" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+
+      // 7. Yuzu / Lemon / Citrus / Ginger / Fizz
+      if (text.includes('yuzu') || text.includes('lemon') || text.includes('citrus') || text.includes('orange') || text.includes('ginger') || temp.includes('fizzy')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="56" fill="#F2E4C4" fill-opacity="0.45" />
+            <!-- Citrus Leaf & Ginger Slice Behind -->
+            <g class="plant-wash">
+              <path d="M68,66 C52,52 46,36 52,26 C64,32 72,48 68,66 Z" fill="#638752" fill-opacity="0.82" />
+              <ellipse cx="116" cy="68" rx="18" ry="13" transform="rotate(24 116 68)" fill="#E3C78B" fill-opacity="0.84" />
+              <!-- Halved Yuzu / Citrus Wheel -->
+              <circle cx="84" cy="98" r="34" fill="#E8B948" fill-opacity="0.88" />
+              <circle cx="84" cy="98" r="28" fill="#FAF0D4" fill-opacity="0.90" />
+              <circle cx="84" cy="98" r="23" fill="#F3CE68" fill-opacity="0.72" />
+            </g>
+            <!-- Citrus Segments & Fizz Bubbles -->
+            <circle cx="84" cy="98" r="28" stroke="#8C6226" stroke-width="1.1" />
+            <path d="M84,71 L84,125 M57,98 L111,98 M65,79 L103,117 M103,79 L65,117" stroke="#FAF0D4" stroke-width="2" />
+            <path d="M68,66 C60,51 55,39 53,29" stroke="#3B5D30" stroke-width="1" stroke-linecap="round" />
+            <!-- Effervescent Sparkling Bubbles -->
+            <circle cx="128" cy="44" r="4.5" stroke="#8C6226" stroke-width="1" fill="#FCF9F4" fill-opacity="0.7" />
+            <circle cx="138" cy="56" r="3" stroke="#8C6226" stroke-width="0.9" fill="#FCF9F4" fill-opacity="0.7" />
+            <circle cx="122" cy="31" r="2.5" stroke="#8C6226" stroke-width="0.9" />
+            <circle cx="48" cy="124" r="3.5" stroke="#8C6226" stroke-width="0.9" />
+          </svg>
+        `;
+      }
+
+      // 8. Rose / Cardamom / Pistachio / Floral
+      if (text.includes('rose') || text.includes('cardamom') || text.includes('pistachio') || text.includes('floral')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="92" r="56" fill="#EEDAD6" fill-opacity="0.45" />
+            <!-- Rose Leaves & Cardamom Pods -->
+            <g class="plant-wash">
+              <path d="M68,108 C48,106 34,94 30,80 C46,78 62,88 68,108 Z" fill="#5D824B" fill-opacity="0.82" />
+              <path d="M112,106 C132,104 146,92 150,78 C134,76 118,86 112,106 Z" fill="#4A6B3B" fill-opacity="0.82" />
+              <!-- Rose Petals -->
+              <circle cx="90" cy="82" r="28" fill="#D98B8B" fill-opacity="0.78" />
+              <circle cx="84" cy="78" r="20" fill="#C96F73" fill-opacity="0.65" />
+              <circle cx="95" cy="84" r="18" fill="#E39E9E" fill-opacity="0.70" />
+              <!-- Green Cardamom Pods & Pistachio at Base -->
+              <ellipse cx="74" cy="128" rx="9" ry="5" transform="rotate(-24 74 128)" fill="#84A368" fill-opacity="0.90" />
+              <ellipse cx="106" cy="128" rx="9" ry="5" transform="rotate(22 106 128)" fill="#76965A" fill-opacity="0.90" />
+            </g>
+            <!-- Delicate Rose Spiral Ink & Stem -->
+            <path d="M90,110 L90,148" stroke="#4A6B3B" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M90,82 C93,78 97,81 95,86 C92,91 83,89 83,82 C83,73 95,70 101,78 C107,87 98,99 86,98 C73,97 68,82 76,71" stroke="#7D3B40" stroke-width="1.15" stroke-linecap="round" />
+            <ellipse cx="74" cy="128" rx="9" ry="5" transform="rotate(-24 74 128)" stroke="#4A6B3B" stroke-width="1" />
+            <ellipse cx="106" cy="128" rx="9" ry="5" transform="rotate(22 106 128)" stroke="#4A6B3B" stroke-width="1" />
+          </svg>
+        `;
+      }
+
+      // 9. Banana
+      if (text.includes('banana')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="54" fill="#F2E6C2" fill-opacity="0.46" />
+            <g class="plant-wash">
+              <path d="M52,114 C72,126 108,118 128,84 C132,76 130,66 124,64 C114,88 86,102 52,104 C46,105 46,111 52,114 Z" fill="#E8C558" fill-opacity="0.88" />
+              <path d="M62,124 C84,132 116,120 132,88 C122,106 94,118 62,124 Z" fill="#C99E34" fill-opacity="0.45" />
+            </g>
+            <path d="M50,112 C72,126 108,118 128,82 C131,75 129,66 124,64 C114,88 86,102 50,104 Z" stroke="#6E5423" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M124,64 L127,58" stroke="#5E4634" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 10. Mango / Peach / Apricot
+      if (text.includes('mango') || text.includes('peach') || text.includes('apricot')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="54" fill="#F5DFC6" fill-opacity="0.46" />
+            <g class="plant-wash">
+              <path d="M90,56 C66,56 54,76 58,98 C62,120 78,134 90,136 C102,134 118,120 122,98 C126,76 114,56 90,56 Z" fill="#E8924F" fill-opacity="0.84" />
+              <path d="M90,56 C108,58 124,76 120,98 C116,118 102,133 90,136 Z" fill="#D45B4A" fill-opacity="0.42" />
+              <path d="M91,56 C104,44 120,42 130,48 C118,56 104,58 91,56 Z" fill="#5D824B" fill-opacity="0.86" />
+            </g>
+            <path d="M90,56 C66,56 54,76 58,98 C62,120 78,134 90,136 C102,134 118,120 122,98 C126,76 114,56 90,56 Z" stroke="#7A4226" stroke-width="1.15" />
+            <path d="M90,56 C86,74 86,108 90,135" stroke="#7A4226" stroke-width="1" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 11. Blueberry / Ube / Taro / Blackberry
+      if (text.includes('blueberry') || text.includes('ube') || text.includes('taro') || text.includes('blackberry')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="54" fill="#DCD6EB" fill-opacity="0.46" />
+            <g class="plant-wash">
+              <path d="M88,82 C70,68 54,68 44,76 C56,84 72,86 88,82 Z" fill="#5D824B" fill-opacity="0.82" />
+              <path d="M94,82 C112,68 128,68 138,76 C126,84 110,86 94,82 Z" fill="#4A6B3B" fill-opacity="0.82" />
+              <circle cx="76" cy="98" r="18" fill="#63699C" fill-opacity="0.86" />
+              <circle cx="106" cy="102" r="16" fill="#7868A6" fill-opacity="0.84" />
+              <circle cx="90" cy="120" r="17" fill="#525787" fill-opacity="0.88" />
+            </g>
+            <circle cx="76" cy="98" r="18" stroke="#3B3E63" stroke-width="1.1" />
+            <circle cx="106" cy="102" r="16" stroke="#3B3E63" stroke-width="1.1" />
+            <circle cx="90" cy="120" r="17" stroke="#3B3E63" stroke-width="1.1" />
+            <path d="M72,84 L76,87 L80,84 M102,89 L106,92 L110,89" stroke="#3B3E63" stroke-width="1.1" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 12. Coconut / Vanilla / Oat / Milk Cloud
+      if (text.includes('coconut') || text.includes('vanilla') || text.includes('cloud') || temp.includes('cloud')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="54" fill="#E8DEC8" fill-opacity="0.44" />
+            <!-- Vanilla Bean Pods & Matcha Leaf Behind Cloud -->
+            <g class="plant-wash">
+              <path d="M72,94 C60,72 58,48 66,34 C74,50 76,72 72,94 Z" fill="#5D824B" fill-opacity="0.82" />
+            </g>
+            <path d="M84,96 C92,72 104,50 118,36" stroke="#4A3528" stroke-width="3" stroke-linecap="round" />
+            <path d="M92,98 C102,78 114,60 128,48" stroke="#5E4634" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Soft Whipped Cloud -->
+            <g class="plant-wash">
+              <path d="M42,130 C32,130 27,122 30,113 C33,104 43,100 52,103 C57,92 71,88 83,94 C92,89 106,91 112,100 C122,97 134,101 138,110 C143,119 137,130 126,130 Z" fill="#EFE4D6" fill-opacity="0.96" />
+            </g>
+            <path d="M42,130 C32,130 27,122 30,113 C33,104 43,100 52,103 C57,92 71,88 83,94 C92,89 106,91 112,100 C122,97 134,101 138,110 C143,119 137,130 126,130 Z" stroke="#7A624E" stroke-width="1.15" stroke-linejoin="round" />
+          </svg>
+        `;
+      }
+
+      // 13. Brown Sugar / Caramel / Cinnamon / Chai / Biscoff / Tiramisu / Cocoa
+      if (text.includes('sugar') || text.includes('caramel') || text.includes('cinnamon') || text.includes('chai') || text.includes('tiramisu') || text.includes('chocolate') || text.includes('cocoa') || text.includes('biscoff')) {
+        return `
+          <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="plant-wash" cx="90" cy="94" r="54" fill="#E8D3BA" fill-opacity="0.46" />
+            <!-- Cinnamon Stick & Caramel Swirl -->
+            <g class="plant-wash">
+              <rect x="64" y="42" width="12" height="84" rx="5" transform="rotate(-24 64 42)" fill="#8F5632" fill-opacity="0.86" />
+              <path d="M56,118 C68,94 94,84 118,92 C132,97 138,112 132,124 C118,132 72,132 56,118 Z" fill="#C47E3B" fill-opacity="0.82" />
+            </g>
+            <rect x="64" y="42" width="12" height="84" rx="5" transform="rotate(-24 64 42)" stroke="#5E361E" stroke-width="1.1" />
+            <path d="M62,116 C74,98 96,90 116,96 C126,100 130,110 124,118 C112,124 82,124 76,114 C72,107 82,102 92,104" stroke="#5E361E" stroke-width="1.15" stroke-linecap="round" />
+          </svg>
+        `;
+      }
+
+      // 14. Default Botanical Camellia & Matcha Whisk Vignette (Uniquely angled per drink title)
+      const seed = hashString(recipe.name || 'matcha');
+      const tilt = (seed % 24) - 12;
+      const hasBlossom = seed % 2 === 0;
+      return `
+        <svg viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle class="plant-wash" cx="90" cy="92" r="54" fill="url(#plant-halo)" />
+          <g transform="rotate(${tilt} 90 92)">
+            <path class="plant-wash" fill="url(#leaf-wash-ceremonial)" d="M88,122 C65,121 42,109 30,90 C49,85 73,92 89,111 Z" />
+            <path class="plant-wash" fill="url(#leaf-wash-ceremonial)" d="M92,108 C114,107 138,94 150,75 C130,70 106,78 91,97 Z" />
+            <path class="plant-wash" fill="url(#leaf-wash-young)" d="M90,86 C69,82 50,67 42,46 C62,44 81,55 91,76 Z" />
+            <path class="plant-wash" fill="url(#leaf-wash-young)" d="M91,72 C111,68 129,54 136,34 C116,33 98,44 90,64 Z" />
+            ${hasBlossom
+              ? `<circle class="plant-wash" cx="91" cy="40" r="14" fill="#E8C9B8" fill-opacity="0.82" />
+                 <circle cx="91" cy="40" r="4" fill="#C49245" />`
+              : `<path class="plant-wash" fill="url(#leaf-wash-young)" d="M90,54 C84,39 85,22 92,12 C98,23 98,39 92,54 Z" />`
+            }
+            <path d="M89,154 C91,128 90,90 91,52" stroke="#5E4634" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M89,120 C70,113 50,102 33,91" stroke="#364E2C" stroke-width="0.95" stroke-linecap="round" />
+            <path d="M91,106 C110,98 130,87 147,77" stroke="#364E2C" stroke-width="0.95" stroke-linecap="round" />
+            <path d="M90,84 C73,74 56,61 44,48" stroke="#3B5D30" stroke-width="0.85" stroke-linecap="round" />
+            <path d="M91,70 C107,60 123,48 134,36" stroke="#3B5D30" stroke-width="0.85" stroke-linecap="round" />
+          </g>
+        </svg>
+      `;
+    }
+
+    const TAG_GROUPS = {
+      seasons: ["Spring", "Summer", "Fall", "Winter"],
+      temp: ["Iced", "Hot", "Cloud / Foam", "Fizzy"],
+      source: ["From Social Media"],
+      flavor: ["Sweet", "Savory", "Spicy", "Umami", "Tangy", "Fruity", "Nutty", "Herbal"]
+    };
+
+    const STARTER_RECIPES = [
+      {
+        id: "starter-1",
+        name: "Spiced Maple Pecan Matcha Cloud",
+        tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty",
+        temp: "Iced",
+        matcha_ratio: "3.5g Uji ceremonial matcha + 35ml water (175°F)",
+        ingredients: "• 3.5g ceremonial matcha\n• 35ml warm water\n• 15ml Toasted Maple Pecan Syrup\n• 110ml oat milk\n• 30ml cold heavy cream (for micro-foam)\n• Ice cubes",
+        steps: "1. Whisk matcha and warm water in a chawan until velvety.\n2. Froth heavy cream with 5ml of the maple pecan syrup until thick and pourable.\n3. Add remaining syrup, ice, and oat milk to a glass, pour matcha over, and spoon the pecan cloud on top.",
+        syrup_name: "Toasted Maple Pecan Syrup",
+        photo_url: ""
+      },
+      {
+        id: "starter-2",
+        name: "Yuzu Honey Ginger Fizz",
+        tags: "Spring, Summer, Iced, Fizzy, Tangy, Spicy, Fruity",
+        temp: "Fizzy",
+        matcha_ratio: "3g vibrant first-harvest matcha + 40ml water",
+        ingredients: "• 3g ceremonial matcha\n• 40ml water (170°F)\n• 20ml Yuzu Ginger Honey Cordial\n• 130ml chilled sparkling mineral water\n• Fresh yuzu or lemon peel twist",
+        steps: "1. Stir Yuzu Ginger Honey Cordial into the bottom of a tall glass filled with ice.\n2. Slowly pour in chilled sparkling water.\n3. Whisk matcha until frothy and gently float over the sparkling base. Express citrus peel on top.",
+        syrup_name: "Yuzu Ginger Honey Cordial",
+        photo_url: ""
+      },
+      {
+        id: "starter-3",
+        name: "Salted Black Sesame & Miso Umami Latte",
+        tags: "Fall, Winter, Hot, Savory, Umami, Nutty",
+        temp: "Hot",
+        matcha_ratio: "4g rich, low-astringency matcha + 40ml water",
+        ingredients: "• 4g ceremonial matcha\n• 40ml water (175°F)\n• 15ml Black Sesame White Miso Paste Syrup\n• 150ml steamed whole or soy milk\n• Pinch of flaky sea salt",
+        steps: "1. Stir the Black Sesame White Miso Syrup into warm steamed milk until silky.\n2. Whisk matcha briskly until smooth and pour into the mug.\n3. Finish with a light pinch of flaky sea salt to amplify the savory umami notes.",
+        syrup_name: "Black Sesame White Miso Syrup",
+        photo_url: ""
+      },
+      {
+        id: "starter-4",
+        name: "Roasted Strawberry Balsamic Matcha",
+        tags: "Spring, Summer, Iced, Sweet, Tangy, Fruity",
+        temp: "Iced",
+        matcha_ratio: "3g ceremonial matcha + 35ml water",
+        ingredients: "• 3g ceremonial matcha\n• 35ml water (175°F)\n• 25ml Roasted Strawberry Balsamic Compote\n• 120ml cold milk of choice\n• Ice cubes",
+        steps: "1. Spoon Roasted Strawberry Balsamic Compote into the bottom of a glass.\n2. Fill with ice and pour cold milk over the berry layer.\n3. Top with freshly whisked matcha for a three-layer gradient.",
+        syrup_name: "Roasted Strawberry Balsamic Compote",
+        photo_url: ""
+      },
+      {
+        id: "starter-5",
+        name: "Cardamom Rose Pistachio Warm Matcha",
+        tags: "Spring, Winter, Hot, Sweet, Herbal, Nutty",
+        temp: "Hot",
+        matcha_ratio: "3.5g ceremonial matcha + 40ml water",
+        ingredients: "• 3.5g ceremonial matcha\n• 40ml water (175°F)\n• 15ml Cardamom Rosewater Syrup\n• 140ml steamed oat or whole milk\n• Crushed roasted pistachios",
+        steps: "1. Whisk matcha and water until completely lump-free.\n2. Steam milk together with Cardamom Rosewater Syrup.\n3. Pour steamed milk over matcha and garnish with crushed pistachios.",
+        syrup_name: "Cardamom Rosewater Syrup",
+        photo_url: ""
+      }
+    ];
+
+    const STARTER_SYRUPS = [
+      {
+        syrup_name: "Toasted Maple Pecan Syrup",
+        yield_storage: "Makes ~3/4 cup • Keeps 3 weeks refrigerated",
+        ingredients: "• 1/2 cup pure maple syrup\n• 1/4 cup water\n• 1/3 cup toasted pecans, roughly chopped\n• 1/4 tsp cinnamon\n• Pinch of salt",
+        steps: "1. Toast pecans in a dry skillet for 3 minutes until fragrant.\n2. Simmer maple syrup, water, pecans, cinnamon, and salt for 5 minutes.\n3. Cool 15 minutes and strain into a glass bottle."
+      },
+      {
+        syrup_name: "Yuzu Ginger Honey Cordial",
+        yield_storage: "Makes ~1 cup • Keeps 3 weeks refrigerated",
+        ingredients: "• 1/2 cup raw honey\n• 1/3 cup yuzu juice (or 1/2 lemon + 1/2 lime)\n• 1/4 cup water\n• 5 thin coins fresh ginger",
+        steps: "1. Simmer water and ginger for 5 minutes.\n2. Remove from heat, stir in honey until dissolved, and cool slightly.\n3. Stir in yuzu juice and strain into a glass jar."
+      },
+      {
+        syrup_name: "Black Sesame White Miso Syrup",
+        yield_storage: "Makes ~3/4 cup • Keeps 2 weeks refrigerated",
+        ingredients: "• 2 tbsp roasted black sesame paste (neri goma)\n• 1.5 tsp sweet white miso paste\n• 1/3 cup raw cane sugar\n• 1/3 cup warm water",
+        steps: "1. Whisk sugar and warm water until completely dissolved.\n2. Smoothly whisk in black sesame paste and white miso until glossy and unified."
+      },
+      {
+        syrup_name: "Roasted Strawberry Balsamic Compote",
+        yield_storage: "Makes ~1 cup • Keeps 10 days refrigerated",
+        ingredients: "• 1.5 cups hulled, halved strawberries\n• 3 tbsp cane sugar\n• 1.5 tsp aged balsamic vinegar\n• 1 tsp lemon juice",
+        steps: "1. Toss berries with sugar and roast at 375°F for 18 minutes until jammy.\n2. Mash lightly with a fork and stir in aged balsamic vinegar and lemon juice."
+      },
+      {
+        syrup_name: "Cardamom Rosewater Syrup",
+        yield_storage: "Makes ~1 cup • Keeps 1 month refrigerated",
+        ingredients: "• 1/2 cup cane sugar\n• 1/2 cup water\n• 6 green cardamom pods, lightly crushed\n• 1 tsp culinary rosewater",
+        steps: "1. Simmer sugar, water, and crushed cardamom pods for 6 minutes.\n2. Remove from heat and steep 10 minutes.\n3. Strain and stir in rosewater once cooled."
+      }
+    ];
+
+    const STARTER_POWDERS = [
+      {
+        id: "powder-1",
+        name: "Sayaka (Horai)",
+        brand: "Ippodo Tea Co.",
+        origin: "Uji, Kyoto • First Harvest",
+        tier: "loved",
+        url: "https://ippodotea.com/collections/matcha/products/sayaka",
+        note: "Silky, rich umami with virtually zero bitterness. Whisking produces dense emerald micro-foam that shines both as usucha and in iced oat lattes."
+      },
+      {
+        id: "powder-2",
+        name: "Isuzu",
+        brand: "Marukyu Koyamaen",
+        origin: "Uji, Kyoto • Ceremonial",
+        tier: "loved",
+        url: "https://www.marukyu-koyamaen.co.jp/english/shop/products/1161020c1",
+        note: "Bright, grassy sweetness with a clean finish. Ideal everyday tin for cold-whisked lattes and fruit-forward syrups."
+      },
+      {
+        id: "powder-3",
+        name: "Ceremonial First Harvest",
+        brand: "Nami Matcha",
+        origin: "Yame, Fukuoka • Okumidori & Yabukita",
+        tier: "liked",
+        url: "https://namimatcha.com",
+        note: "Nutty, toasted-edamame body that stands up well against maple, brown sugar, and black sesame reductions."
+      },
+      {
+        id: "powder-4",
+        name: "Ikuyo",
+        brand: "Ippodo Tea Co.",
+        origin: "Uji, Kyoto",
+        tier: "liked",
+        url: "https://ippodotea.com/collections/matcha/products/ikuyo",
+        note: "A touch brisker and slightly astringent—great when paired with sweet cream toppers or honey cordials."
+      }
+    ];
+
+    let allRecipes = [...getCachedSocialRecipes(), ...STARTER_RECIPES];
+    let allSyrups = [...STARTER_SYRUPS];
+    let rankedPowders = loadPowdersFromLocal();
+    let activeTags = new Set();
+    let formSelectedTags = new Set();
+    let socialSelectedTags = new Set(["From Social Media"]);
+    let powderTierFilter = "all";
+
+    /* Beli Pairwise Ranking State */
+    let selectedInitialTier = "loved";
+    let pendingPowder = null;
+    let duelLow = 0;
+    let duelHigh = 0;
+    let duelMidIndex = 0;
+
+    function getCachedSocialRecipes() {
+      try {
+        const raw = localStorage.getItem(SOCIAL_CACHE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCachedSocialRecipe(recipeObj) {
+      try {
+        const existing = getCachedSocialRecipes();
+        const updated = [recipeObj, ...existing].slice(0, 40);
+        localStorage.setItem(SOCIAL_CACHE_KEY, JSON.stringify(updated));
+      } catch (e) {}
+    }
+
+    function loadPowdersFromLocal() {
+      try {
+        const saved = localStorage.getItem(POWDER_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...STARTER_POWDERS];
+    }
+
+    function savePowdersToLocal() {
+      try {
+        localStorage.setItem(POWDER_STORAGE_KEY, JSON.stringify(rankedPowders));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function parseToItems(rawText, listType) {
+      const text = String(rawText || '').trim();
+      if (!text) return [];
+
+      let lines = text.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
+
+      if (lines.length === 1) {
+        const single = lines[0];
+        if (single.includes('•')) {
+          lines = single.split(/\s*•\s*/).map(s => s.trim()).filter(Boolean);
+        } else if (listType === 'ol') {
+          const seqParts = [];
+          let current = '';
+          let expectedNum = 1;
+          const tokens = single.split(/(?=(?:^|\s)\d+[\.\)]\s+)/);
+          for (const tok of tokens) {
+            const m = tok.trim().match(/^(\d+)[\.\)]\s+(.*)$/);
+            if (m && parseInt(m[1], 10) === expectedNum) {
+              if (current.trim()) seqParts.push(current.trim());
+              current = m[2];
+              expectedNum++;
+            } else {
+              current += (current ? ' ' : '') + tok.trim();
+            }
+          }
+          if (current.trim()) seqParts.push(current.trim());
+          if (seqParts.length > 1) lines = seqParts;
+        }
+      }
+
+      return lines
+        .map(line => line.replace(/^(?:[•\-\*]\s*|\d+[\.\)]\s+)/, '').trim())
+        .filter(Boolean);
+    }
+
+    function renderFormattedList(rawText, listType = 'ul') {
+      const items = parseToItems(rawText, listType);
+      if (!items.length) return '<p class="detail-text">—</p>';
+      const tag = listType === 'ol' ? 'ol' : 'ul';
+      return `<${tag} class="editorial-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</${tag}>`;
+    }
+
+    function extractRecipeSourceUrl(r) {
+      if (r.source_url && /^https?:\/\//i.test(r.source_url.trim())) {
+        return r.source_url.trim();
+      }
+      const combined = `${r.matcha_ratio || ''} ${r.steps || ''} ${r.ingredients || ''}`;
+      const match = combined.match(/https?:\/\/[^\s)]+/i);
+      return match ? match[0] : '';
+    }
+
+    function detectSocialPlatform(urlStr) {
+      const u = (urlStr || '').toLowerCase();
+      if (u.includes('instagram.com')) return { name: 'Instagram Reel', short: 'Instagram' };
+      if (u.includes('tiktok.com')) return { name: 'TikTok Video', short: 'TikTok' };
+      if (u.includes('youtube.com') || u.includes('youtu.be')) return { name: 'YouTube Shorts', short: 'YouTube' };
+      if (u.includes('pinterest.com') || u.includes('pin.it')) return { name: 'Pinterest Pin', short: 'Pinterest' };
+      if (u.includes('threads.net')) return { name: 'Threads Post', short: 'Threads' };
+      return { name: 'Social Media Post', short: 'Social Media' };
+    }
+
+    /* Cover Scroll Motion */
+    let scrollTicking = false;
+    function updateBookScrollMotion() {
+      const cover = document.getElementById('bookCover');
+      const frame = document.getElementById('coverFrame');
+      const vh = window.innerHeight || 800;
+      const scrollY = window.scrollY;
+
+      if (cover && frame) {
+        const coverHeight = cover.offsetHeight || vh;
+        const progress = Math.min(Math.max(scrollY / coverHeight, 0), 1);
+
+        const scale = 1 - progress * 0.05;
+        const translateY = progress * 50;
+        const rotateY = progress * -6;
+        const opacity = 1 - progress * 0.85;
+
+        frame.style.transform = `translateY(${translateY}px) scale(${scale}) rotateY(${rotateY}deg)`;
+        frame.style.opacity = opacity;
+      }
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateBookScrollMotion);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    function openBookToPageOne() {
+      const interior = document.getElementById('bookInterior');
+      if (interior) interior.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function returnToCover() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* Table of Contents Chapter Switching */
+    function switchChapter(chapterId) {
+      document.querySelectorAll('.toc-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.chapter === chapterId);
+      });
+      document.querySelectorAll('.chapter-view').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `chapter-${chapterId}`);
+      });
+      const interior = document.getElementById('bookInterior');
+      if (interior && window.scrollY < interior.offsetTop) {
+        interior.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function selectSeasonFromTOC(season) {
+      switchChapter('drinks');
+      if (activeTags.has(season)) {
+        activeTags.delete(season);
+      } else {
+        TAG_GROUPS.seasons.forEach(s => activeTags.delete(s));
+        activeTags.add(season);
+      }
+      initTags();
+      renderRecipes();
+    }
+
+    function stripEmoji(str) {
+      return (str || '').replace(/^[^\w]+/, '').trim();
+    }
+
+    function initTags() {
+      renderPillRow('seasonTags', TAG_GROUPS.seasons, activeTags, toggleFilterTag);
+      renderPillRow('tempTags', TAG_GROUPS.temp, activeTags, toggleFilterTag);
+      renderPillRow('sourceTags', TAG_GROUPS.source, activeTags, toggleFilterTag);
+      renderPillRow('flavorTags', TAG_GROUPS.flavor, activeTags, toggleFilterTag);
+
+      const tocSeasons = document.getElementById('tocSeasonLinks');
+      if (tocSeasons) {
+        tocSeasons.innerHTML = TAG_GROUPS.seasons.map(season => `
+          <button type="button" class="toc-season-btn ${activeTags.has(season) ? 'active' : ''}" onclick="selectSeasonFromTOC('${season}')">
+            ${season}
+          </button>
+        `).join('');
+      }
+
+      const allTagList = [...TAG_GROUPS.seasons, ...TAG_GROUPS.temp, ...TAG_GROUPS.source, ...TAG_GROUPS.flavor];
+      renderPillRow('formTagSelector', allTagList, formSelectedTags, (tag) => {
+        if (formSelectedTags.has(tag)) formSelectedTags.delete(tag);
+        else formSelectedTags.add(tag);
+        initTags();
+      });
+
+      renderPillRow('socialFormTagSelector', allTagList, socialSelectedTags, (tag) => {
+        if (tag === "From Social Media") return;
+        if (socialSelectedTags.has(tag)) socialSelectedTags.delete(tag);
+        else socialSelectedTags.add(tag);
+        initTags();
+      });
+    }
+
+    function renderPillRow(containerId, list, selectedSet, onClickFn) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = '';
+      list.forEach(tag => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sticker-pill' + (selectedSet.has(tag) ? ' active' : '');
+        btn.textContent = tag;
+        btn.onclick = () => onClickFn(tag);
+        el.appendChild(btn);
+      });
+    }
+
+    function toggleFilterTag(tag) {
+      if (activeTags.has(tag)) activeTags.delete(tag);
+      else activeTags.add(tag);
+      initTags();
+      renderRecipes();
+    }
+
+    function clearFilters() {
+      activeTags.clear();
+      document.getElementById('searchInput').value = '';
+      initTags();
+      renderRecipes();
+    }
+
+    async function loadFromSheet() {
+      const statusEl = document.getElementById('syncStatus');
+      statusEl.innerHTML = '<span class="sync-dot"></span>Syncing Archive';
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        const cachedSocial = getCachedSocialRecipes();
+
+        if (data.recipes && data.recipes.length > 0) {
+          const sheetRecipes = data.recipes.reverse();
+          const sheetNames = new Set(sheetRecipes.map(r => (r.name || '').toLowerCase().trim()));
+          const unsyncedLocal = cachedSocial.filter(c => !sheetNames.has((c.name || '').toLowerCase().trim()));
+          allRecipes = [...unsyncedLocal, ...sheetRecipes, ...STARTER_RECIPES];
+        } else {
+          allRecipes = [...cachedSocial, ...STARTER_RECIPES];
+        }
+
+        if (data.syrups && data.syrups.length > 0) {
+          allSyrups = [...data.syrups, ...STARTER_SYRUPS];
+        }
+        if (data.powders && data.powders.length > 0) {
+          rankedPowders = data.powders;
+          savePowdersToLocal();
+        }
+        statusEl.innerHTML = '<span class="sync-dot live"></span>Live Sheet Synced';
+      } catch (err) {
+        statusEl.innerHTML = '<span class="sync-dot"></span>Offline Mode';
+      }
+      renderRecipes();
+      renderSyrups();
+      renderPowderRankings();
+    }
+
+    function renderRecipes() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const clearBtn = document.getElementById('clearFiltersBtn');
+      clearBtn.style.display = (activeTags.size > 0 || q.length > 0) ? 'inline-block' : 'none';
+
+      document.getElementById('tocDrinkCount').textContent = allRecipes.length;
+
+      const filtered = allRecipes.filter(r => {
+        const tagStr = (r.tags || '').toLowerCase();
+        const matchesTags = [...activeTags].every(t => tagStr.includes(t.toLowerCase()));
+        const haystack = `${r.name} ${r.tags} ${r.matcha_ratio} ${r.ingredients} ${r.syrup_name}`.toLowerCase();
+        const matchesSearch = !q || haystack.includes(q);
+        return matchesTags && matchesSearch;
+      });
+
+      document.getElementById('recipeCount').textContent =
+        `${filtered.length} ${filtered.length === 1 ? 'Entry' : 'Entries'}`;
+
+      const grid = document.getElementById('recipeGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px 16px; color:var(--ink-sage); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px;">
+          No entries match that selection yet. Tap “+ Import Social Link” or “+ Archive New Drink” to add one.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((r, idx) => {
+        const tagsArr = (r.tags || '').split(',').map(t => stripEmoji(t)).filter(Boolean);
+        const isSocial = tagsArr.some(t => t.toLowerCase() === 'from social media') || Boolean(extractRecipeSourceUrl(r));
+        const entryNum = String(idx + 1).padStart(2, '0');
+        const watercolorIllustration = getRecipeWatercolorSVG(r);
+
+        return `
+          <article class="card" onclick="openRecipe(${idx})">
+            <div class="card-img">
+              ${isSocial ? `<span class="social-badge">From Social Media</span>` : ''}
+              <div class="card-watercolor-art" aria-hidden="true">
+                ${watercolorIllustration}
+              </div>
+              <span class="temp-badge">${escapeHtml(stripEmoji(r.temp) || 'Matcha')}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-index">Plate No. ${entryNum}</div>
+              <h3 class="card-title">${escapeHtml(r.name)}</h3>
+              <div class="card-ratio">${escapeHtml(r.matcha_ratio || 'Ceremonial Grade Matcha')}</div>
+              <div class="card-tags">
+                ${tagsArr.map(t => `<span class="mini-sticker ${t.toLowerCase() === 'from social media' ? 'social-tag' : ''}">${escapeHtml(t)}</span>`).join('')}
+              </div>
+              ${r.syrup_name ? `<div class="syrup-indicator">${escapeHtml(r.syrup_name)}<span>Syrup</span></div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      window._currentFiltered = filtered;
+    }
+
+    function renderSyrups() {
+      document.getElementById('tocSyrupCount').textContent = allSyrups.length;
+      const grid = document.getElementById('syrupGrid');
+      if (!grid) return;
+
+      grid.innerHTML = allSyrups.map((s, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const pairedDrinks = allRecipes.filter(
+          r => (r.syrup_name || '').toLowerCase().trim() === (s.syrup_name || '').toLowerCase().trim()
+        );
+        return `
+          <article class="syrup-card">
+            <div>
+              <div class="card-index">Reduction No. ${num}</div>
+              <h3 class="card-title">${escapeHtml(s.syrup_name)}</h3>
+              <div class="syrup-card-yield">${escapeHtml(s.yield_storage || 'Small-batch house reduction')}</div>
+              <h4>Ingredients</h4>
+              ${renderFormattedList(s.ingredients, 'ul')}
+              <h4>Method</h4>
+              ${renderFormattedList(s.steps, 'ol')}
+            </div>
+            ${pairedDrinks.length > 0 ? `
+              <div class="syrup-paired-link">
+                <span style="font-size:10px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--brass);">Used In:</span>
+                ${pairedDrinks.map(d => `<span class="mini-sticker">${escapeHtml(d.name)}</span>`).join('')}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================
+       SOCIAL MEDIA LINK IMPORTER (REELS, TIKTOK, SHORTS, PINS)
+       ========================================================= */
+    function openSocialModal() {
+      socialSelectedTags = new Set(["From Social Media"]);
+      initTags();
+      document.getElementById('socialForm').reset();
+      const banner = document.getElementById('socStatusBanner');
+      banner.style.display = 'none';
+      banner.textContent = '';
+      document.getElementById('socialModal').classList.add('open');
+    }
+
+    async function pasteSocialUrl() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text && text.trim()) {
+            const urlMatch = text.match(/https?:\/\/[^\s]+/i);
+            document.getElementById('socUrl').value = urlMatch ? urlMatch[0] : text.trim();
+            handleSocialUrlChange();
+            fetchSocialMetadata();
+            return;
+          }
+        }
+        showToast("Tap the link box and select Paste");
+      } catch (e) {
+        showToast("Tap the link box and select Paste");
+      }
+    }
+
+    function handleSocialUrlChange() {
+      const urlVal = document.getElementById('socUrl').value.trim();
+      const banner = document.getElementById('socStatusBanner');
+      if (!urlVal) {
+        banner.style.display = 'none';
+        return;
+      }
+      const platform = detectSocialPlatform(urlVal);
+      banner.style.display = 'block';
+      banner.textContent = `Detected ${platform.name} • Will be saved and tagged “From Social Media”.`;
+
+      const titleInput = document.getElementById('socName');
+      if (!titleInput.value.trim()) {
+        const handleMatch = urlVal.match(/tiktok\.com\/@([^/?#]+)/i) || urlVal.match(/instagram\.com\/(?!reel|p|tv|stories)([^/?#]+)/i);
+        if (handleMatch && handleMatch[1]) {
+          titleInput.value = `Matcha Recipe by @${handleMatch[1]}`;
+        }
+      }
+    }
+
+    async function fetchSocialMetadata() {
+      const urlVal = document.getElementById('socUrl').value.trim();
+      if (!urlVal) {
+        showToast("Paste a Reel or TikTok link first");
+        return;
+      }
+
+      const fetchBtn = document.getElementById('socFetchBtn');
+      const banner = document.getElementById('socStatusBanner');
+      const platform = detectSocialPlatform(urlVal);
+
+      fetchBtn.disabled = true;
+      fetchBtn.textContent = "Fetching...";
+      banner.style.display = 'block';
+      banner.textContent = `Checking ${platform.name} details...`;
+
+      try {
+        let fetchedTitle = "";
+        let fetchedAuthor = "";
+
+        if (urlVal.toLowerCase().includes("tiktok.com")) {
+          const res = await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(urlVal)}`);
+          if (res.ok) {
+            const data = await res.json();
+            fetchedTitle = (data.title || "").trim();
+            fetchedAuthor = (data.author_name || "").trim();
+          }
+        } else {
+          const res = await fetch(`https://noembed.com/embed?url=${encodeURIComponent(urlVal)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (!data.error) {
+              fetchedTitle = (data.title || "").trim();
+              fetchedAuthor = (data.author_name || "").trim();
+            }
+          }
+        }
+
+        if (fetchedTitle) {
+          const firstLine = fetchedTitle.split(/\r?\n/)[0].replace(/#\S+/g, "").trim();
+          const cleanTitle = firstLine.length > 4
+            ? firstLine.slice(0, 72)
+            : (fetchedAuthor ? `${fetchedAuthor}'s Matcha` : `${platform.short} Matcha Recipe`);
+
+          document.getElementById('socName').value = cleanTitle;
+          if (fetchedTitle.includes('\n') && !document.getElementById('socCaption').value.trim()) {
+            document.getElementById('socCaption').value = fetchedTitle;
+            parseSocialCaptionPreview();
+          }
+          banner.textContent = `Imported details from ${platform.name}${fetchedAuthor ? ` (@${fetchedAuthor})` : ''}. Ready to save!`;
+        } else {
+          if (!document.getElementById('socName').value.trim()) {
+            document.getElementById('socName').value = `${platform.short} Matcha Recipe`;
+          }
+          banner.textContent = `${platform.name} link ready! Add a title (or paste the caption below) and tap Save.`;
+        }
+      } catch (err) {
+        if (!document.getElementById('socName').value.trim()) {
+          document.getElementById('socName').value = `${platform.short} Matcha Recipe`;
+        }
+        banner.textContent = `${platform.name} link ready! Enter a drink title and tap Save.`;
+      } finally {
+        fetchBtn.disabled = false;
+        fetchBtn.textContent = "Fetch";
+      }
+    }
+
+    function parseSocialCaptionPreview() {
+      const caption = document.getElementById('socCaption').value.trim();
+      if (!caption) return;
+
+      const lines = caption.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
+      const ingLines = [];
+      const stepLines = [];
+
+      lines.forEach(line => {
+        if (/^#/.test(line)) return;
+        if (/^\d+[\.\)]\s+/.test(line) || /^(whisk|pour|mix|stir|froth|add|top|combine|simmer|blend)/i.test(line)) {
+          stepLines.push(line);
+        } else if (/^[\-\•\*]/.test(line) || /\b(\d+\s*(g|ml|oz|tbsp|tsp|cup|cups)|matcha|milk|syrup|honey|ice|water|cream)\b/i.test(line)) {
+          ingLines.push(line);
+        }
+      });
+
+      if (ingLines.length > 0) {
+        document.getElementById('socIngredients').value = ingLines.join('\n');
+      }
+      if (stepLines.length > 0) {
+        document.getElementById('socSteps').value = stepLines.join('\n');
+      }
+    }
+
+    async function submitSocialRecipe(e) {
+      e.preventDefault();
+      const btn = document.getElementById('socSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving to Archive...';
+
+      try {
+        const urlVal = document.getElementById('socUrl').value.trim();
+        const platform = detectSocialPlatform(urlVal);
+        const drinkName = document.getElementById('socName').value.trim();
+        const tempVal = document.getElementById('socTemp').value;
+        const rawIngredients = document.getElementById('socIngredients').value.trim();
+        const rawSteps = document.getElementById('socSteps').value.trim();
+
+        const tagsSet = new Set(["From Social Media", tempVal, ...socialSelectedTags]);
+        const tagsStr = [...tagsSet].join(', ');
+
+        const finalIngredients = rawIngredients || `• Saved from ${platform.name} — tap “Watch Original Post” for measurements`;
+        const finalSteps = rawSteps
+          ? `${rawSteps}\nOriginal Post: ${urlVal}`
+          : `1. Open the saved ${platform.name} link below to follow the video method.\n2. Original Post: ${urlVal}`;
+
+        const newEntry = {
+          id: 'social-' + Date.now(),
+          name: drinkName,
+          tags: tagsStr,
+          temp: tempVal,
+          matcha_ratio: `Saved from ${platform.name}`,
+          ingredients: finalIngredients,
+          steps: finalSteps,
+          syrup_name: '',
+          photo_url: '',
+          source_url: urlVal
+        };
+
+        saveCachedSocialRecipe(newEntry);
+        allRecipes = [newEntry, ...allRecipes];
+        closeModal('socialModal');
+        switchChapter('drinks');
+        renderRecipes();
+        showToast("Saved & Tagged: From Social Media");
+
+        const payload = {
+          type: 'recipe',
+          name: newEntry.name,
+          tags: newEntry.tags,
+          temp: newEntry.temp,
+          matcha_ratio: newEntry.matcha_ratio,
+          ingredients: newEntry.ingredients,
+          steps: newEntry.steps,
+          syrup_name: '',
+          photo_base64: '',
+          photo_mime: '',
+          source_url: urlVal
+        };
+
+        const formBody = new URLSearchParams();
+        formBody.append('payload', JSON.stringify(payload));
+
+        await fetch(API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formBody
+        });
+
+        setTimeout(loadFromSheet, 1800);
+      } catch (err) {
+        showToast('Saved locally — will sync when online');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Social Media Recipe";
+      }
+    }
+
+    /* =========================================================
+       BELI-STYLE MATCHA POWDER RANKING ENGINE
+       ========================================================= */
+    function computeBeliScores(list) {
+      const tiers = {
+        loved: { min: 8.5, max: 9.9 },
+        liked: { min: 6.8, max: 8.4 },
+        meh:   { min: 4.5, max: 6.7 }
+      };
+      const grouped = { loved: [], liked: [], meh: [] };
+      list.forEach((item, globalIdx) => {
+        const t = tiers[item.tier] ? item.tier : "liked";
+        grouped[t].push({ item, globalIdx });
+      });
+
+      const scoreMap = new Map();
+      Object.keys(grouped).forEach(t => {
+        const arr = grouped[t];
+        const { min, max } = tiers[t];
+        arr.forEach((entry, idxInTier) => {
+          if (arr.length === 1) {
+            scoreMap.set(entry.globalIdx, ((min + max) / 2).toFixed(1));
+          } else {
+            const ratio = 1 - idxInTier / (arr.length - 1);
+            const val = min + ratio * (max - min);
+            scoreMap.set(entry.globalIdx, val.toFixed(1));
+          }
+        });
+      });
+      return scoreMap;
+    }
+
+    function setPowderTierFilter(tier) {
+      powderTierFilter = tier;
+      document.querySelectorAll('#powderTierTabs .tier-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tier === tier);
+      });
+      renderPowderRankings();
+    }
+
+    function renderPowderRankings() {
+      document.getElementById('tocPowderCount').textContent = rankedPowders.length;
+      const container = document.getElementById('powderRankingList');
+      if (!container) return;
+
+      const tierOrder = { loved: 0, liked: 1, meh: 2 };
+      rankedPowders.sort((a, b) => (tierOrder[a.tier] ?? 1) - (tierOrder[b.tier] ?? 1));
+
+      const scores = computeBeliScores(rankedPowders);
+      const tierLabels = { loved: "Loved It", liked: "Liked It", meh: "Not For Me" };
+
+      const visible = rankedPowders
+        .map((p, idx) => ({ p, idx, score: scores.get(idx) }))
+        .filter(row => powderTierFilter === "all" || row.p.tier === powderTierFilter);
+
+      if (visible.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:44px 16px; background:var(--surface); border:1px solid var(--border); border-radius:6px; color:var(--ink-sage); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px;">
+          No matcha powders ranked in this tier yet. Tap “+ Rank a Matcha” to log one.
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = visible.map(({ p, idx, score }) => {
+        const tierClass = p.tier || "liked";
+        return `
+          <article class="rank-card">
+            <div class="rank-medal tier-${tierClass}">
+              <span class="rank-score">${score}</span>
+              <span class="rank-pos">#${idx + 1}</span>
+            </div>
+
+            <div class="rank-main">
+              <div class="rank-meta-row">
+                <span class="rank-brand">${escapeHtml(p.brand || 'Tea House')}${p.origin ? ` &nbsp;•&nbsp; ${escapeHtml(p.origin)}` : ''}</span>
+                <span class="tier-pill ${tierClass}">${tierLabels[tierClass] || 'Liked It'}</span>
+              </div>
+              <h3 class="rank-title">${escapeHtml(p.name)}</h3>
+              <p class="rank-note">${escapeHtml(p.note || '')}</p>
+            </div>
+
+            <div class="rank-actions-col">
+              ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="link-btn">View Matcha ↗</a>` : ''}
+              <div class="nudge-group" title="Adjust rank order">
+                <button type="button" class="nudge-btn" onclick="movePowderRank(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" class="nudge-btn" onclick="movePowderRank(${idx}, 1)" ${idx === rankedPowders.length - 1 ? 'disabled' : ''}>↓</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function movePowderRank(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= rankedPowders.length) return;
+      rankedPowders[idx].tier = rankedPowders[target].tier;
+      const temp = rankedPowders[idx];
+      rankedPowders[idx] = rankedPowders[target];
+      rankedPowders[target] = temp;
+      savePowdersToLocal();
+      renderPowderRankings();
+      syncPowderOrderToSheet();
+    }
+
+    function openRankModal() {
+      document.getElementById('rankFormStep1').reset();
+      document.getElementById('rankFormStep1').style.display = 'block';
+      document.getElementById('rankDuelStep2').style.display = 'none';
+      document.getElementById('rankModalTitle').textContent = 'Rank a Matcha Tin';
+      selectInitialTier('loved');
+      document.getElementById('rankModal').classList.add('open');
+    }
+
+    function selectInitialTier(tier) {
+      selectedInitialTier = tier;
+      document.querySelectorAll('.tier-choice-btn').forEach(btn => {
+        btn.classList.remove('selected-loved', 'selected-liked', 'selected-meh');
+        if (btn.dataset.tier === tier) {
+          btn.classList.add(`selected-${tier}`);
+        }
+      });
+    }
+
+    function startBeliComparison(e) {
+      e.preventDefault();
+      pendingPowder = {
+        id: 'powder-' + Date.now(),
+        name: document.getElementById('pName').value.trim(),
+        brand: document.getElementById('pBrand').value.trim(),
+        origin: document.getElementById('pOrigin').value.trim(),
+        url: document.getElementById('pLink').value.trim(),
+        tier: selectedInitialTier,
+        note: document.getElementById('pNote').value.trim()
+      };
+
+      const tierOrder = { loved: 0, liked: 1, meh: 2 };
+      rankedPowders.sort((a, b) => (tierOrder[a.tier] ?? 1) - (tierOrder[b.tier] ?? 1));
+
+      let start = rankedPowders.findIndex(p => p.tier === selectedInitialTier);
+      if (start === -1) {
+        const insertAt = rankedPowders.findIndex(p => (tierOrder[p.tier] ?? 1) > tierOrder[selectedInitialTier]);
+        finishBeliPlacement(insertAt === -1 ? rankedPowders.length : insertAt);
+        return;
+      }
+
+      let end = start;
+      while (end + 1 < rankedPowders.length && rankedPowders[end + 1].tier === selectedInitialTier) {
+        end++;
+      }
+
+      duelLow = start;
+      duelHigh = end;
+      showNextDuel();
+    }
+
+    function showNextDuel() {
+      if (duelLow > duelHigh) {
+        finishBeliPlacement(duelLow);
+        return;
+      }
+      duelMidIndex = Math.floor((duelLow + duelHigh) / 2);
+      const opponent = rankedPowders[duelMidIndex];
+
+      document.getElementById('rankFormStep1').style.display = 'none';
+      document.getElementById('rankDuelStep2').style.display = 'block';
+      document.getElementById('rankModalTitle').textContent = 'Beli Head-to-Head';
+
+      document.getElementById('duelNewNameLabel').textContent = pendingPowder.name;
+      document.getElementById('duelNewBrand').textContent = pendingPowder.brand;
+      document.getElementById('duelNewName').textContent = pendingPowder.name;
+      document.getElementById('duelOldBrand').textContent = opponent.brand;
+      document.getElementById('duelOldName').textContent = opponent.name;
+    }
+
+    function resolveDuel(winner) {
+      if (winner === 'new') {
+        duelHigh = duelMidIndex - 1;
+      } else {
+        duelLow = duelMidIndex + 1;
+      }
+      showNextDuel();
+    }
+
+    async function finishBeliPlacement(insertIndex) {
+      if (!pendingPowder) return;
+      rankedPowders.splice(insertIndex, 0, pendingPowder);
+      savePowdersToLocal();
+      closeModal('rankModal');
+      switchChapter('rankings');
+      renderPowderRankings();
+      showToast(`Ranked #${insertIndex + 1}: ${pendingPowder.name}`);
+
+      syncPowderOrderToSheet(pendingPowder, insertIndex + 1);
+      pendingPowder = null;
+    }
+
+    async function syncPowderOrderToSheet(latestPowder = null, rankNum = null) {
+      try {
+        const scores = computeBeliScores(rankedPowders);
+        const fullLeaderboard = rankedPowders.map((p, i) => ({
+          ...p,
+          rank: i + 1,
+          score: scores.get(i)
+        }));
+        const formBody = new URLSearchParams();
+        formBody.append('payload', JSON.stringify({
+          type: 'powder',
+          powder: latestPowder ? { ...latestPowder, rank: rankNum, score: scores.get(rankNum - 1) } : null,
+          leaderboard: fullLeaderboard
+        }));
+        await fetch(API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formBody
+        });
+      } catch (err) {}
+    }
+
+    /* =========================================================
+       RECIPE MODAL & MANUAL SUBMISSION
+       ========================================================= */
+    function openRecipe(idx) {
+      const r = window._currentFiltered[idx];
+      if (!r) return;
+      document.getElementById('detailTemp').textContent = stripEmoji(r.temp) || 'Matcha';
+
+      const syrup = r.syrup_name
+        ? allSyrups.find(s => (s.syrup_name || '').toLowerCase().trim() === r.syrup_name.toLowerCase().trim())
+        : null;
+
+      const tagsArr = (r.tags || '').split(',').map(t => stripEmoji(t)).filter(Boolean);
+      const sourceUrl = extractRecipeSourceUrl(r);
+      const platform = sourceUrl ? detectSocialPlatform(sourceUrl) : null;
+
+      const cleanedSteps = String(r.steps || '')
+        .split(/\r?\n+/)
+        .filter(line => !/^\d*[\.\)]?\s*Original Post:\s*https?:\/\//i.test(line.trim()))
+        .join('\n');
+
+      document.getElementById('detailContent').innerHTML = `
+        ${r.photo_url ? `<img class="detail-hero" src="${escapeHtml(r.photo_url)}" alt="${escapeHtml(r.name)}" />` : ''}
+        <h2 class="detail-title">${escapeHtml(r.name)}</h2>
+        <div class="card-tags" style="margin-bottom:${sourceUrl ? '14px' : '18px'};">
+          ${tagsArr.map(t => `<span class="mini-sticker ${t.toLowerCase() === 'from social media' ? 'social-tag' : ''}">${escapeHtml(t)}</span>`).join('')}
+        </div>
+
+        ${sourceUrl ? `
+          <div style="margin-bottom:18px;">
+            <a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="link-btn matcha-accent">
+              Watch Original ${escapeHtml(platform.short)} Post ↗
+            </a>
+          </div>
+        ` : ''}
+
+        <div class="detail-section">
+          <h4>Proportion &amp; Temperature</h4>
+          <p class="detail-text">${escapeHtml(r.matcha_ratio || '3g ceremonial matcha + 35ml warm water')}</p>
+        </div>
+
+        <div class="detail-section">
+          <h4>Ingredients</h4>
+          ${renderFormattedList(r.ingredients, 'ul')}
+        </div>
+
+        <div class="detail-section">
+          <h4>Preparation Steps</h4>
+          ${renderFormattedList(cleanedSteps || r.steps, 'ol')}
+        </div>
+
+        ${r.syrup_name ? `
+          <div class="syrup-box">
+            <div class="syrup-box-eyebrow">House Syrup Monograph</div>
+            <h4>${escapeHtml(r.syrup_name)}</h4>
+            ${syrup ? `
+              <div style="font-size:11.5px; font-weight:500; color:var(--ink-sage); margin-bottom:10px;">${escapeHtml(syrup.yield_storage || '')}</div>
+              <div class="syrup-subhead">Ingredients</div>
+              ${renderFormattedList(syrup.ingredients, 'ul')}
+              <div class="syrup-subhead">Method</div>
+              ${renderFormattedList(syrup.steps, 'ol')}
+            ` : `<p class="detail-text" style="color:var(--ink-sage);">Refer to Chapter II (Syrup Apothecary) for ${escapeHtml(r.syrup_name)}.</p>`}
+          </div>
+        ` : ''}
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function surpriseMe() {
+      const pool = (window._currentFiltered && window._currentFiltered.length) ? window._currentFiltered : allRecipes;
+      if (!pool.length) return;
+      const pickIdx = Math.floor(Math.random() * pool.length);
+      window._currentFiltered = pool;
+      openRecipe(pickIdx);
+    }
+
+    function openAddModal() {
+      formSelectedTags.clear();
+      initTags();
+      document.getElementById('recipeForm').reset();
+      document.getElementById('addModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const base64 = reader.result.split(',')[1];
+          resolve({ base64, mime: file.type });
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitRecipe(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Archiving Entry...';
+
+      try {
+        const photoFile = document.getElementById('fPhoto').files[0];
+        let photoData = { base64: '', mime: '' };
+        if (photoFile) {
+          photoData = await fileToBase64(photoFile);
+        }
+
+        const syrupName = document.getElementById('sName').value.trim();
+        const payload = {
+          type: 'recipe',
+          name: document.getElementById('fName').value.trim(),
+          tags: [...formSelectedTags].join(', '),
+          temp: document.getElementById('fTemp').value,
+          matcha_ratio: document.getElementById('fRatio').value.trim(),
+          ingredients: document.getElementById('fIngredients').value.trim(),
+          steps: document.getElementById('fSteps').value.trim(),
+          syrup_name: syrupName,
+          photo_base64: photoData.base64,
+          photo_mime: photoData.mime,
+          syrup: syrupName ? {
+            syrup_name: syrupName,
+            yield_storage: document.getElementById('sYield').value.trim(),
+            ingredients: document.getElementById('sIngredients').value.trim(),
+            steps: document.getElementById('sSteps').value.trim()
+          } : null
+        };
+
+        const formBody = new URLSearchParams();
+        formBody.append('payload', JSON.stringify(payload));
+
+        await fetch(API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: formBody
+        });
+
+        closeModal('addModal');
+        showToast("Entry Archived to Matcha Book");
+        setTimeout(loadFromSheet, 1500);
+      } catch (err) {
+        showToast('Error archiving entry — please try again');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Entry to Archive";
+      }
+    }
+
+    buildCoverHomeScreenIcon();
+    initTags();
+    renderRecipes();
+    renderSyrups();
+    renderPowderRankings();
+    updateBookScrollMotion();
+    loadFromSheet();
+  </script>
+</body>
+</html>
