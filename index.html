@@ -166,6 +166,8 @@
     .btn-editorial.social { background: var(--matcha-soft); border-color: var(--matcha-deep); color: var(--matcha-deep); }
     .btn-editorial.social:hover { background: var(--matcha-deep); color: var(--surface); }
     .btn-editorial.primary { background: var(--ink-deep); color: var(--surface); }
+    .btn-editorial.subtle { background: var(--bg-sidebar); border-color: var(--border-strong); color: var(--ink-deep); }
+    .btn-editorial.subtle:hover { background: var(--border-strong); color: var(--surface); }
 
     .chapter-view { display: none; }
     .chapter-view.active { display: block; }
@@ -209,7 +211,6 @@
     .card-index { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
     .temp-badge { background: var(--bg-sidebar); border: 1px solid var(--border-strong); padding: 2px 8px; border-radius: 2px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-deep); }
 
-    /* Compact watercolor accent swatch beside card title */
     .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
     .card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.15; font-weight: 600; margin: 0; color: var(--ink-deep); flex: 1; min-width: 0; }
     .card-swatch {
@@ -244,13 +245,13 @@
     .modal-sheet { background: var(--surface); width: 100%; max-width: 680px; max-height: 91svh; overflow-y: auto; border-top-left-radius: 12px; border-top-right-radius: 12px; padding: 22px 18px 32px; border: 1px solid var(--border-strong); }
     @media (min-width: 680px) { .modal-backdrop { align-items: center; padding: 24px; } .modal-sheet { border-radius: var(--radius); max-height: 88vh; padding: 26px 24px 36px; } }
     .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
-    .modal-top-actions { display: flex; align-items: center; gap: 8px; }
+    .modal-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .btn-close { background: transparent; border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 3px; cursor: pointer; color: var(--ink-deep); }
 
     .detail-header { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
     .detail-hero {
-      width: 74px;
-      height: 74px;
+      width: 78px;
+      height: 78px;
       flex-shrink: 0;
       border-radius: 999px;
       object-fit: cover;
@@ -258,6 +259,7 @@
       background: #FFFFFF;
     }
     .detail-title { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--ink-deep); margin: 0; font-size: 28px; font-weight: 600; line-height: 1.1; }
+    .photo-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .detail-section { padding: 14px 0; border-top: 1px solid var(--border); }
     .detail-section h4 { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); }
     .detail-text { margin: 0; white-space: pre-line; line-height: 1.65; font-size: 14px; }
@@ -298,6 +300,8 @@
       </linearGradient>
     </defs>
   </svg>
+
+  <input type="file" id="recipePhotoInput" accept="image/*" style="display:none;" onchange="handleRecipePhotoSelected(event)" />
 
   <div id="toast" class="toast"></div>
 
@@ -453,6 +457,7 @@
       <div class="modal-top">
         <span id="detailTemp" class="mini-sticker"></span>
         <div class="modal-top-actions">
+          <button type="button" class="btn-editorial subtle" onclick="triggerRecipePhotoUpload()">Upload Photo</button>
           <button type="button" id="exportCardBtn" class="btn-editorial social" onclick="exportActiveRecipeCard()">Download Card PNG</button>
           <button type="button" class="btn-close" onclick="closeModal('detailModal')">✕</button>
         </div>
@@ -479,6 +484,7 @@
             <option value="Fizzy">Fizzy</option>
           </select>
         </div>
+        <div class="form-group"><label>Drink Photo (Optional)</label><input type="file" id="fPhoto" class="form-control" accept="image/*" /></div>
         <div class="form-group"><label>Matcha Ratio &amp; Temperature</label><input type="text" id="fRatio" class="form-control" /></div>
         <div class="form-group"><label>Ingredients *</label><textarea id="fIngredients" class="form-control" required></textarea></div>
         <div class="form-group"><label>Method *</label><textarea id="fSteps" class="form-control" required></textarea></div>
@@ -492,6 +498,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwEZvQXlG6MFWZZPWPRcjTvMXijXMXFXJPA-dZhqzqG-oCMxqfzkWQOya7vwH2dutJx/exec";
+    const PHOTO_STORAGE_KEY = "sindu_matcha_photos_v1";
 
     const TAG_GROUPS = {
       seasons: ["Spring", "Summer", "Fall", "Winter"],
@@ -513,6 +520,34 @@
     let formSelectedTags = new Set();
     let activeDetailRecipe = null;
     const watercolorCache = new Map();
+    let uploadedPhotos = loadStoredPhotos();
+
+    function loadStoredPhotos() {
+      try {
+        return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || '{}') || {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveStoredPhoto(recipe, dataUrl) {
+      const key = getRecipeKey(recipe);
+      if (dataUrl) uploadedPhotos[key] = dataUrl;
+      else delete uploadedPhotos[key];
+      try {
+        localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(uploadedPhotos));
+      } catch (_) {
+        showToast('Photo active for session (storage full)');
+      }
+    }
+
+    function getRecipeKey(recipe) {
+      return `${String(recipe?.name || '').toLowerCase().trim()}|${String(recipe?.temp || '').toLowerCase().trim()}`;
+    }
+
+    function getRecipePhoto(recipe) {
+      return uploadedPhotos[getRecipeKey(recipe)] || recipe?.photo_url || '';
+    }
 
     function escapeHtml(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -667,6 +702,59 @@
       return url;
     }
 
+    function readFileAsDataUrl(file, maxSide = 1200) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.86));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function triggerRecipePhotoUpload() {
+      if (!activeDetailRecipe) return;
+      const input = document.getElementById('recipePhotoInput');
+      input.value = '';
+      input.click();
+    }
+
+    async function handleRecipePhotoSelected(e) {
+      const file = e.target.files?.[0];
+      if (!file || !activeDetailRecipe) return;
+      try {
+        const dataUrl = await readFileAsDataUrl(file);
+        activeDetailRecipe.photo_url = dataUrl;
+        saveStoredPhoto(activeDetailRecipe, dataUrl);
+        renderRecipes();
+        renderDetailContent(activeDetailRecipe);
+        showToast('Drink photo uploaded');
+      } catch (_) {
+        showToast('Could not read photo');
+      }
+    }
+
+    function removeRecipePhoto() {
+      if (!activeDetailRecipe) return;
+      activeDetailRecipe.photo_url = '';
+      saveStoredPhoto(activeDetailRecipe, '');
+      renderRecipes();
+      renderDetailContent(activeDetailRecipe);
+      showToast('Photo removed');
+    }
+
     function parseToItems(raw) {
       const text = String(raw || '').trim();
       if (!text) return [];
@@ -733,7 +821,7 @@
 
       document.getElementById('recipeGrid').innerHTML = filtered.map((r, idx) => {
         const tags = (r.tags || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
-        const swatchSrc = r.photo_url || getDrinkWatercolorDataUrl(r);
+        const swatchSrc = getRecipePhoto(r) || getDrinkWatercolorDataUrl(r);
         return `
           <article class="card" onclick="openRecipe(${idx})">
             <div class="card-body">
@@ -781,17 +869,20 @@
       `).join('');
     }
 
-    function openRecipe(idx) {
-      const r = (window._currentFiltered || allRecipes)[idx];
-      if (!r) return;
-      activeDetailRecipe = r;
+    function renderDetailContent(r) {
       document.getElementById('detailTemp').textContent = r.temp || 'Matcha';
       const tags = (r.tags || '').split(',').map(t => t.trim()).filter(Boolean);
-      const swatchSrc = r.photo_url || getDrinkWatercolorDataUrl(r);
+      const customPhoto = getRecipePhoto(r);
+      const swatchSrc = customPhoto || getDrinkWatercolorDataUrl(r);
       document.getElementById('detailContent').innerHTML = `
         <div class="detail-header">
           <img class="detail-hero" src="${escapeHtml(swatchSrc)}" alt="${escapeHtml(r.name)}" />
-          <h2 class="detail-title">${escapeHtml(r.name)}</h2>
+          <div>
+            <h2 class="detail-title">${escapeHtml(r.name)}</h2>
+            <div class="photo-controls" style="margin-top:8px;margin-bottom:0;">
+              ${customPhoto ? '<button type="button" class="btn-editorial" style="padding:5px 9px;font-size:9.5px;" onclick="removeRecipePhoto()">Use Watercolor</button>' : ''}
+            </div>
+          </div>
         </div>
         <div style="margin-bottom:14px;">${tags.map(t => `<span class="mini-sticker" style="margin-right:5px;margin-bottom:5px;">${escapeHtml(t)}</span>`).join('')}</div>
         <div class="detail-section"><h4>Proportion &amp; Temperature</h4><p class="detail-text">${escapeHtml(r.matcha_ratio || '3g ceremonial matcha + 35ml water')}</p></div>
@@ -799,6 +890,13 @@
         <div class="detail-section"><h4>Preparation Steps</h4>${renderList(r.steps, 'ol')}</div>
         ${r.syrup_name ? `<div class="syrup-box"><div class="card-index">House Syrup Pairing</div><h4 style="margin:4px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;">${escapeHtml(r.syrup_name)}</h4></div>` : ''}
       `;
+    }
+
+    function openRecipe(idx) {
+      const r = (window._currentFiltered || allRecipes)[idx];
+      if (!r) return;
+      activeDetailRecipe = r;
+      renderDetailContent(r);
       document.getElementById('detailModal').classList.add('open');
     }
 
@@ -821,6 +919,20 @@
       return y + lines.length * lineHeight;
     }
 
+    function drawImageCover(ctx, img, dx, dy, dw, dh) {
+      const sRatio = img.width / img.height;
+      const dRatio = dw / dh;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (sRatio > dRatio) {
+        sw = img.height * dRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / dRatio;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    }
+
     async function exportActiveRecipeCard() {
       const r = activeDetailRecipe;
       if (!r) return;
@@ -838,26 +950,42 @@
         ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108);
 
         ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText("SINDU'S MATCHA BOOK  •  RECIPE CARD", W / 2, 138);
+        ctx.fillText("SINDU'S MATCHA BOOK  •  RECIPE CARD", W / 2, 134);
 
-        const artUrl = r.photo_url || getDrinkWatercolorDataUrl(r);
+        const customPhoto = getRecipePhoto(r);
+        const artUrl = customPhoto || getDrinkWatercolorDataUrl(r);
         const artImg = await new Promise((resolve, reject) => {
           const im = new Image();
+          im.crossOrigin = 'anonymous';
           im.onload = () => resolve(im);
           im.onerror = reject;
           im.src = artUrl;
         });
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(W / 2, 265, 86, 0, Math.PI * 2);
-        ctx.clip();
-        ctx.drawImage(artImg, W / 2 - 86, 179, 172, 172);
-        ctx.restore();
-        ctx.strokeStyle = '#D9C9B4'; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.arc(W / 2, 265, 86, 0, Math.PI * 2); ctx.stroke();
 
-        ctx.fillStyle = '#2E1F16'; ctx.font = '600 58px "Cormorant Garamond", Georgia, serif';
-        let y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 68, 2);
+        if (customPhoto) {
+          const px = 140, py = 172, pw = W - 280, ph = 290;
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(px, py, pw, ph, 16);
+          ctx.clip();
+          drawImageCover(ctx, artImg, px, py, pw, ph);
+          ctx.restore();
+          ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 16); ctx.stroke();
+          ctx.fillStyle = '#2E1F16'; ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
+          var y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 535, W - 180, 66, 2);
+        } else {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(W / 2, 265, 86, 0, Math.PI * 2);
+          ctx.clip();
+          drawImageCover(ctx, artImg, W / 2 - 86, 179, 172, 172);
+          ctx.restore();
+          ctx.strokeStyle = '#D9C9B4'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(W / 2, 265, 86, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#2E1F16'; ctx.font = '600 58px "Cormorant Garamond", Georgia, serif';
+          var y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 68, 2);
+        }
 
         ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
         y = wrapCanvasText(ctx, [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  '), W / 2, y + 18, W - 200, 38, 2);
@@ -896,6 +1024,15 @@
 
     async function submitRecipe(e) {
       e.preventDefault();
+      let photoDataUrl = '';
+      const photoFile = document.getElementById('fPhoto')?.files?.[0];
+      if (photoFile) {
+        try {
+          photoDataUrl = await readFileAsDataUrl(photoFile);
+        } catch (_) {
+          showToast('Photo skipped; saving recipe');
+        }
+      }
       const entry = {
         name: document.getElementById('fName').value.trim(),
         tags: [...formSelectedTags].join(', '),
@@ -904,8 +1041,9 @@
         ingredients: document.getElementById('fIngredients').value.trim(),
         steps: document.getElementById('fSteps').value.trim(),
         syrup_name: document.getElementById('sName').value.trim(),
-        photo_url: ''
+        photo_url: photoDataUrl
       };
+      if (photoDataUrl) saveStoredPhoto(entry, photoDataUrl);
       allRecipes = [entry, ...allRecipes];
       closeModal('addModal');
       renderRecipes();
