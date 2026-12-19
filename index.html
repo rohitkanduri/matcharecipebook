@@ -241,8 +241,8 @@
     .rank-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 600; color: var(--ink-deep); margin: 0; }
     .rank-note { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-body); }
 
-    .editorial-list { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.6; color: var(--ink-body); }
-    .editorial-list li { margin-bottom: 4px; }
+    .editorial-list { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.65; color: var(--ink-body); }
+    .editorial-list li { margin-bottom: 5px; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(46, 31, 22, 0.48); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
     .modal-backdrop.open { display: flex; }
@@ -670,8 +670,11 @@
       const target = String(syrupName || '').toLowerCase().trim();
       if (!target) return null;
       return (
-        allSyrups.find(s => String(s.name || '').toLowerCase().trim() === target) ||
-        allSyrups.find(s => String(s.name || '').toLowerCase().includes(target) || target.includes(String(s.name || '').toLowerCase())) ||
+        allSyrups.find(s => getSyrupTitle(s).toLowerCase() === target) ||
+        allSyrups.find(s => {
+          const title = getSyrupTitle(s).toLowerCase();
+          return title.includes(target) || target.includes(title);
+        }) ||
         null
       );
     }
@@ -679,7 +682,7 @@
     function syncSyrupDatalist() {
       const dl = document.getElementById('syrupOptions');
       if (!dl) return;
-      dl.innerHTML = allSyrups.map(s => `<option value="${escapeHtml(s.name)}"></option>`).join('');
+      dl.innerHTML = allSyrups.map(s => `<option value="${escapeHtml(getSyrupTitle(s))}"></option>`).join('');
     }
 
     function escapeHtml(s) {
@@ -892,7 +895,16 @@
       const text = String(raw || '').trim();
       if (!text) return [];
       let lines = text.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
-      if (lines.length === 1 && text.includes('•')) lines = text.split(/\s*•\s*/).filter(Boolean);
+      if (lines.length === 1) {
+        const single = lines[0];
+        if (/(?:^|\s)2[\.\)]\s+/.test(single)) {
+          lines = single.split(/(?=(?:^|\s)\d+[\.\)]\s+)/).map(l => l.trim()).filter(Boolean);
+        } else if (single.includes('•')) {
+          lines = single.split(/\s*•\s*/).filter(Boolean);
+        } else if (single.includes(';')) {
+          lines = single.split(/\s*;\s*/).filter(Boolean);
+        }
+      }
       return lines.map(l => l.replace(/^(?:[•\-\*]\s*|\d+[\.\)]\s+)/, '').trim()).filter(Boolean);
     }
 
@@ -975,21 +987,28 @@
       }).join('');
     }
 
+    function getSyrupTitle(s) {
+      return String(
+        s?.name || s?.syrup_name || s?.title || s?.syrup || 'Untitled Syrup'
+      ).trim();
+    }
+
     function renderSyrups() {
       syncSyrupDatalist();
       document.getElementById('tocSyrupCount').textContent = allSyrups.length;
       document.getElementById('syrupGrid').innerHTML = allSyrups.map((s, idx) => {
+        const title = getSyrupTitle(s);
+        const sn = title.toLowerCase();
         const pairings = allRecipes
           .filter(r => {
             const rn = String(r.syrup_name || '').toLowerCase().trim();
-            const sn = String(s.name || '').toLowerCase().trim();
             return rn && sn && (rn === sn || rn.includes(sn) || sn.includes(rn));
           })
           .map(r => r.name);
         return `
           <article class="syrup-card">
             <div class="card-index">Reduction No. ${String(idx + 1).padStart(2, '0')}</div>
-            <h3 class="card-title">${escapeHtml(s.name)}</h3>
+            <h3 class="card-title">${escapeHtml(title)}</h3>
             <div class="syrup-meta">${escapeHtml([s.ratio, s.yield_note].filter(Boolean).join(' • '))}</div>
             ${s.ingredients ? `<div><div class="tag-group-label">Ingredients</div>${renderList(s.ingredients, 'ul')}</div>` : ''}
             ${s.steps ? `<div><div class="tag-group-label">Method</div>${renderList(s.steps, 'ol')}</div>` : ''}
@@ -1302,7 +1321,11 @@
           allRecipes = mergeByName(allRecipes, sheetRecipes);
         }
         if (data.syrups && data.syrups.length) {
-          allSyrups = mergeByName(allSyrups, data.syrups);
+          const normalizedSyrups = data.syrups.map(s => ({
+            ...s,
+            name: getSyrupTitle(s)
+          }));
+          allSyrups = mergeByName(allSyrups, normalizedSyrups);
         }
         if (data.powders && data.powders.length) {
           allPowders = mergeByName(allPowders, data.powders);
