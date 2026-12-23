@@ -151,15 +151,8 @@
     }
 
     @media (max-width: 639px) {
-      .cover-frame {
-        padding-bottom: 108px;
-      }
-      .creator-seal {
-        right: 14px;
-        bottom: 14px;
-        width: 78px;
-        height: 78px;
-      }
+      .cover-frame { padding-bottom: 108px; }
+      .creator-seal { right: 14px; bottom: 14px; width: 78px; height: 78px; }
     }
 
     .cover-top-meta { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); }
@@ -237,6 +230,7 @@
     .btn-editorial.primary { background: var(--ink-deep); color: var(--surface); }
     .btn-editorial.subtle { background: var(--bg-sidebar); border-color: var(--border-strong); color: var(--ink-deep); }
     .btn-editorial.subtle:hover { background: var(--border-strong); color: var(--surface); }
+
     .btn-edit-mini {
       background: var(--bg-sidebar);
       border: 1px solid var(--border-strong);
@@ -249,7 +243,8 @@
       text-transform: uppercase;
       cursor: pointer;
     }
-    .btn-edit-mini:hover { background: var(--ink-deep); color: var(--surface); border-color: var(--ink-deep); }
+    .btn-edit-mini:hover:not(:disabled) { background: var(--ink-deep); color: var(--surface); border-color: var(--ink-deep); }
+    .btn-edit-mini:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .chapter-view { display: none; }
     .chapter-view.active { display: block; }
@@ -319,9 +314,9 @@
 
     .ranking-list { display: flex; flex-direction: column; gap: 14px; }
     .rank-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
-    .rank-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .rank-top-right { display: flex; align-items: center; gap: 10px; }
-    .rank-score { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-style: italic; font-weight: 600; color: var(--matcha-deep); white-space: nowrap; }
+    .rank-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .rank-top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rank-score { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-style: italic; font-weight: 600; color: var(--matcha-deep); white-space: nowrap; margin-right: 4px; }
     .rank-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 600; color: var(--ink-deep); margin: 0; }
     .rank-note { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-body); }
 
@@ -528,7 +523,7 @@
           <div>
             <div class="chapter-kicker">Chapter III &nbsp;•&nbsp; Personal Tea Leaderboard</div>
             <h2 class="chapter-title">Matcha <em>Rankings</em></h2>
-            <p class="chapter-subtitle">Tasting scores, cultivar notes, and best-use pairings across tins.</p>
+            <p class="chapter-subtitle">Reorder tins with ↑ / ↓, update tasting notes, and track pairings.</p>
           </div>
           <div class="header-actions">
             <button type="button" class="btn-editorial primary" onclick="openPowderModal()">+ Add Matcha</button>
@@ -594,6 +589,7 @@
           <select id="fTemp" class="form-control">
             <option value="Iced">Iced</option>
             <option value="Hot">Hot</option>
+            <option value="Hot / Iced">Hot / Iced</option>
             <option value="Cloud / Foam">Cloud / Foam</option>
             <option value="Fizzy">Fizzy</option>
           </select>
@@ -666,16 +662,16 @@
 
     const TAG_GROUPS = {
       seasons: ["Spring", "Summer", "Fall", "Winter"],
-      temp: ["Iced", "Hot", "Cloud / Foam", "Fizzy"],
+      temp: ["Iced", "Hot", "Hot / Iced", "Cloud / Foam", "Fizzy"],
       flavor: ["Sweet", "Savory", "Spicy", "Umami", "Tangy", "Fruity", "Nutty", "Herbal"]
     };
 
     const STARTER_RECIPES = [
       { name: "Spiced Maple Pecan Matcha Cloud", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", syrup_name: "Maple Pecan Syrup", photo_url: "" },
-      { name: "Cookie Butter Matcha Latte", tags: "Fall, Winter, Iced, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g matcha + 35ml water", ingredients: "• 3.5g matcha\n• 1 tbsp cookie butter\n• 140ml milk\n• Ice", steps: "1. Swirl cookie butter into glass.\n2. Pour milk and ice.\n3. Top with whisked matcha.", syrup_name: "Speculoos Reduction", photo_url: "" },
+      { name: "Cookie Butter Matcha Latte", tags: "Fall, Winter, Hot / Iced, Sweet, Nutty", temp: "Hot / Iced", matcha_ratio: "3.5g matcha + 35ml water", ingredients: "• 3.5g matcha\n• 1 tbsp cookie butter\n• 140ml milk\n• Ice (if serving iced)", steps: "1. Swirl cookie butter into cup.\n2. Add milk (steamed for hot, chilled over ice for iced).\n3. Top with whisked matcha.", syrup_name: "Speculoos Reduction", photo_url: "" },
       { name: "Lavender Honey Matcha", tags: "Spring, Iced, Herbal, Sweet", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 3g matcha\n• 15ml lavender honey syrup\n• 140ml milk", steps: "1. Whisk matcha.\n2. Stir syrup into milk.\n3. Combine over ice.", syrup_name: "Lavender Honey Syrup", photo_url: "" },
       { name: "Strawberry Cloud Matcha", tags: "Spring, Summer, Iced, Cloud / Foam, Fruity", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• Strawberry purée\n• 120ml milk\n• 3g matcha", steps: "1. Spoon purée at base.\n2. Add ice and milk.\n3. Float matcha.", syrup_name: "Strawberry Compote", photo_url: "" },
-      { name: "Black Sesame Latte", tags: "Fall, Winter, Hot, Nutty, Umami", temp: "Hot", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml steamed milk\n• 3g matcha", steps: "1. Whisk sesame with warm milk.\n2. Fold in whisked matcha.", syrup_name: "Ginger-Cardamom-Cinnamon Syrup", photo_url: "" },
+      { name: "Black Sesame Latte", tags: "Fall, Winter, Hot / Iced, Nutty, Umami", temp: "Hot / Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml milk\n• Ice (if serving iced)", steps: "1. Whisk sesame with milk.\n2. Fold in whisked matcha.", syrup_name: "Ginger-Cardamom-Cinnamon Syrup", photo_url: "" },
       { name: "Yuzu Matcha Fizz", tags: "Summer, Fizzy, Tangy, Fruity", temp: "Fizzy", matcha_ratio: "2.5g matcha + 30ml water", ingredients: "• 15ml yuzu juice\n• Sparkling water\n• 2.5g matcha", steps: "1. Add yuzu and ice.\n2. Top with sparkling water.\n3. Float matcha.", syrup_name: "Blackberry Reduction", photo_url: "" }
     ];
 
@@ -738,7 +734,6 @@
     let formSelectedTags = new Set();
     let activeDetailRecipe = null;
 
-    // Edit state trackers
     let editingRecipeTarget = null;
     let editingSyrupIndex = null;
     let editingPowderIndex = null;
@@ -771,6 +766,14 @@
 
     function getRecipePhoto(recipe) {
       return uploadedPhotos[getRecipeKey(recipe)] || recipe?.photo_url || '';
+    }
+
+    function getSyrupTitle(s) {
+      if (!s) return 'Untitled Syrup';
+      if (typeof s === 'string') return s.trim() || 'Untitled Syrup';
+      return String(
+        s.name || s.syrup_name || s.title || s.syrup || 'Untitled Syrup'
+      ).trim() || 'Untitled Syrup';
     }
 
     function findMatchingSyrup(syrupName) {
@@ -1066,16 +1069,32 @@
 
     function clearFilters() { activeTags.clear(); document.getElementById('searchInput').value = ''; initTags(); renderRecipes(); }
 
+    function matchesTempFilter(recipe, filterTag) {
+      const f = String(filterTag || '').toLowerCase().trim();
+      const temp = String(recipe?.temp || '').toLowerCase().trim();
+      const tagStr = String(recipe?.tags || '').toLowerCase();
+
+      if (f === 'hot' || f === 'iced') {
+        if (temp.includes('hot / iced') || tagStr.includes('hot / iced')) return true;
+        return temp.includes(f) || tagStr.includes(f);
+      }
+      return temp.includes(f) || tagStr.includes(f);
+    }
+
     function renderRecipes() {
       const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
       document.getElementById('tocDrinkCount').textContent = allRecipes.length;
       document.getElementById('clearFiltersBtn').style.display = (activeTags.size || q) ? 'inline-block' : 'none';
 
+      const tempFilters = [...activeTags].filter(t => TAG_GROUPS.temp.includes(t));
+      const nonTempFilters = [...activeTags].filter(t => !TAG_GROUPS.temp.includes(t));
+
       const filtered = allRecipes.filter(r => {
         const tagStr = (r.tags || '').toLowerCase();
-        const okTags = [...activeTags].every(t => tagStr.includes(t.toLowerCase()));
-        const okSearch = !q || `${r.name} ${r.tags} ${r.syrup_name}`.toLowerCase().includes(q);
-        return okTags && okSearch;
+        const okOtherTags = nonTempFilters.every(t => tagStr.includes(t.toLowerCase()));
+        const okTempTags = tempFilters.every(t => matchesTempFilter(r, t));
+        const okSearch = !q || `${r.name} ${r.tags} ${r.temp} ${r.syrup_name}`.toLowerCase().includes(q);
+        return okOtherTags && okTempTags && okSearch;
       });
       window._currentFiltered = filtered;
       document.getElementById('recipeCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'Entry' : 'Entries'}`;
@@ -1103,17 +1122,21 @@
       }).join('');
     }
 
-    function getSyrupTitle(s) {
-      return String(
-        s?.name || s?.syrup_name || s?.title || s?.syrup || 'Untitled Syrup'
-      ).trim();
-    }
-
     function renderSyrups() {
       syncSyrupDatalist();
-      document.getElementById('tocSyrupCount').textContent = allSyrups.length;
-      document.getElementById('syrupGrid').innerHTML = allSyrups.map((s, idx) => {
-        const title = getSyrupTitle(s);
+      const countEl = document.getElementById('tocSyrupCount');
+      const gridEl = document.getElementById('syrupGrid');
+      if (countEl) countEl.textContent = allSyrups.length;
+      if (!gridEl) return;
+
+      if (!allSyrups.length) {
+        gridEl.innerHTML = '<article class="syrup-card"><p class="syrup-meta">No syrups saved yet.</p></article>';
+        return;
+      }
+
+      gridEl.innerHTML = allSyrups.map((s, idx) => {
+        const item = (s && typeof s === 'object') ? s : { name: String(s || 'Untitled Syrup') };
+        const title = getSyrupTitle(item);
         const sn = title.toLowerCase();
         const pairings = allRecipes
           .filter(r => {
@@ -1121,6 +1144,7 @@
             return rn && sn && (rn === sn || rn.includes(sn) || sn.includes(rn));
           })
           .map(r => r.name);
+        const ratioLine = [item.ratio, item.yield_note].filter(Boolean).join(' • ');
         return `
           <article class="syrup-card">
             <div class="syrup-card-top">
@@ -1128,9 +1152,9 @@
               <button type="button" class="btn-edit-mini" onclick="openEditSyrupModal(${idx})">Edit</button>
             </div>
             <h3 class="card-title">${escapeHtml(title)}</h3>
-            <div class="syrup-meta">${escapeHtml([s.ratio, s.yield_note].filter(Boolean).join(' • '))}</div>
-            ${s.ingredients ? `<div><div class="tag-group-label">Ingredients</div>${renderList(s.ingredients, 'ul')}</div>` : ''}
-            ${s.steps ? `<div><div class="tag-group-label">Method</div>${renderList(s.steps, 'ol')}</div>` : ''}
+            ${ratioLine ? `<div class="syrup-meta">${escapeHtml(ratioLine)}</div>` : ''}
+            ${item.ingredients ? `<div><div class="tag-group-label">Ingredients</div>${renderList(item.ingredients, 'ul')}</div>` : ''}
+            ${item.steps ? `<div><div class="tag-group-label">Method</div>${renderList(item.steps, 'ol')}</div>` : ''}
             <div class="syrup-pairings">${pairings.length ? `Pairs with: ${escapeHtml(pairings.join(', '))}` : 'House pantry syrup'}</div>
           </article>
         `;
@@ -1138,13 +1162,19 @@
     }
 
     function renderRankings() {
-      document.getElementById('tocPowderCount').textContent = allPowders.length;
-      document.getElementById('powderRankingList').innerHTML = allPowders.map((p, i) => `
+      const countEl = document.getElementById('tocPowderCount');
+      const listEl = document.getElementById('powderRankingList');
+      if (countEl) countEl.textContent = allPowders.length;
+      if (!listEl) return;
+
+      listEl.innerHTML = allPowders.map((p, i) => `
         <article class="rank-card">
           <div class="rank-top">
             <span class="card-index">#${i + 1} • ${escapeHtml(p.brand || 'Reserve')}</span>
             <div class="rank-top-right">
               <span class="rank-score">${escapeHtml(p.score || '')}</span>
+              <button type="button" class="btn-edit-mini" ${i === 0 ? 'disabled' : ''} onclick="movePowder(${i}, -1)" aria-label="Move up">↑</button>
+              <button type="button" class="btn-edit-mini" ${i === allPowders.length - 1 ? 'disabled' : ''} onclick="movePowder(${i}, 1)" aria-label="Move down">↓</button>
               <button type="button" class="btn-edit-mini" onclick="openEditPowderModal(${i})">Edit</button>
             </div>
           </div>
@@ -1153,6 +1183,25 @@
           <p class="rank-note">${escapeHtml(p.note || '')}</p>
         </article>
       `).join('');
+    }
+
+    function movePowder(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= allPowders.length) return;
+      const copy = [...allPowders];
+      const [moved] = copy.splice(idx, 1);
+      copy.splice(target, 0, moved);
+      allPowders = copy;
+      renderRankings();
+      showToast(`Moved ${moved.name} to #${target + 1}`);
+
+      const body = new URLSearchParams();
+      body.append('payload', JSON.stringify({
+        type: 'powder',
+        action: 'reorder',
+        order: allPowders.map(p => p.name)
+      }));
+      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
     }
 
     function renderDetailContent(r) {
@@ -1417,7 +1466,6 @@
       }
     }
 
-    // --- ADD & EDIT MODAL OPENERS ---
     function openAddModal() {
       editingRecipeTarget = null;
       document.getElementById('recipeModalTitle').textContent = 'New Compendium Entry';
@@ -1512,7 +1560,6 @@
       }
     });
 
-    // --- SUBMIT HANDLERS (ADD + UPDATE) ---
     async function submitRecipe(e) {
       e.preventDefault();
       const isEdit = Boolean(editingRecipeTarget);
@@ -1658,11 +1705,13 @@
       fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
     }
 
-    function mergeByName(baseList, incomingList) {
+    function mergeByName(baseList, incomingList, titleFn = x => x?.name) {
       if (!Array.isArray(incomingList) || !incomingList.length) return baseList;
-      const seen = new Set(incomingList.map(x => String(x?.name || '').toLowerCase().trim()).filter(Boolean));
-      const kept = baseList.filter(x => !seen.has(String(x?.name || '').toLowerCase().trim()));
-      return [...incomingList, ...kept];
+      const cleanedIncoming = incomingList.filter(x => String(titleFn(x) || '').trim());
+      if (!cleanedIncoming.length) return baseList;
+      const seen = new Set(cleanedIncoming.map(x => String(titleFn(x) || '').toLowerCase().trim()));
+      const kept = baseList.filter(x => !seen.has(String(titleFn(x) || '').toLowerCase().trim()));
+      return [...cleanedIncoming, ...kept];
     }
 
     async function loadFromSheet() {
@@ -1671,20 +1720,20 @@
         const res = await fetch(API_URL);
         const data = await res.json();
         if (data.recipes && data.recipes.length) {
-          const sheetRecipes = data.recipes.reverse();
-          allRecipes = mergeByName(allRecipes, sheetRecipes);
+          const sheetRecipes = [...data.recipes].reverse();
+          allRecipes = mergeByName(allRecipes, sheetRecipes, r => r?.name);
         }
         if (data.syrups && data.syrups.length) {
           const normalizedSyrups = data.syrups.map(s => ({
-            ...s,
+            ...(s && typeof s === 'object' ? s : {}),
             name: getSyrupTitle(s)
           }));
-          allSyrups = mergeByName(allSyrups, normalizedSyrups);
+          allSyrups = mergeByName(allSyrups, normalizedSyrups, getSyrupTitle);
         }
         if (data.powders && data.powders.length) {
-          allPowders = mergeByName(allPowders, data.powders);
+          allPowders = mergeByName(allPowders, data.powders, p => p?.name);
         } else if (data.rankings && data.rankings.length) {
-          allPowders = mergeByName(allPowders, data.rankings);
+          allPowders = mergeByName(allPowders, data.rankings, p => p?.name);
         }
         statusEl.innerHTML = '<span class="sync-dot live"></span>Live Sheet Synced';
       } catch (_) {
