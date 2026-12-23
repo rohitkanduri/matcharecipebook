@@ -36,6 +36,8 @@
       --matcha-deep: #4A6B3B;
       --amber-soft: #F3E2C6;
       --rose-soft: #EEDBD5;
+      --danger: #9B3B2E;
+      --danger-soft: #F5E3DF;
 
       --radius: 6px;
       --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -231,6 +233,8 @@
     .btn-editorial.primary { background: var(--ink-deep); color: var(--surface); }
     .btn-editorial.subtle { background: var(--bg-sidebar); border-color: var(--border-strong); color: var(--ink-deep); }
     .btn-editorial.subtle:hover { background: var(--border-strong); color: var(--surface); }
+    .btn-editorial.danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .btn-editorial.danger:hover { background: var(--danger); color: var(--surface); }
 
     .btn-edit-mini {
       background: var(--bg-sidebar);
@@ -246,6 +250,8 @@
     }
     .btn-edit-mini:hover:not(:disabled) { background: var(--ink-deep); color: var(--surface); border-color: var(--ink-deep); }
     .btn-edit-mini:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-edit-mini.danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .btn-edit-mini.danger:hover:not(:disabled) { background: var(--danger); color: var(--surface); }
 
     .chapter-view { display: none; }
     .chapter-view.active { display: block; }
@@ -310,6 +316,7 @@
     @media (min-width: 680px) { .syrup-grid, .guide-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); } }
     .syrup-card, .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
     .syrup-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .syrup-card-actions { display: flex; align-items: center; gap: 6px; }
     .syrup-meta { font-size: 12px; color: var(--ink-sage); }
     .syrup-pairings { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--matcha-deep); font-weight: 500; }
 
@@ -326,11 +333,17 @@
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(46, 31, 22, 0.48); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
     .modal-backdrop.open { display: flex; }
+    .modal-backdrop.confirm-layer { z-index: 80; background: rgba(46, 31, 22, 0.62); }
     .modal-sheet { background: var(--surface); width: 100%; max-width: 680px; max-height: 91svh; overflow-y: auto; border-top-left-radius: 12px; border-top-right-radius: 12px; padding: 22px 18px 32px; border: 1px solid var(--border-strong); }
+    .modal-sheet.confirm-sheet { max-width: 440px; }
     @media (min-width: 680px) { .modal-backdrop { align-items: center; padding: 24px; } .modal-sheet { border-radius: var(--radius); max-height: 88vh; padding: 26px 24px 36px; } }
     .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
     .modal-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .btn-close { background: transparent; border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 3px; cursor: pointer; color: var(--ink-deep); }
+
+    .confirm-body { font-size: 14.5px; line-height: 1.6; color: var(--ink-body); margin: 0 0 20px; }
+    .confirm-target { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: var(--ink-deep); margin: 0 0 8px; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 
     .note-letter {
       background: var(--bg-sidebar);
@@ -569,6 +582,7 @@
           <button type="button" class="btn-editorial subtle" onclick="openEditRecipeModal()">Edit Entry</button>
           <button type="button" class="btn-editorial subtle" onclick="triggerRecipePhotoUpload()">Upload Photo</button>
           <button type="button" id="exportCardBtn" class="btn-editorial social" onclick="exportActiveRecipeCard()">Download Card PNG</button>
+          <button type="button" class="btn-editorial danger" onclick="requestDeleteActiveRecipe()">Delete</button>
           <button type="button" class="btn-close" onclick="closeModal('detailModal')">✕</button>
         </div>
       </div>
@@ -657,9 +671,25 @@
     </div>
   </div>
 
+  <div id="confirmDeleteModal" class="modal-backdrop confirm-layer" onclick="closeModalOnBg(event, 'confirmDeleteModal')">
+    <div class="modal-sheet confirm-sheet">
+      <div class="modal-top">
+        <span class="mini-sticker" style="background:var(--danger-soft);border-color:var(--danger);color:var(--danger);">Confirm Removal</span>
+        <button type="button" class="btn-close" onclick="cancelDeleteConfirmation()">✕</button>
+      </div>
+      <h3 id="confirmDeleteTitle" class="confirm-target"></h3>
+      <p id="confirmDeleteMessage" class="confirm-body"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-editorial subtle" onclick="cancelDeleteConfirmation()">Cancel</button>
+        <button type="button" class="btn-editorial danger" onclick="executeConfirmedDelete()">Yes, Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxTTsJ3YtaEyAyQIcvI_imObzfQGkjtt3Hczfzuxbisvu-dbsNMoD85G11hdk42MNd8/exec";
     const PHOTO_STORAGE_KEY = "sindu_matcha_photos_v1";
+    const DISMISSED_STARTERS_KEY = "sindu_dismissed_starters_v1";
 
     const TAG_GROUPS = {
       seasons: ["Spring", "Summer", "Fall", "Winter"],
@@ -728,12 +758,41 @@
       { name: "Roasted Houjicha Blend", brand: "Evening Pantry", score: "8.5 / 10", best_for: "Hot Evening Cups", note: "Toasted cacao and warm wood notes; low caffeine." }
     ];
 
-    let allRecipes = [...STARTER_RECIPES];
-    let allSyrups = [...STARTER_SYRUPS];
-    let allPowders = [...STARTER_POWDERS];
+    function loadDismissedStarters() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(DISMISSED_STARTERS_KEY) || '{}') || {};
+        return {
+          recipe: new Set(parsed.recipe || []),
+          syrup: new Set(parsed.syrup || []),
+          powder: new Set(parsed.powder || [])
+        };
+      } catch (_) {
+        return { recipe: new Set(), syrup: new Set(), powder: new Set() };
+      }
+    }
+
+    const dismissedStarters = loadDismissedStarters();
+
+    function markStarterDismissed(type, name) {
+      const key = str(name).toLowerCase().trim();
+      if (!key || !dismissedStarters[type]) return;
+      dismissedStarters[type].add(key);
+      try {
+        localStorage.setItem(DISMISSED_STARTERS_KEY, JSON.stringify({
+          recipe: [...dismissedStarters.recipe],
+          syrup: [...dismissedStarters.syrup],
+          powder: [...dismissedStarters.powder]
+        }));
+      } catch (_) {}
+    }
+
+    let allRecipes = STARTER_RECIPES.filter(r => !dismissedStarters.recipe.has(r.name.toLowerCase()));
+    let allSyrups = STARTER_SYRUPS.filter(s => !dismissedStarters.syrup.has(s.name.toLowerCase()));
+    let allPowders = STARTER_POWDERS.filter(p => !dismissedStarters.powder.has(p.name.toLowerCase()));
     let activeTags = new Set();
     let formSelectedTags = new Set();
     let activeDetailRecipe = null;
+    let pendingDeleteAction = null;
 
     let editingRecipeTarget = null;
     let editingSyrupIndex = null;
@@ -747,13 +806,17 @@
     }
 
     function normalizeRecipe(raw) {
-      if (!raw || typeof raw !== 'object') return { name: str(raw), tags: '', temp: '', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '' };
+      if (!raw || typeof raw !== 'object') {
+        return { name: str(raw), tags: '', temp: 'Iced', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '' };
+      }
+      const rawTemp = str(raw.temp).trim();
+      const cleanTemp = (!rawTemp || /^\d+$/.test(rawTemp)) ? 'Iced' : rawTemp;
       return {
         ...raw,
         id: str(raw.id),
         name: str(raw.name || raw.title),
         tags: str(raw.tags),
-        temp: str(raw.temp),
+        temp: cleanTemp,
         matcha_ratio: str(raw.matcha_ratio),
         ingredients: str(raw.ingredients),
         steps: str(raw.steps),
@@ -1197,7 +1260,10 @@
           <article class="syrup-card">
             <div class="syrup-card-top">
               <div class="card-index">Reduction No. ${String(idx + 1).padStart(2, '0')}</div>
-              <button type="button" class="btn-edit-mini" onclick="openEditSyrupModal(${idx})">Edit</button>
+              <div class="syrup-card-actions">
+                <button type="button" class="btn-edit-mini" onclick="openEditSyrupModal(${idx})">Edit</button>
+                <button type="button" class="btn-edit-mini danger" onclick="requestDeleteSyrup(${idx})">Delete</button>
+              </div>
             </div>
             <h3 class="card-title">${escapeHtml(title)}</h3>
             ${ratioLine ? `<div class="syrup-meta">${escapeHtml(ratioLine)}</div>` : ''}
@@ -1226,6 +1292,7 @@
               <button type="button" class="btn-edit-mini" ${i === 0 ? 'disabled' : ''} onclick="movePowder(${i}, -1)" aria-label="Move up">↑</button>
               <button type="button" class="btn-edit-mini" ${i === allPowders.length - 1 ? 'disabled' : ''} onclick="movePowder(${i}, 1)" aria-label="Move down">↓</button>
               <button type="button" class="btn-edit-mini" onclick="openEditPowderModal(${i})">Edit</button>
+              <button type="button" class="btn-edit-mini danger" onclick="requestDeletePowder(${i})">Delete</button>
             </div>
           </div>
           <h3 class="rank-title">${escapeHtml(p.name)}</h3>
@@ -1234,6 +1301,103 @@
         </article>
       `;
       }).join('');
+    }
+
+    function openDeleteConfirmation({ title, message, onConfirm }) {
+      pendingDeleteAction = onConfirm;
+      document.getElementById('confirmDeleteTitle').textContent = title;
+      document.getElementById('confirmDeleteMessage').textContent = message;
+      document.getElementById('confirmDeleteModal').classList.add('open');
+    }
+
+    function cancelDeleteConfirmation() {
+      pendingDeleteAction = null;
+      closeModal('confirmDeleteModal');
+    }
+
+    function executeConfirmedDelete() {
+      const fn = pendingDeleteAction;
+      pendingDeleteAction = null;
+      closeModal('confirmDeleteModal');
+      if (typeof fn === 'function') fn();
+    }
+
+    function requestDeleteActiveRecipe() {
+      const r = activeDetailRecipe;
+      if (!r) return;
+      openDeleteConfirmation({
+        title: `Delete “${r.name}”?`,
+        message: 'This will permanently remove this drink from Sindu’s Matcha Book and your Google Sheet.',
+        onConfirm: () => {
+          const targetName = str(r.name).toLowerCase().trim();
+          allRecipes = allRecipes.filter(item => str(item.name).toLowerCase().trim() !== targetName);
+          markStarterDismissed('recipe', r.name);
+          saveStoredPhoto(r, '');
+          activeDetailRecipe = null;
+          closeModal('detailModal');
+          renderRecipes();
+          renderSyrups();
+          showToast('Drink deleted');
+
+          const body = new URLSearchParams();
+          body.append('payload', JSON.stringify({
+            type: 'recipe',
+            action: 'delete',
+            name: str(r.name)
+          }));
+          fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+        }
+      });
+    }
+
+    function requestDeleteSyrup(idx) {
+      const s = allSyrups[idx];
+      if (!s) return;
+      const title = getSyrupTitle(s);
+      openDeleteConfirmation({
+        title: `Delete “${title}”?`,
+        message: 'This will permanently remove this syrup reduction from the Syrup Apothecary and your Google Sheet.',
+        onConfirm: () => {
+          const targetName = title.toLowerCase().trim();
+          allSyrups = allSyrups.filter(item => getSyrupTitle(item).toLowerCase().trim() !== targetName);
+          markStarterDismissed('syrup', title);
+          renderSyrups();
+          showToast('Syrup deleted');
+
+          const body = new URLSearchParams();
+          body.append('payload', JSON.stringify({
+            type: 'syrup',
+            action: 'delete',
+            name: title
+          }));
+          fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+        }
+      });
+    }
+
+    function requestDeletePowder(idx) {
+      const p = allPowders[idx];
+      if (!p) return;
+      const title = str(p.name);
+      openDeleteConfirmation({
+        title: `Delete “${title}”?`,
+        message: 'This will permanently remove this matcha tin from your Matcha Rankings and your Google Sheet.',
+        onConfirm: () => {
+          const targetName = title.toLowerCase().trim();
+          allPowders = allPowders.filter(item => str(item.name).toLowerCase().trim() !== targetName);
+          markStarterDismissed('powder', title);
+          renderRankings();
+          showToast('Matcha ranking deleted');
+
+          const body = new URLSearchParams();
+          body.append('payload', JSON.stringify({
+            type: 'powder',
+            action: 'delete',
+            name: title
+          }));
+          fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+        }
+      });
     }
 
     function movePowder(idx, delta) {
@@ -1601,12 +1765,21 @@
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) {
+        if (id === 'confirmDeleteModal') cancelDeleteConfirmation();
+        else closeModal(id);
+      }
+    }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2800); }
     function surpriseMe() { if (allRecipes.length) { window._currentFiltered = allRecipes; openRecipe(Math.floor(Math.random() * allRecipes.length)); } }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (document.getElementById('confirmDeleteModal').classList.contains('open')) {
+          cancelDeleteConfirmation();
+          return;
+        }
         ['creatorNoteModal', 'detailModal', 'addModal', 'socialModal', 'syrupModal', 'powderModal'].forEach(closeModal);
       }
     });
