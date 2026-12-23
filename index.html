@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Sindu's Matcha Book</title>
 
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Sindu's Matcha" />
@@ -741,6 +742,53 @@
     const watercolorCache = new Map();
     let uploadedPhotos = loadStoredPhotos();
 
+    function str(v) {
+      return v == null ? '' : String(v);
+    }
+
+    function normalizeRecipe(raw) {
+      if (!raw || typeof raw !== 'object') return { name: str(raw), tags: '', temp: '', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '' };
+      return {
+        ...raw,
+        id: str(raw.id),
+        name: str(raw.name || raw.title),
+        tags: str(raw.tags),
+        temp: str(raw.temp),
+        matcha_ratio: str(raw.matcha_ratio),
+        ingredients: str(raw.ingredients),
+        steps: str(raw.steps),
+        syrup_name: str(raw.syrup_name),
+        source_url: str(raw.source_url),
+        photo_url: str(raw.photo_url)
+      };
+    }
+
+    function normalizeSyrup(raw) {
+      if (!raw || typeof raw !== 'object') return { name: str(raw), ratio: '', yield_note: '', ingredients: '', steps: '' };
+      return {
+        ...raw,
+        id: str(raw.id),
+        name: getSyrupTitle(raw),
+        ratio: str(raw.ratio),
+        yield_note: str(raw.yield_note),
+        ingredients: str(raw.ingredients),
+        steps: str(raw.steps)
+      };
+    }
+
+    function normalizePowder(raw) {
+      if (!raw || typeof raw !== 'object') return { name: str(raw), brand: '', score: '', best_for: '', note: '' };
+      return {
+        ...raw,
+        id: str(raw.id),
+        name: str(raw.name),
+        brand: str(raw.brand),
+        score: str(raw.score),
+        best_for: str(raw.best_for),
+        note: str(raw.note)
+      };
+    }
+
     function loadStoredPhotos() {
       try {
         return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || '{}') || {};
@@ -761,23 +809,23 @@
     }
 
     function getRecipeKey(recipe) {
-      return `${String(recipe?.name || '').toLowerCase().trim()}|${String(recipe?.temp || '').toLowerCase().trim()}`;
+      return `${str(recipe?.name).toLowerCase().trim()}|${str(recipe?.temp).toLowerCase().trim()}`;
     }
 
     function getRecipePhoto(recipe) {
-      return uploadedPhotos[getRecipeKey(recipe)] || recipe?.photo_url || '';
+      return uploadedPhotos[getRecipeKey(recipe)] || str(recipe?.photo_url);
     }
 
     function getSyrupTitle(s) {
       if (!s) return 'Untitled Syrup';
       if (typeof s === 'string') return s.trim() || 'Untitled Syrup';
-      return String(
+      return str(
         s.name || s.syrup_name || s.title || s.syrup || 'Untitled Syrup'
       ).trim() || 'Untitled Syrup';
     }
 
     function findMatchingSyrup(syrupName) {
-      const target = String(syrupName || '').toLowerCase().trim();
+      const target = str(syrupName).toLowerCase().trim();
       if (!target) return null;
       return (
         allSyrups.find(s => getSyrupTitle(s).toLowerCase() === target) ||
@@ -796,12 +844,12 @@
     }
 
     function escapeHtml(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return str(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function hashSeed(str) {
+    function hashSeed(textIn) {
       let h = 2166136261 >>> 0;
-      const text = String(str || 'matcha');
+      const text = str(textIn || 'matcha');
       for (let i = 0; i < text.length; i++) {
         h ^= text.charCodeAt(i);
         h = Math.imul(h, 16777619);
@@ -821,7 +869,7 @@
     }
 
     function getWatercolorPalette(recipe) {
-      const hay = `${recipe.name || ''} ${recipe.tags || ''} ${recipe.syrup_name || ''}`.toLowerCase();
+      const hay = `${str(recipe.name)} ${str(recipe.tags)} ${str(recipe.syrup_name)}`.toLowerCase();
       if (hay.includes('strawberry') || hay.includes('blackberry') || hay.includes('hibiscus') || hay.includes('rose')) {
         return { top: [247, 138, 178], bottom: [248, 194, 176], rim: [232, 108, 154] };
       }
@@ -873,7 +921,7 @@
     }
 
     function getDrinkWatercolorDataUrl(recipe) {
-      const key = `${recipe.name || ''}|${recipe.temp || ''}|${recipe.tags || ''}|${recipe.syrup_name || ''}`;
+      const key = `${str(recipe.name)}|${str(recipe.temp)}|${str(recipe.tags)}|${str(recipe.syrup_name)}`;
       if (watercolorCache.has(key)) return watercolorCache.get(key);
 
       const W = 280, H = 280;
@@ -1010,7 +1058,7 @@
     }
 
     function parseToItems(raw) {
-      const text = String(raw || '').trim();
+      const text = str(raw).trim();
       if (!text) return [];
       let lines = text.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
       if (lines.length === 1) {
@@ -1070,9 +1118,9 @@
     function clearFilters() { activeTags.clear(); document.getElementById('searchInput').value = ''; initTags(); renderRecipes(); }
 
     function matchesTempFilter(recipe, filterTag) {
-      const f = String(filterTag || '').toLowerCase().trim();
-      const temp = String(recipe?.temp || '').toLowerCase().trim();
-      const tagStr = String(recipe?.tags || '').toLowerCase();
+      const f = str(filterTag).toLowerCase().trim();
+      const temp = str(recipe?.temp).toLowerCase().trim();
+      const tagStr = str(recipe?.tags).toLowerCase();
 
       if (f === 'hot' || f === 'iced') {
         if (temp.includes('hot / iced') || tagStr.includes('hot / iced')) return true;
@@ -1082,7 +1130,7 @@
     }
 
     function renderRecipes() {
-      const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+      const q = str(document.getElementById('searchInput')?.value).toLowerCase().trim();
       document.getElementById('tocDrinkCount').textContent = allRecipes.length;
       document.getElementById('clearFiltersBtn').style.display = (activeTags.size || q) ? 'inline-block' : 'none';
 
@@ -1090,17 +1138,17 @@
       const nonTempFilters = [...activeTags].filter(t => !TAG_GROUPS.temp.includes(t));
 
       const filtered = allRecipes.filter(r => {
-        const tagStr = (r.tags || '').toLowerCase();
-        const okOtherTags = nonTempFilters.every(t => tagStr.includes(t.toLowerCase()));
+        const tagStr = str(r.tags).toLowerCase();
+        const okOtherTags = nonTempFilters.every(t => tagStr.includes(str(t).toLowerCase()));
         const okTempTags = tempFilters.every(t => matchesTempFilter(r, t));
-        const okSearch = !q || `${r.name} ${r.tags} ${r.temp} ${r.syrup_name}`.toLowerCase().includes(q);
+        const okSearch = !q || `${str(r.name)} ${str(r.tags)} ${str(r.temp)} ${str(r.syrup_name)}`.toLowerCase().includes(q);
         return okOtherTags && okTempTags && okSearch;
       });
       window._currentFiltered = filtered;
       document.getElementById('recipeCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'Entry' : 'Entries'}`;
 
       document.getElementById('recipeGrid').innerHTML = filtered.map((r, idx) => {
-        const tags = (r.tags || '').split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
+        const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
         const swatchSrc = getRecipePhoto(r) || getDrinkWatercolorDataUrl(r);
         return `
           <article class="card" onclick="openRecipe(${idx})">
@@ -1135,12 +1183,12 @@
       }
 
       gridEl.innerHTML = allSyrups.map((s, idx) => {
-        const item = (s && typeof s === 'object') ? s : { name: String(s || 'Untitled Syrup') };
+        const item = normalizeSyrup(s);
         const title = getSyrupTitle(item);
         const sn = title.toLowerCase();
         const pairings = allRecipes
           .filter(r => {
-            const rn = String(r.syrup_name || '').toLowerCase().trim();
+            const rn = str(r.syrup_name).toLowerCase().trim();
             return rn && sn && (rn === sn || rn.includes(sn) || sn.includes(rn));
           })
           .map(r => r.name);
@@ -1167,12 +1215,14 @@
       if (countEl) countEl.textContent = allPowders.length;
       if (!listEl) return;
 
-      listEl.innerHTML = allPowders.map((p, i) => `
+      listEl.innerHTML = allPowders.map((rawP, i) => {
+        const p = normalizePowder(rawP);
+        return `
         <article class="rank-card">
           <div class="rank-top">
             <span class="card-index">#${i + 1} • ${escapeHtml(p.brand || 'Reserve')}</span>
             <div class="rank-top-right">
-              <span class="rank-score">${escapeHtml(p.score || '')}</span>
+              <span class="rank-score">${escapeHtml(p.score)}</span>
               <button type="button" class="btn-edit-mini" ${i === 0 ? 'disabled' : ''} onclick="movePowder(${i}, -1)" aria-label="Move up">↑</button>
               <button type="button" class="btn-edit-mini" ${i === allPowders.length - 1 ? 'disabled' : ''} onclick="movePowder(${i}, 1)" aria-label="Move down">↓</button>
               <button type="button" class="btn-edit-mini" onclick="openEditPowderModal(${i})">Edit</button>
@@ -1180,9 +1230,10 @@
           </div>
           <h3 class="rank-title">${escapeHtml(p.name)}</h3>
           ${p.best_for ? `<div class="card-ratio" style="margin-bottom:0;">Best for: ${escapeHtml(p.best_for)}</div>` : ''}
-          <p class="rank-note">${escapeHtml(p.note || '')}</p>
+          <p class="rank-note">${escapeHtml(p.note)}</p>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function movePowder(idx, delta) {
@@ -1199,14 +1250,14 @@
       body.append('payload', JSON.stringify({
         type: 'powder',
         action: 'reorder',
-        order: allPowders.map(p => p.name)
+        order: allPowders.map(p => str(p.name))
       }));
       fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
     }
 
     function renderDetailContent(r) {
-      document.getElementById('detailTemp').textContent = r.temp || 'Matcha';
-      const tags = (r.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+      document.getElementById('detailTemp').textContent = str(r.temp) || 'Matcha';
+      const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean);
       const customPhoto = getRecipePhoto(r);
       const swatchSrc = customPhoto || getDrinkWatercolorDataUrl(r);
       const matchedSyrup = findMatchingSyrup(r.syrup_name);
@@ -1259,7 +1310,7 @@
     }
 
     function measureWrappedLines(ctx, text, maxWidth, maxLines = 4) {
-      const words = String(text || '').split(/\s+/).filter(Boolean);
+      const words = str(text).split(/\s+/).filter(Boolean);
       const lines = [];
       let line = '';
       for (const word of words) {
@@ -1451,7 +1502,7 @@
           }
         }
 
-        const slug = String(r.name || 'matcha-drink').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const slug = str(r.name || 'matcha-drink').toLowerCase().replace(/[^a-z0-9]+/g, '-');
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1488,18 +1539,18 @@
       document.getElementById('recipeForm').reset();
 
       formSelectedTags = new Set(
-        (r.tags || '').split(',').map(t => t.trim()).filter(Boolean)
+        str(r.tags).split(',').map(t => t.trim()).filter(Boolean)
       );
       syncSyrupDatalist();
       initTags();
 
-      document.getElementById('fName').value = r.name || '';
-      document.getElementById('fTemp').value = r.temp || 'Iced';
-      document.getElementById('fRatio').value = r.matcha_ratio || '';
-      document.getElementById('fIngredients').value = r.ingredients || '';
-      document.getElementById('fSteps').value = r.steps || '';
-      document.getElementById('fSourceUrl').value = r.source_url || '';
-      document.getElementById('sName').value = r.syrup_name || '';
+      document.getElementById('fName').value = str(r.name);
+      document.getElementById('fTemp').value = str(r.temp) || 'Iced';
+      document.getElementById('fRatio').value = str(r.matcha_ratio);
+      document.getElementById('fIngredients').value = str(r.ingredients);
+      document.getElementById('fSteps').value = str(r.steps);
+      document.getElementById('fSourceUrl').value = str(r.source_url);
+      document.getElementById('sName').value = str(r.syrup_name);
 
       document.getElementById('addModal').classList.add('open');
     }
@@ -1521,9 +1572,9 @@
       document.getElementById('syrupModalTitle').textContent = 'Edit Syrup Reduction';
       document.getElementById('syrupSubmitBtn').textContent = 'Update Syrup';
       document.getElementById('syName').value = getSyrupTitle(s);
-      document.getElementById('syRatio').value = [s.ratio, s.yield_note].filter(Boolean).join(' • ');
-      document.getElementById('syIngredients').value = s.ingredients || '';
-      document.getElementById('sySteps').value = s.steps || '';
+      document.getElementById('syRatio').value = [str(s.ratio), str(s.yield_note)].filter(Boolean).join(' • ');
+      document.getElementById('syIngredients').value = str(s.ingredients);
+      document.getElementById('sySteps').value = str(s.steps);
       document.getElementById('syrupModal').classList.add('open');
     }
 
@@ -1541,11 +1592,11 @@
       editingPowderIndex = idx;
       document.getElementById('powderModalTitle').textContent = 'Edit Matcha Ranking';
       document.getElementById('powderSubmitBtn').textContent = 'Update Ranking';
-      document.getElementById('pwName').value = p.name || '';
-      document.getElementById('pwBrand').value = p.brand || '';
-      document.getElementById('pwScore').value = p.score || '';
-      document.getElementById('pwBestFor').value = p.best_for || '';
-      document.getElementById('pwNote').value = p.note || '';
+      document.getElementById('pwName').value = str(p.name);
+      document.getElementById('pwBrand').value = str(p.brand);
+      document.getElementById('pwScore').value = str(p.score);
+      document.getElementById('pwBestFor').value = str(p.best_for);
+      document.getElementById('pwNote').value = str(p.note);
       document.getElementById('powderModal').classList.add('open');
     }
 
@@ -1563,7 +1614,7 @@
     async function submitRecipe(e) {
       e.preventDefault();
       const isEdit = Boolean(editingRecipeTarget);
-      const originalName = isEdit ? editingRecipeTarget.name : '';
+      const originalName = isEdit ? str(editingRecipeTarget.name) : '';
       let photoDataUrl = isEdit ? getRecipePhoto(editingRecipeTarget) : '';
 
       const photoFile = document.getElementById('fPhoto')?.files?.[0];
@@ -1674,7 +1725,7 @@
     async function submitPowder(e) {
       e.preventDefault();
       const isEdit = editingPowderIndex !== null;
-      const originalName = isEdit ? allPowders[editingPowderIndex].name : '';
+      const originalName = isEdit ? str(allPowders[editingPowderIndex].name) : '';
 
       const entry = {
         name: document.getElementById('pwName').value.trim(),
@@ -1707,10 +1758,10 @@
 
     function mergeByName(baseList, incomingList, titleFn = x => x?.name) {
       if (!Array.isArray(incomingList) || !incomingList.length) return baseList;
-      const cleanedIncoming = incomingList.filter(x => String(titleFn(x) || '').trim());
+      const cleanedIncoming = incomingList.filter(x => str(titleFn(x)).trim());
       if (!cleanedIncoming.length) return baseList;
-      const seen = new Set(cleanedIncoming.map(x => String(titleFn(x) || '').toLowerCase().trim()));
-      const kept = baseList.filter(x => !seen.has(String(titleFn(x) || '').toLowerCase().trim()));
+      const seen = new Set(cleanedIncoming.map(x => str(titleFn(x)).toLowerCase().trim()));
+      const kept = baseList.filter(x => !seen.has(str(titleFn(x)).toLowerCase().trim()));
       return [...cleanedIncoming, ...kept];
     }
 
@@ -1720,20 +1771,17 @@
         const res = await fetch(API_URL);
         const data = await res.json();
         if (data.recipes && data.recipes.length) {
-          const sheetRecipes = [...data.recipes].reverse();
+          const sheetRecipes = [...data.recipes].map(normalizeRecipe).reverse();
           allRecipes = mergeByName(allRecipes, sheetRecipes, r => r?.name);
         }
         if (data.syrups && data.syrups.length) {
-          const normalizedSyrups = data.syrups.map(s => ({
-            ...(s && typeof s === 'object' ? s : {}),
-            name: getSyrupTitle(s)
-          }));
+          const normalizedSyrups = data.syrups.map(normalizeSyrup);
           allSyrups = mergeByName(allSyrups, normalizedSyrups, getSyrupTitle);
         }
         if (data.powders && data.powders.length) {
-          allPowders = mergeByName(allPowders, data.powders, p => p?.name);
+          allPowders = mergeByName(allPowders, data.powders.map(normalizePowder), p => p?.name);
         } else if (data.rankings && data.rankings.length) {
-          allPowders = mergeByName(allPowders, data.rankings, p => p?.name);
+          allPowders = mergeByName(allPowders, data.rankings.map(normalizePowder), p => p?.name);
         }
         statusEl.innerHTML = '<span class="sync-dot live"></span>Live Sheet Synced';
       } catch (_) {
