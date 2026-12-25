@@ -1061,6 +1061,14 @@
       return v == null ? '' : String(v);
     }
 
+    function stripScoreText(raw) {
+      return str(raw)
+        .replace(/\(\s*\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?\s*\)/g, '')
+        .replace(/\s*[•|–-]\s*\d+(?:\.\d+)?\s*\/\s*\d+(?:\.\d+)?/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
     function normalizeTeaType(raw) {
       const v = str(raw).toLowerCase().trim();
       if (v.includes('hojicha') || v.includes('houjicha')) return 'Hojicha';
@@ -1349,7 +1357,7 @@
 
     function buildCardIngredients(recipe, matchedPowder) {
       const base = parseToItems(recipe?.ingredients);
-      const powderLabel = str(recipe?.tea_pairing).trim() || matchedPowder?.name || '';
+      const powderLabel = stripScoreText(recipe?.tea_pairing) || stripScoreText(matchedPowder?.name) || '';
       if (!powderLabel) return base;
       const lowerBase = base.join(' ').toLowerCase();
       if (lowerBase.includes(powderLabel.toLowerCase())) return base;
@@ -2350,10 +2358,11 @@
         const contentW = W - contentX * 2;
         const boxX = isStory ? 104 : 118;
         const boxW = W - boxX * 2;
-        const powderNameOnly = str(r.tea_pairing).trim() || matchedPowder?.name || '';
+        const powderNameOnly = stripScoreText(r.tea_pairing) || stripScoreText(matchedPowder?.name) || '';
+        const cleanRatio = stripScoreText(r.matcha_ratio);
         const metaText = hasSyrup
-          ? [teaType, powderNameOnly, r.temp, r.matcha_ratio, `Syrup: ${r.syrup_name}`].filter(Boolean).join('  •  ')
-          : [teaType, powderNameOnly, r.temp, r.matcha_ratio].filter(Boolean).join('  •  ');
+          ? [teaType, powderNameOnly, r.temp, cleanRatio, `Syrup: ${r.syrup_name}`].filter(Boolean).join('  •  ')
+          : [teaType, powderNameOnly, r.temp, cleanRatio].filter(Boolean).join('  •  ');
 
         function measureLayout(scale) {
           const topHeaderBand = Math.round(92 * scale);
