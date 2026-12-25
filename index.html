@@ -36,8 +36,8 @@
 --matcha-deep: #4A6B3B;
 --amber-soft: #F3E2C6;
 --rose-soft: #EEDBD5;
---danger: #9B3B2E;
---danger-soft: #F5E3DF;
+      --danger: #9B3B2E;
+      --danger-soft: #F5E3DF;
 
 --radius: 6px;
 --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -233,8 +233,8 @@ to { opacity: 1; transform: scale(1) translateY(0); }
 .btn-editorial.primary { background: var(--ink-deep); color: var(--surface); }
 .btn-editorial.subtle { background: var(--bg-sidebar); border-color: var(--border-strong); color: var(--ink-deep); }
 .btn-editorial.subtle:hover { background: var(--border-strong); color: var(--surface); }
-.btn-editorial.danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
-.btn-editorial.danger:hover { background: var(--danger); color: var(--surface); }
+    .btn-editorial.danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .btn-editorial.danger:hover { background: var(--danger); color: var(--surface); }
 
 .btn-edit-mini {
 background: var(--bg-sidebar);
@@ -250,8 +250,8 @@ cursor: pointer;
 }
 .btn-edit-mini:hover:not(:disabled) { background: var(--ink-deep); color: var(--surface); border-color: var(--ink-deep); }
 .btn-edit-mini:disabled { opacity: 0.35; cursor: not-allowed; }
-.btn-edit-mini.danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
-.btn-edit-mini.danger:hover:not(:disabled) { background: var(--danger); color: var(--surface); }
+    .btn-edit-mini.danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .btn-edit-mini.danger:hover:not(:disabled) { background: var(--danger); color: var(--surface); }
 
 .chapter-view { display: none; }
 .chapter-view.active { display: block; }
@@ -316,7 +316,7 @@ background: #FFFFFF;
 @media (min-width: 680px) { .syrup-grid, .guide-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); } }
 .syrup-card, .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
 .syrup-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.syrup-card-actions { display: flex; align-items: center; gap: 6px; }
+    .syrup-card-actions { display: flex; align-items: center; gap: 6px; }
 .syrup-meta { font-size: 12px; color: var(--ink-sage); }
 .syrup-pairings { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--matcha-deep); font-weight: 500; }
 
@@ -333,57 +333,17 @@ background: #FFFFFF;
 
 .modal-backdrop { position: fixed; inset: 0; background: rgba(46, 31, 22, 0.48); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
 .modal-backdrop.open { display: flex; }
-.modal-backdrop.confirm-layer { z-index: 80; background: rgba(46, 31, 22, 0.62); }
+    .modal-backdrop.confirm-layer { z-index: 80; background: rgba(46, 31, 22, 0.62); }
 .modal-sheet { background: var(--surface); width: 100%; max-width: 680px; max-height: 91svh; overflow-y: auto; border-top-left-radius: 12px; border-top-right-radius: 12px; padding: 22px 18px 32px; border: 1px solid var(--border-strong); }
-.modal-sheet.confirm-sheet { max-width: 440px; }
+    .modal-sheet.confirm-sheet { max-width: 440px; }
 @media (min-width: 680px) { .modal-backdrop { align-items: center; padding: 24px; } .modal-sheet { border-radius: var(--radius); max-height: 88vh; padding: 26px 24px 36px; } }
 .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
 .modal-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .btn-close { background: transparent; border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 3px; cursor: pointer; color: var(--ink-deep); }
 
-.confirm-body { font-size: 14.5px; line-height: 1.6; color: var(--ink-body); margin: 0 0 20px; }
-.confirm-target { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: var(--ink-deep); margin: 0 0 8px; }
-.confirm-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
-
-    .crop-stage-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 800 / 360;
-      background: #EFE5D6;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 4px;
-      overflow: hidden;
-      touch-action: none;
-      cursor: grab;
-      user-select: none;
-    }
-    .crop-stage-wrap:active { cursor: grabbing; }
-    .crop-stage-wrap canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .crop-controls-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 14px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .crop-controls-row label {
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-deep);
-      white-space: nowrap;
-    }
-    .crop-controls-row input[type="range"] {
-      flex: 1;
-      min-width: 160px;
-      accent-color: var(--matcha-deep);
-    }
+    .confirm-body { font-size: 14.5px; line-height: 1.6; color: var(--ink-body); margin: 0 0 20px; }
+    .confirm-target { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: var(--ink-deep); margin: 0 0 8px; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 
 .note-letter {
 background: var(--bg-sidebar);
@@ -621,39 +581,14 @@ Rohit</p>
 <div class="modal-top-actions">
 <button type="button" class="btn-editorial subtle" onclick="openEditRecipeModal()">Edit Entry</button>
 <button type="button" class="btn-editorial subtle" onclick="triggerRecipePhotoUpload()">Upload Photo</button>
-          <button type="button" id="cropCardBtn" class="btn-editorial subtle" onclick="openCardCropModal()">Crop Card Photo</button>
 <button type="button" id="exportCardBtn" class="btn-editorial social" onclick="exportActiveRecipeCard()">Download Card PNG</button>
-<button type="button" class="btn-editorial danger" onclick="requestDeleteActiveRecipe()">Delete</button>
+          <button type="button" class="btn-editorial danger" onclick="requestDeleteActiveRecipe()">Delete</button>
 <button type="button" class="btn-close" onclick="closeModal('detailModal')">✕</button>
 </div>
 </div>
 <div id="detailContent"></div>
 </div>
 </div>
-
-  <div id="cardCropModal" class="modal-backdrop confirm-layer" onclick="closeModalOnBg(event, 'cardCropModal')">
-    <div class="modal-sheet">
-      <div class="modal-top">
-        <h2 class="mood-title">Crop Card Photo</h2>
-        <button type="button" class="btn-close" onclick="closeModal('cardCropModal')">✕</button>
-      </div>
-      <p class="confirm-body" style="margin-bottom:12px;">
-        Drag to position and zoom the photo for the downloadable PNG card. Your full uncropped photo stays unchanged on phone views.
-      </p>
-      <div class="crop-stage-wrap" id="cropStageWrap">
-        <canvas id="cropCanvas" width="800" height="360"></canvas>
-      </div>
-      <div class="crop-controls-row">
-        <label for="cropZoomSlider">Zoom</label>
-        <input type="range" id="cropZoomSlider" min="1" max="3" step="0.02" value="1" oninput="updateCropZoom(this.value)" />
-        <button type="button" class="btn-editorial subtle" onclick="resetCardCrop()">Reset</button>
-      </div>
-      <div class="confirm-actions">
-        <button type="button" class="btn-editorial subtle" onclick="closeModal('cardCropModal')">Cancel</button>
-        <button type="button" class="btn-editorial primary" onclick="saveCardCrop()">Save Card Crop</button>
-      </div>
-    </div>
-  </div>
 
 <div id="addModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'addModal')">
 <div class="modal-sheet">
@@ -736,26 +671,25 @@ Rohit</p>
 </div>
 </div>
 
-<div id="confirmDeleteModal" class="modal-backdrop confirm-layer" onclick="closeModalOnBg(event, 'confirmDeleteModal')">
-<div class="modal-sheet confirm-sheet">
-<div class="modal-top">
-<span class="mini-sticker" style="background:var(--danger-soft);border-color:var(--danger);color:var(--danger);">Confirm Removal</span>
-<button type="button" class="btn-close" onclick="cancelDeleteConfirmation()">✕</button>
-</div>
-<h3 id="confirmDeleteTitle" class="confirm-target"></h3>
-<p id="confirmDeleteMessage" class="confirm-body"></p>
-<div class="confirm-actions">
-<button type="button" class="btn-editorial subtle" onclick="cancelDeleteConfirmation()">Cancel</button>
-<button type="button" class="btn-editorial danger" onclick="executeConfirmedDelete()">Yes, Delete Permanently</button>
-</div>
-</div>
-</div>
+  <div id="confirmDeleteModal" class="modal-backdrop confirm-layer" onclick="closeModalOnBg(event, 'confirmDeleteModal')">
+    <div class="modal-sheet confirm-sheet">
+      <div class="modal-top">
+        <span class="mini-sticker" style="background:var(--danger-soft);border-color:var(--danger);color:var(--danger);">Confirm Removal</span>
+        <button type="button" class="btn-close" onclick="cancelDeleteConfirmation()">✕</button>
+      </div>
+      <h3 id="confirmDeleteTitle" class="confirm-target"></h3>
+      <p id="confirmDeleteMessage" class="confirm-body"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-editorial subtle" onclick="cancelDeleteConfirmation()">Cancel</button>
+        <button type="button" class="btn-editorial danger" onclick="executeConfirmedDelete()">Yes, Delete Permanently</button>
+      </div>
+    </div>
+  </div>
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbxTTsJ3YtaEyAyQIcvI_imObzfQGkjtt3Hczfzuxbisvu-dbsNMoD85G11hdk42MNd8/exec";
 const PHOTO_STORAGE_KEY = "sindu_matcha_photos_v1";
-    const CARD_CROP_STORAGE_KEY = "sindu_matcha_card_crops_v1";
-const DISMISSED_STARTERS_KEY = "sindu_dismissed_starters_v1";
+    const DISMISSED_STARTERS_KEY = "sindu_dismissed_starters_v1";
 
 const TAG_GROUPS = {
 seasons: ["Spring", "Summer", "Fall", "Winter"],
@@ -764,18 +698,12 @@ flavor: ["Sweet", "Savory", "Spicy", "Umami", "Tangy", "Fruity", "Nutty", "Herba
 };
 
 const STARTER_RECIPES = [
-      { name: "Spiced Maple Pecan Matcha Cloud", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", syrup_name: "Maple Pecan Syrup", photo_url: "" },
-      { name: "Cookie Butter Matcha Latte", tags: "Fall, Winter, Hot / Iced, Sweet, Nutty", temp: "Hot / Iced", matcha_ratio: "3.5g matcha + 35ml water", ingredients: "• 3.5g matcha\n• 1 tbsp cookie butter\n• 140ml milk\n• Ice (if serving iced)", steps: "1. Swirl cookie butter into cup.\n2. Add milk (steamed for hot, chilled over ice for iced).\n3. Top with whisked matcha.", syrup_name: "Speculoos Reduction", photo_url: "" },
-      { name: "Lavender Honey Matcha", tags: "Spring, Iced, Herbal, Sweet", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 3g matcha\n• 15ml lavender honey syrup\n• 140ml milk", steps: "1. Whisk matcha.\n2. Stir syrup into milk.\n3. Combine over ice.", syrup_name: "Lavender Honey Syrup", photo_url: "" },
-      { name: "Strawberry Cloud Matcha", tags: "Spring, Summer, Iced, Cloud / Foam, Fruity", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• Strawberry purée\n• 120ml milk\n• 3g matcha", steps: "1. Spoon purée at base.\n2. Add ice and milk.\n3. Float matcha.", syrup_name: "Strawberry Compote", photo_url: "" },
-      { name: "Black Sesame Latte", tags: "Fall, Winter, Hot / Iced, Nutty, Umami", temp: "Hot / Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml milk\n• Ice (if serving iced)", steps: "1. Whisk sesame with milk.\n2. Fold in whisked matcha.", syrup_name: "Ginger-Cardamom-Cinnamon Syrup", photo_url: "" },
-      { name: "Yuzu Matcha Fizz", tags: "Summer, Fizzy, Tangy, Fruity", temp: "Fizzy", matcha_ratio: "2.5g matcha + 30ml water", ingredients: "• 15ml yuzu juice\n• Sparkling water\n• 2.5g matcha", steps: "1. Add yuzu and ice.\n2. Top with sparkling water.\n3. Float matcha.", syrup_name: "Blackberry Reduction", photo_url: "" }
-      { name: "Spiced Maple Pecan Matcha Cloud", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", syrup_name: "Maple Pecan Syrup", photo_url: "", card_crop: null },
-      { name: "Cookie Butter Matcha Latte", tags: "Fall, Winter, Hot / Iced, Sweet, Nutty", temp: "Hot / Iced", matcha_ratio: "3.5g matcha + 35ml water", ingredients: "• 3.5g matcha\n• 1 tbsp cookie butter\n• 140ml milk\n• Ice (if serving iced)", steps: "1. Swirl cookie butter into cup.\n2. Add milk (steamed for hot, chilled over ice for iced).\n3. Top with whisked matcha.", syrup_name: "Speculoos Reduction", photo_url: "", card_crop: null },
-      { name: "Lavender Honey Matcha", tags: "Spring, Iced, Herbal, Sweet", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 3g matcha\n• 15ml lavender honey syrup\n• 140ml milk", steps: "1. Whisk matcha.\n2. Stir syrup into milk.\n3. Combine over ice.", syrup_name: "Lavender Honey Syrup", photo_url: "", card_crop: null },
-      { name: "Strawberry Cloud Matcha", tags: "Spring, Summer, Iced, Cloud / Foam, Fruity", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• Strawberry purée\n• 120ml milk\n• 3g matcha", steps: "1. Spoon purée at base.\n2. Add ice and milk.\n3. Float matcha.", syrup_name: "Strawberry Compote", photo_url: "", card_crop: null },
-      { name: "Black Sesame Latte", tags: "Fall, Winter, Hot / Iced, Nutty, Umami", temp: "Hot / Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml milk\n• Ice (if serving iced)", steps: "1. Whisk sesame with milk.\n2. Fold in whisked matcha.", syrup_name: "Ginger-Cardamom-Cinnamon Syrup", photo_url: "", card_crop: null },
-      { name: "Yuzu Matcha Fizz", tags: "Summer, Fizzy, Tangy, Fruity", temp: "Fizzy", matcha_ratio: "2.5g matcha + 30ml water", ingredients: "• 15ml yuzu juice\n• Sparkling water\n• 2.5g matcha", steps: "1. Add yuzu and ice.\n2. Top with sparkling water.\n3. Float matcha.", syrup_name: "Blackberry Reduction", photo_url: "", card_crop: null }
+{ name: "Spiced Maple Pecan Matcha Cloud", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", syrup_name: "Maple Pecan Syrup", photo_url: "" },
+{ name: "Cookie Butter Matcha Latte", tags: "Fall, Winter, Hot / Iced, Sweet, Nutty", temp: "Hot / Iced", matcha_ratio: "3.5g matcha + 35ml water", ingredients: "• 3.5g matcha\n• 1 tbsp cookie butter\n• 140ml milk\n• Ice (if serving iced)", steps: "1. Swirl cookie butter into cup.\n2. Add milk (steamed for hot, chilled over ice for iced).\n3. Top with whisked matcha.", syrup_name: "Speculoos Reduction", photo_url: "" },
+{ name: "Lavender Honey Matcha", tags: "Spring, Iced, Herbal, Sweet", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 3g matcha\n• 15ml lavender honey syrup\n• 140ml milk", steps: "1. Whisk matcha.\n2. Stir syrup into milk.\n3. Combine over ice.", syrup_name: "Lavender Honey Syrup", photo_url: "" },
+{ name: "Strawberry Cloud Matcha", tags: "Spring, Summer, Iced, Cloud / Foam, Fruity", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• Strawberry purée\n• 120ml milk\n• 3g matcha", steps: "1. Spoon purée at base.\n2. Add ice and milk.\n3. Float matcha.", syrup_name: "Strawberry Compote", photo_url: "" },
+{ name: "Black Sesame Latte", tags: "Fall, Winter, Hot / Iced, Nutty, Umami", temp: "Hot / Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml milk\n• Ice (if serving iced)", steps: "1. Whisk sesame with milk.\n2. Fold in whisked matcha.", syrup_name: "Ginger-Cardamom-Cinnamon Syrup", photo_url: "" },
+{ name: "Yuzu Matcha Fizz", tags: "Summer, Fizzy, Tangy, Fruity", temp: "Fizzy", matcha_ratio: "2.5g matcha + 30ml water", ingredients: "• 15ml yuzu juice\n• Sparkling water\n• 2.5g matcha", steps: "1. Add yuzu and ice.\n2. Top with sparkling water.\n3. Float matcha.", syrup_name: "Blackberry Reduction", photo_url: "" }
 ];
 
 const STARTER_SYRUPS = [
@@ -830,41 +758,44 @@ const STARTER_POWDERS = [
 { name: "Roasted Houjicha Blend", brand: "Evening Pantry", score: "8.5 / 10", best_for: "Hot Evening Cups", note: "Toasted cacao and warm wood notes; low caffeine." }
 ];
 
-function loadDismissedStarters() {
-try {
-const parsed = JSON.parse(localStorage.getItem(DISMISSED_STARTERS_KEY) || '{}') || {};
-return {
-recipe: new Set(parsed.recipe || []),
-syrup: new Set(parsed.syrup || []),
-powder: new Set(parsed.powder || [])
-};
-} catch (_) {
-return { recipe: new Set(), syrup: new Set(), powder: new Set() };
-}
-}
+    let allRecipes = [...STARTER_RECIPES];
+    let allSyrups = [...STARTER_SYRUPS];
+    let allPowders = [...STARTER_POWDERS];
+    function loadDismissedStarters() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(DISMISSED_STARTERS_KEY) || '{}') || {};
+        return {
+          recipe: new Set(parsed.recipe || []),
+          syrup: new Set(parsed.syrup || []),
+          powder: new Set(parsed.powder || [])
+        };
+      } catch (_) {
+        return { recipe: new Set(), syrup: new Set(), powder: new Set() };
+      }
+    }
 
-const dismissedStarters = loadDismissedStarters();
+    const dismissedStarters = loadDismissedStarters();
 
-function markStarterDismissed(type, name) {
-const key = str(name).toLowerCase().trim();
-if (!key || !dismissedStarters[type]) return;
-dismissedStarters[type].add(key);
-try {
-localStorage.setItem(DISMISSED_STARTERS_KEY, JSON.stringify({
-recipe: [...dismissedStarters.recipe],
-syrup: [...dismissedStarters.syrup],
-powder: [...dismissedStarters.powder]
-}));
-} catch (_) {}
-}
+    function markStarterDismissed(type, name) {
+      const key = str(name).toLowerCase().trim();
+      if (!key || !dismissedStarters[type]) return;
+      dismissedStarters[type].add(key);
+      try {
+        localStorage.setItem(DISMISSED_STARTERS_KEY, JSON.stringify({
+          recipe: [...dismissedStarters.recipe],
+          syrup: [...dismissedStarters.syrup],
+          powder: [...dismissedStarters.powder]
+        }));
+      } catch (_) {}
+    }
 
-let allRecipes = STARTER_RECIPES.filter(r => !dismissedStarters.recipe.has(r.name.toLowerCase()));
-let allSyrups = STARTER_SYRUPS.filter(s => !dismissedStarters.syrup.has(s.name.toLowerCase()));
-let allPowders = STARTER_POWDERS.filter(p => !dismissedStarters.powder.has(p.name.toLowerCase()));
+    let allRecipes = STARTER_RECIPES.filter(r => !dismissedStarters.recipe.has(r.name.toLowerCase()));
+    let allSyrups = STARTER_SYRUPS.filter(s => !dismissedStarters.syrup.has(s.name.toLowerCase()));
+    let allPowders = STARTER_POWDERS.filter(p => !dismissedStarters.powder.has(p.name.toLowerCase()));
 let activeTags = new Set();
 let formSelectedTags = new Set();
 let activeDetailRecipe = null;
-let pendingDeleteAction = null;
+    let pendingDeleteAction = null;
 
 let editingRecipeTarget = null;
 let editingSyrupIndex = null;
@@ -872,61 +803,31 @@ let editingPowderIndex = null;
 
 const watercolorCache = new Map();
 let uploadedPhotos = loadStoredPhotos();
-    let storedCardCrops = loadStoredCardCrops();
-
-    let cropState = {
-      img: null,
-      zoom: 1,
-      panX: 0,
-      panY: 0,
-      dragging: false,
-      lastX: 0,
-      lastY: 0
-    };
 
 function str(v) {
 return v == null ? '' : String(v);
 }
 
-    function parseCropObject(raw) {
-      if (!raw) return null;
-      let obj = raw;
-      if (typeof raw === 'string') {
-        try { obj = JSON.parse(raw); } catch (_) { return null; }
-      }
-      if (!obj || typeof obj !== 'object') return null;
-      const zoom = Number(obj.zoom);
-      const panX = Number(obj.panX);
-      const panY = Number(obj.panY);
-      if (!Number.isFinite(zoom) && !Number.isFinite(panX) && !Number.isFinite(panY)) return null;
-      return {
-        zoom: Number.isFinite(zoom) ? Math.min(3, Math.max(1, zoom)) : 1,
-        panX: Number.isFinite(panX) ? Math.min(1, Math.max(-1, panX)) : 0,
-        panY: Number.isFinite(panY) ? Math.min(1, Math.max(-1, panY)) : 0
-      };
-    }
-
 function normalizeRecipe(raw) {
-if (!raw || typeof raw !== 'object') {
+      if (!raw || typeof raw !== 'object') return { name: str(raw), tags: '', temp: '', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '' };
+      if (!raw || typeof raw !== 'object') {
         return { name: str(raw), tags: '', temp: 'Iced', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '' };
-        return { name: str(raw), tags: '', temp: 'Iced', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '', card_crop: null };
-}
-const rawTemp = str(raw.temp).trim();
-const cleanTemp = (!rawTemp || /^\d+$/.test(rawTemp)) ? 'Iced' : rawTemp;
+      }
+      const rawTemp = str(raw.temp).trim();
+      const cleanTemp = (!rawTemp || /^\d+$/.test(rawTemp)) ? 'Iced' : rawTemp;
 return {
 ...raw,
 id: str(raw.id),
 name: str(raw.name || raw.title),
 tags: str(raw.tags),
-temp: cleanTemp,
+        temp: str(raw.temp),
+        temp: cleanTemp,
 matcha_ratio: str(raw.matcha_ratio),
 ingredients: str(raw.ingredients),
 steps: str(raw.steps),
 syrup_name: str(raw.syrup_name),
 source_url: str(raw.source_url),
-        photo_url: str(raw.photo_url)
-        photo_url: str(raw.photo_url),
-        card_crop: parseCropObject(raw.card_crop)
+photo_url: str(raw.photo_url)
 };
 }
 
@@ -975,23 +876,6 @@ showToast('Photo active for session (storage full)');
 }
 }
 
-    function loadStoredCardCrops() {
-      try {
-        return JSON.parse(localStorage.getItem(CARD_CROP_STORAGE_KEY) || '{}') || {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function saveStoredCardCrop(recipe, crop) {
-      const key = getRecipeKey(recipe);
-      if (crop) storedCardCrops[key] = crop;
-      else delete storedCardCrops[key];
-      try {
-        localStorage.setItem(CARD_CROP_STORAGE_KEY, JSON.stringify(storedCardCrops));
-      } catch (_) {}
-    }
-
 function getRecipeKey(recipe) {
 return `${str(recipe?.name).toLowerCase().trim()}|${str(recipe?.temp).toLowerCase().trim()}`;
 }
@@ -999,10 +883,6 @@ return `${str(recipe?.name).toLowerCase().trim()}|${str(recipe?.temp).toLowerCas
 function getRecipePhoto(recipe) {
 return uploadedPhotos[getRecipeKey(recipe)] || str(recipe?.photo_url);
 }
-
-    function getRecipeCardCrop(recipe) {
-      return storedCardCrops[getRecipeKey(recipe)] || parseCropObject(recipe?.card_crop) || { zoom: 1, panX: 0, panY: 0 };
-    }
 
 function getSyrupTitle(s) {
 if (!s) return 'Untitled Syrup';
@@ -1239,139 +1119,11 @@ showToast('Could not read photo');
 function removeRecipePhoto() {
 if (!activeDetailRecipe) return;
 activeDetailRecipe.photo_url = '';
-      activeDetailRecipe.card_crop = null;
 saveStoredPhoto(activeDetailRecipe, '');
-      saveStoredCardCrop(activeDetailRecipe, null);
 renderRecipes();
 renderDetailContent(activeDetailRecipe);
 showToast('Photo removed');
 }
-
-    function loadImageElement(src) {
-      return new Promise((resolve, reject) => {
-        const im = new Image();
-        im.crossOrigin = 'anonymous';
-        im.onload = () => resolve(im);
-        im.onerror = reject;
-        im.src = src;
-      });
-    }
-
-    function drawCroppedImageInBox(ctx, img, crop, dx, dy, dw, dh) {
-      const c = parseCropObject(crop) || { zoom: 1, panX: 0, panY: 0 };
-      const baseScale = Math.max(dw / img.width, dh / img.height);
-      const drawW = img.width * baseScale * c.zoom;
-      const drawH = img.height * baseScale * c.zoom;
-      const maxOffsetX = Math.max(0, (drawW - dw) / 2);
-      const maxOffsetY = Math.max(0, (drawH - dh) / 2);
-      const x = dx + (dw - drawW) / 2 + c.panX * maxOffsetX;
-      const y = dy + (dh - drawH) / 2 + c.panY * maxOffsetY;
-      ctx.drawImage(img, x, y, drawW, drawH);
-    }
-
-    function renderCropStageCanvas() {
-      const canvas = document.getElementById('cropCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#EFE5D6';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      if (cropState.img) {
-        drawCroppedImageInBox(ctx, cropState.img, cropState, 0, 0, canvas.width, canvas.height);
-      }
-      ctx.strokeStyle = 'rgba(252, 249, 244, 0.7)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
-    }
-
-    async function openCardCropModal() {
-      const r = activeDetailRecipe;
-      if (!r) return;
-      const photoSrc = getRecipePhoto(r);
-      if (!photoSrc) {
-        showToast('Upload a photo first to crop for cards');
-        return;
-      }
-      try {
-        const img = await loadImageElement(photoSrc);
-        const existing = getRecipeCardCrop(r);
-        cropState = {
-          img,
-          zoom: existing.zoom,
-          panX: existing.panX,
-          panY: existing.panY,
-          dragging: false,
-          lastX: 0,
-          lastY: 0
-        };
-        document.getElementById('cropZoomSlider').value = String(existing.zoom);
-        renderCropStageCanvas();
-        document.getElementById('cardCropModal').classList.add('open');
-      } catch (_) {
-        showToast('Could not load photo for cropping');
-      }
-    }
-
-    function updateCropZoom(val) {
-      cropState.zoom = Math.min(3, Math.max(1, Number(val) || 1));
-      renderCropStageCanvas();
-    }
-
-    function resetCardCrop() {
-      cropState.zoom = 1;
-      cropState.panX = 0;
-      cropState.panY = 0;
-      document.getElementById('cropZoomSlider').value = '1';
-      renderCropStageCanvas();
-    }
-
-    function saveCardCrop() {
-      const r = activeDetailRecipe;
-      if (!r) return;
-      const nextCrop = {
-        zoom: Number(cropState.zoom.toFixed(3)),
-        panX: Number(cropState.panX.toFixed(3)),
-        panY: Number(cropState.panY.toFixed(3))
-      };
-      r.card_crop = nextCrop;
-      saveStoredCardCrop(r, nextCrop);
-      closeModal('cardCropModal');
-      showToast('Card crop saved');
-
-      const body = new URLSearchParams();
-      body.append('payload', JSON.stringify({
-        type: 'photo',
-        name: r.name,
-        temp: r.temp,
-        card_crop: nextCrop
-      }));
-      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-    }
-
-    (function initCropDragHandlers() {
-      const wrap = document.getElementById('cropStageWrap');
-      if (!wrap) return;
-      wrap.addEventListener('pointerdown', (e) => {
-        if (!cropState.img) return;
-        cropState.dragging = true;
-        cropState.lastX = e.clientX;
-        cropState.lastY = e.clientY;
-        wrap.setPointerCapture(e.pointerId);
-      });
-      wrap.addEventListener('pointermove', (e) => {
-        if (!cropState.dragging) return;
-        const rect = wrap.getBoundingClientRect();
-        const dx = (e.clientX - cropState.lastX) / Math.max(1, rect.width);
-        const dy = (e.clientY - cropState.lastY) / Math.max(1, rect.height);
-        cropState.lastX = e.clientX;
-        cropState.lastY = e.clientY;
-        cropState.panX = Math.min(1, Math.max(-1, cropState.panX + dx * 2));
-        cropState.panY = Math.min(1, Math.max(-1, cropState.panY + dy * 2));
-        renderCropStageCanvas();
-      });
-      const stopDrag = () => { cropState.dragging = false; };
-      wrap.addEventListener('pointerup', stopDrag);
-      wrap.addEventListener('pointercancel', stopDrag);
-    })();
 
 function parseToItems(raw) {
 const text = str(raw).trim();
@@ -1513,10 +1265,11 @@ return `
          <article class="syrup-card">
            <div class="syrup-card-top">
              <div class="card-index">Reduction No. ${String(idx + 1).padStart(2, '0')}</div>
-             <div class="syrup-card-actions">
-               <button type="button" class="btn-edit-mini" onclick="openEditSyrupModal(${idx})">Edit</button>
-               <button type="button" class="btn-edit-mini danger" onclick="requestDeleteSyrup(${idx})">Delete</button>
-             </div>
+              <button type="button" class="btn-edit-mini" onclick="openEditSyrupModal(${idx})">Edit</button>
+              <div class="syrup-card-actions">
+                <button type="button" class="btn-edit-mini" onclick="openEditSyrupModal(${idx})">Edit</button>
+                <button type="button" class="btn-edit-mini danger" onclick="requestDeleteSyrup(${idx})">Delete</button>
+              </div>
            </div>
            <h3 class="card-title">${escapeHtml(title)}</h3>
            ${ratioLine ? `<div class="syrup-meta">${escapeHtml(ratioLine)}</div>` : ''}
@@ -1545,7 +1298,7 @@ return `
              <button type="button" class="btn-edit-mini" ${i === 0 ? 'disabled' : ''} onclick="movePowder(${i}, -1)" aria-label="Move up">↑</button>
              <button type="button" class="btn-edit-mini" ${i === allPowders.length - 1 ? 'disabled' : ''} onclick="movePowder(${i}, 1)" aria-label="Move down">↓</button>
              <button type="button" class="btn-edit-mini" onclick="openEditPowderModal(${i})">Edit</button>
-             <button type="button" class="btn-edit-mini danger" onclick="requestDeletePowder(${i})">Delete</button>
+              <button type="button" class="btn-edit-mini danger" onclick="requestDeletePowder(${i})">Delete</button>
            </div>
          </div>
          <h3 class="rank-title">${escapeHtml(p.name)}</h3>
@@ -1556,103 +1309,102 @@ return `
 }).join('');
 }
 
-function openDeleteConfirmation({ title, message, onConfirm }) {
-pendingDeleteAction = onConfirm;
-document.getElementById('confirmDeleteTitle').textContent = title;
-document.getElementById('confirmDeleteMessage').textContent = message;
-document.getElementById('confirmDeleteModal').classList.add('open');
-}
+    function openDeleteConfirmation({ title, message, onConfirm }) {
+      pendingDeleteAction = onConfirm;
+      document.getElementById('confirmDeleteTitle').textContent = title;
+      document.getElementById('confirmDeleteMessage').textContent = message;
+      document.getElementById('confirmDeleteModal').classList.add('open');
+    }
 
-function cancelDeleteConfirmation() {
-pendingDeleteAction = null;
-closeModal('confirmDeleteModal');
-}
+    function cancelDeleteConfirmation() {
+      pendingDeleteAction = null;
+      closeModal('confirmDeleteModal');
+    }
 
-function executeConfirmedDelete() {
-const fn = pendingDeleteAction;
-pendingDeleteAction = null;
-closeModal('confirmDeleteModal');
-if (typeof fn === 'function') fn();
-}
+    function executeConfirmedDelete() {
+      const fn = pendingDeleteAction;
+      pendingDeleteAction = null;
+      closeModal('confirmDeleteModal');
+      if (typeof fn === 'function') fn();
+    }
 
-function requestDeleteActiveRecipe() {
-const r = activeDetailRecipe;
-if (!r) return;
-openDeleteConfirmation({
-title: `Delete “${r.name}”?`,
-message: 'This will permanently remove this drink from Sindu’s Matcha Book and your Google Sheet.',
-onConfirm: () => {
-const targetName = str(r.name).toLowerCase().trim();
-allRecipes = allRecipes.filter(item => str(item.name).toLowerCase().trim() !== targetName);
-markStarterDismissed('recipe', r.name);
-saveStoredPhoto(r, '');
-          saveStoredCardCrop(r, null);
-activeDetailRecipe = null;
-closeModal('detailModal');
-renderRecipes();
-renderSyrups();
-showToast('Drink deleted');
+    function requestDeleteActiveRecipe() {
+      const r = activeDetailRecipe;
+      if (!r) return;
+      openDeleteConfirmation({
+        title: `Delete “${r.name}”?`,
+        message: 'This will permanently remove this drink from Sindu’s Matcha Book and your Google Sheet.',
+        onConfirm: () => {
+          const targetName = str(r.name).toLowerCase().trim();
+          allRecipes = allRecipes.filter(item => str(item.name).toLowerCase().trim() !== targetName);
+          markStarterDismissed('recipe', r.name);
+          saveStoredPhoto(r, '');
+          activeDetailRecipe = null;
+          closeModal('detailModal');
+          renderRecipes();
+          renderSyrups();
+          showToast('Drink deleted');
 
-const body = new URLSearchParams();
-body.append('payload', JSON.stringify({
-type: 'recipe',
-action: 'delete',
-name: str(r.name)
-}));
-fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-}
-});
-}
+          const body = new URLSearchParams();
+          body.append('payload', JSON.stringify({
+            type: 'recipe',
+            action: 'delete',
+            name: str(r.name)
+          }));
+          fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+        }
+      });
+    }
 
-function requestDeleteSyrup(idx) {
-const s = allSyrups[idx];
-if (!s) return;
-const title = getSyrupTitle(s);
-openDeleteConfirmation({
-title: `Delete “${title}”?`,
-message: 'This will permanently remove this syrup reduction from the Syrup Apothecary and your Google Sheet.',
-onConfirm: () => {
-const targetName = title.toLowerCase().trim();
-allSyrups = allSyrups.filter(item => getSyrupTitle(item).toLowerCase().trim() !== targetName);
-markStarterDismissed('syrup', title);
-renderSyrups();
-showToast('Syrup deleted');
+    function requestDeleteSyrup(idx) {
+      const s = allSyrups[idx];
+      if (!s) return;
+      const title = getSyrupTitle(s);
+      openDeleteConfirmation({
+        title: `Delete “${title}”?`,
+        message: 'This will permanently remove this syrup reduction from the Syrup Apothecary and your Google Sheet.',
+        onConfirm: () => {
+          const targetName = title.toLowerCase().trim();
+          allSyrups = allSyrups.filter(item => getSyrupTitle(item).toLowerCase().trim() !== targetName);
+          markStarterDismissed('syrup', title);
+          renderSyrups();
+          showToast('Syrup deleted');
 
-const body = new URLSearchParams();
-body.append('payload', JSON.stringify({
-type: 'syrup',
-action: 'delete',
-name: title
-}));
-fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-}
-});
-}
+          const body = new URLSearchParams();
+          body.append('payload', JSON.stringify({
+            type: 'syrup',
+            action: 'delete',
+            name: title
+          }));
+          fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+        }
+      });
+    }
 
-function requestDeletePowder(idx) {
-const p = allPowders[idx];
-if (!p) return;
-const title = str(p.name);
-openDeleteConfirmation({
-title: `Delete “${title}”?`,
-message: 'This will permanently remove this matcha tin from your Matcha Rankings and your Google Sheet.',
-onConfirm: () => {
-const targetName = title.toLowerCase().trim();
-allPowders = allPowders.filter(item => str(item.name).toLowerCase().trim() !== targetName);
-markStarterDismissed('powder', title);
-renderRankings();
-showToast('Matcha ranking deleted');
+    function requestDeletePowder(idx) {
+      const p = allPowders[idx];
+      if (!p) return;
+      const title = str(p.name);
+      openDeleteConfirmation({
+        title: `Delete “${title}”?`,
+        message: 'This will permanently remove this matcha tin from your Matcha Rankings and your Google Sheet.',
+        onConfirm: () => {
+          const targetName = title.toLowerCase().trim();
+          allPowders = allPowders.filter(item => str(item.name).toLowerCase().trim() !== targetName);
+          markStarterDismissed('powder', title);
+          renderRankings();
+          showToast('Matcha ranking deleted');
 
-const body = new URLSearchParams();
-body.append('payload', JSON.stringify({
-type: 'powder',
-action: 'delete',
-name: title
-}));
-fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-}
-});
-}
+          const body = new URLSearchParams();
+          body.append('payload', JSON.stringify({
+            type: 'powder',
+            action: 'delete',
+            name: title
+          }));
+          fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+        }
+      });
+    }
 
 function movePowder(idx, delta) {
 const target = idx + delta;
@@ -1727,8 +1479,7 @@ renderDetailContent(r);
 document.getElementById('detailModal').classList.add('open');
 }
 
-    function measureWrappedLines(ctx, text, maxWidth, maxLines = 4) {
-    function measureWrappedLines(ctx, text, maxWidth, maxLines = 6) {
+function measureWrappedLines(ctx, text, maxWidth, maxLines = 4) {
 const words = str(text).split(/\s+/).filter(Boolean);
 const lines = [];
 let line = '';
@@ -1746,8 +1497,7 @@ if (line && lines.length < maxLines) lines.push(line);
 return lines;
 }
 
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
-    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 6) {
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
 const lines = measureWrappedLines(ctx, text, maxWidth, maxLines);
 lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
 return y + lines.length * lineHeight;
@@ -1767,30 +1517,6 @@ sy = (img.height - sh) / 2;
 ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
 }
 
-    function computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW) {
-      const innerW = boxW - 64;
-      let h = 44 + 46;
-      if (matchedSyrup?.ratio || matchedSyrup?.yield_note) {
-        mctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
-        h += measureWrappedLines(mctx, [matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '), innerW, 2).length * 34 + 6;
-      }
-      if (syrupIngredientItems.length) {
-        h += 28 + 34;
-        mctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
-        syrupIngredientItems.forEach(line => {
-          h += measureWrappedLines(mctx, `• ${line}`, innerW, 3).length * 38;
-        });
-      }
-      if (syrupStepItems.length) {
-        h += 28 + 34;
-        mctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
-        syrupStepItems.forEach((line, idx) => {
-          h += measureWrappedLines(mctx, `${idx + 1}. ${line}`, innerW, 4).length * 38;
-        });
-      }
-      return h + 32;
-    }
-
 async function exportActiveRecipeCard() {
 const r = activeDetailRecipe;
 if (!r) return;
@@ -1802,7 +1528,6 @@ try {
 const W = 1080;
 const matchedSyrup = findMatchingSyrup(r.syrup_name);
 const ingredientItems = parseToItems(r.ingredients);
-        const stepItems = parseToItems(r.steps);
 const syrupIngredientItems = matchedSyrup ? parseToItems(matchedSyrup.ingredients) : [];
 const syrupStepItems = matchedSyrup ? parseToItems(matchedSyrup.steps) : [];
 
@@ -1812,63 +1537,44 @@ measureCanvas.height = 100;
 const mctx = measureCanvas.getContext('2d');
 
 const customPhoto = getRecipePhoto(r);
-        const cardCrop = getRecipeCardCrop(r);
 const artUrl = customPhoto || getDrinkWatercolorDataUrl(r);
-        const artImg = await new Promise((resolve, reject) => {
-          const im = new Image();
-          im.crossOrigin = 'anonymous';
-          im.onload = () => resolve(im);
-          im.onerror = reject;
-          im.src = artUrl;
-        });
-        const artImg = await loadImageElement(artUrl);
+const artImg = await new Promise((resolve, reject) => {
+const im = new Image();
+im.crossOrigin = 'anonymous';
+im.onload = () => resolve(im);
+im.onerror = reject;
+im.src = artUrl;
+});
 
-        let estY = customPhoto ? 535 : 435;
-        mctx.font = customPhoto ? '600 56px "Cormorant Garamond", Georgia, serif' : '600 58px "Cormorant Garamond", Georgia, serif';
-        estY += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - 180, 2).length * (customPhoto ? 66 : 68);
-        const photoFrameH = 360;
-        let estY = customPhoto ? (172 + photoFrameH + 54) : 435;
-        mctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
-        estY += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - 180, 2).length * 66;
+let estY = customPhoto ? 535 : 435;
+mctx.font = customPhoto ? '600 56px "Cormorant Garamond", Georgia, serif' : '600 58px "Cormorant Garamond", Georgia, serif';
+estY += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - 180, 2).length * (customPhoto ? 66 : 68);
 mctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
 estY += 18 + measureWrappedLines(mctx, [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  '), W - 200, 2).length * 38;
 estY += 120;
 mctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
-        ingredientItems.slice(0, 7).forEach(line => {
-          estY += measureWrappedLines(mctx, `• ${line}`, W - 280, 2).length * 42;
-        ingredientItems.forEach(line => {
-          estY += measureWrappedLines(mctx, `• ${line}`, W - 280, 3).length * 42;
-        });
-
-        estY += 102;
-        mctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
-        stepItems.forEach((line, idx) => {
-          estY += measureWrappedLines(mctx, `${idx + 1}. ${line}`, W - 280, 4).length * 42;
+ingredientItems.slice(0, 7).forEach(line => {
+estY += measureWrappedLines(mctx, `• ${line}`, W - 280, 2).length * 42;
 });
 
-        const boxW = W - 240;
-        let syrupBoxH = 0;
 if (r.syrup_name || matchedSyrup) {
-          estY += 96;
-          if (matchedSyrup?.ratio) {
-            mctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
-            estY += measureWrappedLines(mctx, matchedSyrup.ratio, W - 340, 2).length * 36 + 12;
-          }
-          mctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
-          syrupIngredientItems.slice(0, 6).forEach(line => {
-            estY += measureWrappedLines(mctx, `• ${line}`, W - 340, 2).length * 38;
-          });
-          estY += 56;
-          syrupStepItems.slice(0, 5).forEach(line => {
-            estY += measureWrappedLines(mctx, line, W - 340, 2).length * 38;
-          });
-          estY += 70;
-          syrupBoxH = computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW);
-          estY += 26 + syrupBoxH;
+estY += 96;
+if (matchedSyrup?.ratio) {
+mctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
+estY += measureWrappedLines(mctx, matchedSyrup.ratio, W - 340, 2).length * 36 + 12;
+}
+mctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+syrupIngredientItems.slice(0, 6).forEach(line => {
+estY += measureWrappedLines(mctx, `• ${line}`, W - 340, 2).length * 38;
+});
+estY += 56;
+syrupStepItems.slice(0, 5).forEach(line => {
+estY += measureWrappedLines(mctx, line, W - 340, 2).length * 38;
+});
+estY += 70;
 }
 
-        const H = Math.max(1350, estY + 120);
-        const H = Math.max(1350, estY + 140);
+const H = Math.max(1350, estY + 120);
 const canvas = document.createElement('canvas');
 canvas.width = W; canvas.height = H;
 const ctx = canvas.getContext('2d');
@@ -1881,23 +1587,17 @@ ctx.fillText("SINDU'S MATCHA BOOK  •  RECIPE CARD", W / 2, 134);
 
 let y;
 if (customPhoto) {
-          const px = 140, py = 172, pw = W - 280, ph = 290;
-          const px = 140, py = 172, pw = W - 280, ph = photoFrameH;
-          ctx.fillStyle = '#EFE5D6';
-          ctx.fillRect(px, py, pw, ph);
+const px = 140, py = 172, pw = W - 280, ph = 290;
 ctx.save();
 ctx.beginPath();
-          ctx.rect(px, py, pw, ph);
-          ctx.rect(px + 6, py + 6, pw - 12, ph - 12);
+ctx.rect(px, py, pw, ph);
 ctx.clip();
-          drawImageCover(ctx, artImg, px, py, pw, ph);
-          drawCroppedImageInBox(ctx, artImg, cardCrop, px + 6, py + 6, pw - 12, ph - 12);
+drawImageCover(ctx, artImg, px, py, pw, ph);
 ctx.restore();
 ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 2.5;
 ctx.strokeRect(px, py, pw, ph);
 ctx.fillStyle = '#2E1F16'; ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
-          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 535, W - 180, 66, 2);
-          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, py + ph + 54, W - 180, 66, 2);
+y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 535, W - 180, 66, 2);
 } else {
 ctx.save();
 ctx.beginPath();
@@ -1907,10 +1607,8 @@ drawImageCover(ctx, artImg, W / 2 - 86, 179, 172, 172);
 ctx.restore();
 ctx.strokeStyle = '#D9C9B4'; ctx.lineWidth = 2.5;
 ctx.beginPath(); ctx.arc(W / 2, 265, 86, 0, Math.PI * 2); ctx.stroke();
-          ctx.fillStyle = '#2E1F16'; ctx.font = '600 58px "Cormorant Garamond", Georgia, serif';
-          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 68, 2);
-          ctx.fillStyle = '#2E1F16'; ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
-          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 66, 2);
+ctx.fillStyle = '#2E1F16'; ctx.font = '600 58px "Cormorant Garamond", Georgia, serif';
+y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 68, 2);
 }
 
 ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
@@ -1923,42 +1621,23 @@ ctx.fillText('INGREDIENTS', 140, y + 74);
 
 ctx.fillStyle = '#4A3528'; ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
 let iy = y + 120;
-        ingredientItems.slice(0, 7).forEach(line => {
-          iy = wrapCanvasText(ctx, `• ${line}`, 140, iy, W - 280, 42, 2);
-        ingredientItems.forEach(line => {
-          iy = wrapCanvasText(ctx, `• ${line}`, 140, iy, W - 280, 42, 3);
+ingredientItems.slice(0, 7).forEach(line => {
+iy = wrapCanvasText(ctx, `• ${line}`, 140, iy, W - 280, 42, 2);
 });
 
-        ctx.strokeStyle = '#D9C9B4'; ctx.beginPath(); ctx.moveTo(140, iy + 18); ctx.lineTo(W - 140, iy + 18); ctx.stroke();
-        ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif';
-        ctx.fillText('PREPARATION DIRECTIONS', 140, iy + 62);
-
-        ctx.fillStyle = '#4A3528'; ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
-        let pyStep = iy + 106;
-        if (stepItems.length) {
-          stepItems.forEach((line, idx) => {
-            pyStep = wrapCanvasText(ctx, `${idx + 1}. ${line}`, 140, pyStep, W - 280, 42, 4);
-          });
-        } else {
-          pyStep = wrapCanvasText(ctx, '—', 140, pyStep, W - 280, 42, 1);
-        }
-
 if (r.syrup_name || matchedSyrup) {
-          const boxTop = iy + 26;
-          const boxTop = pyStep + 26;
+const boxTop = iy + 26;
 const boxX = 120;
-          const boxW = W - 240;
+const boxW = W - 240;
 let sy = boxTop + 44;
 
 ctx.fillStyle = '#ECE1D1';
 ctx.strokeStyle = '#B89F82';
 ctx.lineWidth = 2;
 
-          const boxBottomEstimate = H - 84;
-          ctx.fillRect(boxX, boxTop, boxW, Math.max(180, boxBottomEstimate - boxTop));
-          ctx.strokeRect(boxX, boxTop, boxW, Math.max(180, boxBottomEstimate - boxTop));
-          ctx.fillRect(boxX, boxTop, boxW, syrupBoxH);
-          ctx.strokeRect(boxX, boxTop, boxW, syrupBoxH);
+const boxBottomEstimate = H - 84;
+ctx.fillRect(boxX, boxTop, boxW, Math.max(180, boxBottomEstimate - boxTop));
+ctx.strokeRect(boxX, boxTop, boxW, Math.max(180, boxBottomEstimate - boxTop));
 
 ctx.fillStyle = '#9A6434'; ctx.font = '600 16px Inter, sans-serif';
 ctx.fillText('HOUSE SYRUP RECIPE', boxX + 32, sy);
@@ -1967,8 +1646,7 @@ sy += 42;
 ctx.fillStyle = '#2E1F16'; ctx.font = '600 38px "Cormorant Garamond", Georgia, serif';
 sy = wrapCanvasText(ctx, getSyrupTitle(matchedSyrup || { name: r.syrup_name }), boxX + 32, sy, boxW - 64, 46, 2);
 
-          if (matchedSyrup?.ratio) {
-          if (matchedSyrup?.ratio || matchedSyrup?.yield_note) {
+if (matchedSyrup?.ratio) {
 ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
 sy = wrapCanvasText(ctx, [matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '), boxX + 32, sy + 6, boxW - 64, 34, 2);
 }
@@ -1978,10 +1656,8 @@ ctx.fillStyle = '#9A6434'; ctx.font = '600 15px Inter, sans-serif';
 ctx.fillText('SYRUP INGREDIENTS', boxX + 32, sy + 28);
 sy += 62;
 ctx.fillStyle = '#4A3528'; ctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
-            syrupIngredientItems.slice(0, 6).forEach(line => {
-              sy = wrapCanvasText(ctx, `• ${line}`, boxX + 32, sy, boxW - 64, 38, 2);
-            syrupIngredientItems.forEach(line => {
-              sy = wrapCanvasText(ctx, `• ${line}`, boxX + 32, sy, boxW - 64, 38, 3);
+syrupIngredientItems.slice(0, 6).forEach(line => {
+sy = wrapCanvasText(ctx, `• ${line}`, boxX + 32, sy, boxW - 64, 38, 2);
 });
 }
 
@@ -1990,10 +1666,8 @@ ctx.fillStyle = '#9A6434'; ctx.font = '600 15px Inter, sans-serif';
 ctx.fillText('SYRUP METHOD', boxX + 32, sy + 28);
 sy += 62;
 ctx.fillStyle = '#4A3528'; ctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
-            syrupStepItems.slice(0, 5).forEach((line, idx) => {
-              sy = wrapCanvasText(ctx, `${idx + 1}. ${line}`, boxX + 32, sy, boxW - 64, 38, 2);
-            syrupStepItems.forEach((line, idx) => {
-              sy = wrapCanvasText(ctx, `${idx + 1}. ${line}`, boxX + 32, sy, boxW - 64, 38, 4);
+syrupStepItems.slice(0, 5).forEach((line, idx) => {
+sy = wrapCanvasText(ctx, `${idx + 1}. ${line}`, boxX + 32, sy, boxW - 64, 38, 2);
 });
 }
 }
@@ -2097,25 +1771,22 @@ document.getElementById('powderModal').classList.add('open');
 }
 
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function closeModalOnBg(e, id) {
-if (e.target.id === id) {
-if (id === 'confirmDeleteModal') cancelDeleteConfirmation();
-else closeModal(id);
-}
-}
+    function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) {
+        if (id === 'confirmDeleteModal') cancelDeleteConfirmation();
+        else closeModal(id);
+      }
+    }
 function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2800); }
 function surpriseMe() { if (allRecipes.length) { window._currentFiltered = allRecipes; openRecipe(Math.floor(Math.random() * allRecipes.length)); } }
 
 document.addEventListener('keydown', (e) => {
 if (e.key === 'Escape') {
-        if (document.getElementById('cardCropModal').classList.contains('open')) {
-          closeModal('cardCropModal');
+        if (document.getElementById('confirmDeleteModal').classList.contains('open')) {
+          cancelDeleteConfirmation();
           return;
         }
-if (document.getElementById('confirmDeleteModal').classList.contains('open')) {
-cancelDeleteConfirmation();
-return;
-}
 ['creatorNoteModal', 'detailModal', 'addModal', 'socialModal', 'syrupModal', 'powderModal'].forEach(closeModal);
 }
 });
@@ -2125,14 +1796,11 @@ e.preventDefault();
 const isEdit = Boolean(editingRecipeTarget);
 const originalName = isEdit ? str(editingRecipeTarget.name) : '';
 let photoDataUrl = isEdit ? getRecipePhoto(editingRecipeTarget) : '';
-      const existingCrop = isEdit ? getRecipeCardCrop(editingRecipeTarget) : { zoom: 1, panX: 0, panY: 0 };
 
 const photoFile = document.getElementById('fPhoto')?.files?.[0];
-      let cropToKeep = existingCrop;
 if (photoFile) {
 try {
 photoDataUrl = await readFileAsDataUrl(photoFile);
-          cropToKeep = { zoom: 1, panX: 0, panY: 0 };
 } catch (_) {
 showToast('Photo skipped; saving recipe');
 }
@@ -2147,16 +1815,10 @@ ingredients: document.getElementById('fIngredients').value.trim(),
 steps: document.getElementById('fSteps').value.trim(),
 syrup_name: document.getElementById('sName').value.trim(),
 source_url: document.getElementById('fSourceUrl').value.trim(),
-        photo_url: photoDataUrl
-        photo_url: photoDataUrl,
-        card_crop: cropToKeep
+photo_url: photoDataUrl
 };
 
-      if (photoDataUrl) saveStoredPhoto(entry, photoDataUrl);
-      if (photoDataUrl) {
-        saveStoredPhoto(entry, photoDataUrl);
-        saveStoredCardCrop(entry, cropToKeep);
-      }
+if (photoDataUrl) saveStoredPhoto(entry, photoDataUrl);
 
 if (isEdit) {
 const listIdx = allRecipes.indexOf(editingRecipeTarget);
@@ -2195,9 +1857,7 @@ ingredients: notes || '• See linked social post',
 steps: '1. Review linked post.\n2. Whisk matcha and layer over ice.',
 syrup_name: '',
 source_url: document.getElementById('socUrl').value.trim(),
-        photo_url: ''
-        photo_url: '',
-        card_crop: null
+photo_url: ''
 };
 allRecipes = [entry, ...allRecipes];
 closeModal('socialModal');
