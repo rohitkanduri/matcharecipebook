@@ -756,7 +756,7 @@
         <button type="button" class="btn-close" onclick="closeModal('cardFormatModal')">✕</button>
       </div>
       <p class="confirm-body" style="margin-bottom:14px;">
-        Export this recipe card as a 4×6 print sheet or a 9×16 story post using your current 1:1 crop and house syrup pairing.
+        Export this recipe card as a 4×6 print sheet or a 9×16 story post. Non-syrup drinks automatically feature a Tea Pairing &amp; Tasting Notes card with a watercolor sprig footer.
       </p>
       <div class="export-option-grid">
         <button type="button" id="exportPrintBtn" class="export-option-card" onclick="exportActiveRecipeCard('print')">
@@ -1231,6 +1231,18 @@
         }) ||
         null
       );
+    }
+
+    function findMatchingPowder(recipe) {
+      const hay = `${str(recipe?.name)} ${str(recipe?.ingredients)} ${str(recipe?.matcha_ratio)}`.toLowerCase();
+      if (!hay.trim()) return null;
+      const powders = allPowders.map(normalizePowder);
+      const exact = powders.find(p => p.name && hay.includes(p.name.toLowerCase()));
+      if (exact) return exact;
+      if (hay.includes('hojicha') || hay.includes('houjicha')) {
+        return powders.find(p => p.tea_type === 'Hojicha') || null;
+      }
+      return null;
     }
 
     function syncSyrupDatalist() {
@@ -2061,6 +2073,44 @@
       return h + (compact ? 24 : 32);
     }
 
+    function computeFallbackBoxHeight(mctx, r, matchedPowder, boxW, compact = false) {
+      const boxPad = compact ? 28 : 34;
+      const innerW = boxW - boxPad * 2;
+      const titleFont = compact ? '600 32px "Cormorant Garamond", Georgia, serif' : '600 36px "Cormorant Garamond", Georgia, serif';
+      const bodyFont = compact ? '400 23px "Cormorant Garamond", Georgia, serif' : '400 26px "Cormorant Garamond", Georgia, serif';
+      const bodyLine = compact ? 31 : 36;
+      const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 5);
+      const swapText = str(r.temp).toLowerCase().includes('iced')
+        ? 'Swap: Try steamed milk for hot, or add a splash of oat milk.'
+        : 'Swap: Pour over ice for a cold latte, or top with cold foam.';
+
+      let h = (compact ? 34 : 42) + (compact ? 34 : 40);
+      if (matchedPowder) {
+        mctx.font = titleFont;
+        h += measureWrappedLines(mctx, `${matchedPowder.name}${matchedPowder.score ? ` • ${matchedPowder.score}` : ''}`, innerW, 2).length * (compact ? 38 : 44) + 6;
+        const meta = [matchedPowder.tea_type, matchedPowder.brand, matchedPowder.best_for ? `Best for ${matchedPowder.best_for}` : ''].filter(Boolean).join(' • ');
+        if (meta) {
+          mctx.font = `italic ${compact ? 21 : 24}px "Cormorant Garamond", Georgia, serif`;
+          h += measureWrappedLines(mctx, meta, innerW, 2).length * (compact ? 28 : 32) + 8;
+        }
+        if (matchedPowder.note) {
+          mctx.font = bodyFont;
+          h += measureWrappedLines(mctx, matchedPowder.note, innerW, 3).length * bodyLine + 10;
+        }
+      } else {
+        mctx.font = bodyFont;
+        h += measureWrappedLines(mctx, r.matcha_ratio || 'Whisked ceremonial tea served cleanly without syrup.', innerW, 2).length * bodyLine + 8;
+      }
+
+      if (tags.length) {
+        h += compact ? 64 : 74;
+      }
+
+      mctx.font = `italic ${compact ? 22 : 25}px "Cormorant Garamond", Georgia, serif`;
+      h += measureWrappedLines(mctx, swapText, innerW, 2).length * (compact ? 30 : 34) + 12;
+      return h + (compact ? 24 : 30);
+    }
+
     async function exportActiveRecipeCard(format = 'print') {
       const r = activeDetailRecipe;
       if (!r) return;
@@ -2077,6 +2127,8 @@
         const W = isStory ? 1080 : 1200;
         const targetH = isStory ? 1920 : 1800;
         const matchedSyrup = findMatchingSyrup(r.syrup_name);
+        const hasSyrup = Boolean(str(r.syrup_name).trim() || matchedSyrup);
+        const matchedPowder = !hasSyrup ? findMatchingPowder(r) : null;
         const ingredientItems = parseToItems(r.ingredients);
         const stepItems = parseToItems(r.steps);
         const syrupIngredientItems = matchedSyrup ? parseToItems(matchedSyrup.ingredients) : [];
@@ -2099,6 +2151,15 @@
           }
         } else {
           artImg = await loadImageElement(getDrinkWatercolorDataUrl(r), false);
+        }
+
+        let sprigImg = null;
+        if (!hasSyrup && isStory) {
+          try {
+            sprigImg = await loadImageElement('/matcha-sprig.png?v=3', true);
+          } catch (_) {
+            sprigImg = null;
+          }
         }
 
         const marginX = isStory ? 64 : 72;
@@ -2132,9 +2193,13 @@
         const boxX = isStory ? 104 : 124;
         const boxW = W - boxX * 2;
         let syrupBoxH = 0;
-        if (r.syrup_name || matchedSyrup) {
+        let fallbackBoxH = 0;
+        if (hasSyrup) {
           syrupBoxH = computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW, isStory);
           estY += 24 + syrupBoxH;
+        } else {
+          fallbackBoxH = computeFallbackBoxHeight(mctx, r, matchedPowder, boxW, isStory);
+          estY += 32 + fallbackBoxH + (isStory ? 185 : 64);
         }
 
         const H = Math.max(targetH, estY + 120);
@@ -2242,7 +2307,7 @@
           pyStep = wrapCanvasText(ctx, '—', contentX, pyStep, contentW, bodyLine, 1);
         }
 
-        if (r.syrup_name || matchedSyrup) {
+        if (hasSyrup) {
           const boxTop = pyStep + 24;
           let sy = boxTop + (isStory ? 34 : 44);
 
@@ -2291,6 +2356,96 @@
             syrupStepItems.forEach((line, idx) => {
               sy = wrapCanvasText(ctx, `${idx + 1}. ${line}`, boxX + boxPad, sy, boxW - boxPad * 2, isStory ? 32 : 38, 4);
             });
+          }
+        } else {
+          const boxTop = pyStep + 32;
+          const boxPad = isStory ? 28 : 34;
+          const innerW = boxW - boxPad * 2;
+          let fy = boxTop + (isStory ? 34 : 42);
+
+          ctx.fillStyle = '#ECE1D1';
+          ctx.strokeStyle = '#B89F82';
+          ctx.lineWidth = 2;
+          ctx.fillRect(boxX, boxTop, boxW, fallbackBoxH);
+          ctx.strokeRect(boxX, boxTop, boxW, fallbackBoxH);
+
+          ctx.fillStyle = '#9A6434';
+          ctx.font = '600 15px Inter, sans-serif';
+          ctx.fillText(matchedPowder ? 'TEA PAIRING & RANKING' : 'TASTING & PAIRING NOTES', boxX + boxPad, fy);
+          fy += isStory ? 34 : 40;
+
+          if (matchedPowder) {
+            ctx.fillStyle = '#2E1F16';
+            ctx.font = isStory ? '600 32px "Cormorant Garamond", Georgia, serif' : '600 36px "Cormorant Garamond", Georgia, serif';
+            fy = wrapCanvasText(ctx, `${matchedPowder.name}${matchedPowder.score ? ` • ${matchedPowder.score}` : ''}`, boxX + boxPad, fy, innerW, isStory ? 38 : 44, 2);
+
+            const meta = [matchedPowder.tea_type, matchedPowder.brand, matchedPowder.best_for ? `Best for ${matchedPowder.best_for}` : ''].filter(Boolean).join(' • ');
+            if (meta) {
+              ctx.fillStyle = '#4A6B3B';
+              ctx.font = `italic ${isStory ? 21 : 24}px "Cormorant Garamond", Georgia, serif`;
+              fy = wrapCanvasText(ctx, meta, boxX + boxPad, fy + 6, innerW, isStory ? 28 : 32, 2);
+            }
+            if (matchedPowder.note) {
+              ctx.fillStyle = '#4A3528';
+              ctx.font = `400 ${isStory ? 23 : 26}px "Cormorant Garamond", Georgia, serif`;
+              fy = wrapCanvasText(ctx, matchedPowder.note, boxX + boxPad, fy + 10, innerW, isStory ? 31 : 36, 3);
+            }
+          } else {
+            ctx.fillStyle = '#4A3528';
+            ctx.font = `400 ${isStory ? 23 : 26}px "Cormorant Garamond", Georgia, serif`;
+            fy = wrapCanvasText(ctx, r.matcha_ratio || 'Whisked ceremonial tea served cleanly without syrup.', boxX + boxPad, fy, innerW, isStory ? 31 : 36, 2);
+          }
+
+          const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 5);
+          if (tags.length) {
+            fy += 14;
+            let tx = boxX + boxPad;
+            ctx.font = '600 13px Inter, sans-serif';
+            tags.forEach(tag => {
+              const label = tag.toUpperCase();
+              const pillW = ctx.measureText(label).width + 24;
+              if (tx + pillW > boxX + boxW - boxPad) {
+                tx = boxX + boxPad;
+                fy += 42;
+              }
+              ctx.fillStyle = '#FCF9F4';
+              ctx.strokeStyle = '#B89F82';
+              ctx.lineWidth = 1.4;
+              ctx.fillRect(tx, fy, pillW, 32);
+              ctx.strokeRect(tx, fy, pillW, 32);
+              ctx.fillStyle = '#4A3528';
+              ctx.fillText(label, tx + 12, fy + 21);
+              tx += pillW + 10;
+            });
+            fy += 48;
+          }
+
+          const swapText = str(r.temp).toLowerCase().includes('iced')
+            ? 'Swap: Try steamed milk for hot, or add a splash of oat milk.'
+            : 'Swap: Pour over ice for a cold latte, or top with cold foam.';
+          ctx.fillStyle = '#735A48';
+          ctx.font = `italic ${isStory ? 22 : 25}px "Cormorant Garamond", Georgia, serif`;
+          wrapCanvasText(ctx, swapText, boxX + boxPad, fy + 8, innerW, isStory ? 30 : 34, 2);
+
+          if (isStory) {
+            const footerTop = Math.max(boxTop + fallbackBoxH + 34, H - marginX - 150);
+            ctx.strokeStyle = '#D9C9B4';
+            ctx.beginPath();
+            ctx.moveTo(contentX, footerTop);
+            ctx.lineTo(W - contentX, footerTop);
+            ctx.stroke();
+
+            if (sprigImg) {
+              ctx.save();
+              ctx.globalAlpha = 0.85;
+              drawImageCover(ctx, sprigImg, W / 2 - 36, footerTop + 16, 72, 72);
+              ctx.restore();
+            }
+            ctx.fillStyle = '#947B68';
+            ctx.font = '500 15px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('sindus-matcha-book.vercel.app', W / 2, footerTop + (sprigImg ? 112 : 42));
+            ctx.textAlign = 'left';
           }
         }
 
