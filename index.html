@@ -179,7 +179,6 @@
     .btn-editorial.social:hover:not(:disabled) { background: var(--matcha-deep); color: var(--surface); }
     .btn-editorial.primary { background: var(--ink-deep); color: var(--surface); }
     .btn-editorial.subtle { background: var(--bg-sidebar); border-color: var(--border-strong); color: var(--ink-deep); }
-    .btn-editorial.danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
     .btn-editorial:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .chapter-view { display: none; }
@@ -210,7 +209,7 @@
     .temp-badge { background: var(--bg-sidebar); border: 1px solid var(--border-strong); padding: 2px 8px; border-radius: 2px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-deep); }
     .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
     .card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.15; font-weight: 600; margin: 0; color: var(--ink-deep); flex: 1; min-width: 0; }
-    .card-swatch { width: 50px; height: 50px; flex-shrink: 0; border-radius: 4px; object-fit: cover; border: 1px solid var(--border); background: #EFE5D6; }
+    .card-swatch { width: 56px; height: 56px; flex-shrink: 0; border-radius: 4px; object-fit: cover; border: 1px solid var(--border); background: #EFE5D6; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #947B68; text-align: center; }
     .card-ratio { font-size: 12.5px; color: var(--ink-sage); line-height: 1.45; margin-bottom: 12px; }
     .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
     .syrup-indicator { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; font-weight: 500; color: var(--ink-deep); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -247,7 +246,7 @@
     .crop-controls-row input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--matcha-deep); }
 
     .detail-header { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-    .detail-hero { width: 84px; height: 84px; flex-shrink: 0; border-radius: 4px; object-fit: cover; border: 1px solid var(--border); background: #EFE5D6; }
+    .detail-hero { width: 104px; height: 104px; flex-shrink: 0; border-radius: 4px; object-fit: cover; border: 1px solid var(--border); background: #EFE5D6; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #735A48; text-align: center; padding: 6px; }
     .detail-title { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--ink-deep); margin: 0; font-size: 28px; font-weight: 600; line-height: 1.1; }
     .detail-section { padding: 14px 0; border-top: 1px solid var(--border); }
     .detail-section h4 { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); }
@@ -388,7 +387,7 @@
         <input type="range" id="cropZoomSlider" min="1" max="3" step="0.02" value="1" oninput="updateCropZoom(this.value)" />
         <button type="button" class="btn-editorial subtle" onclick="resetCardCrop()">Reset</button>
       </div>
-      <div class="confirm-actions" style="display:flex;justify-content:flex-end;gap:10px;">
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
         <button type="button" class="btn-editorial subtle" onclick="closeModal('cardCropModal')">Cancel</button>
         <button type="button" class="btn-editorial primary" onclick="saveCardCrop()">Save Card Crop</button>
       </div>
@@ -425,9 +424,9 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxTTsJ3YtaEyAyQIcvI_imObzfQGkjtt3Hczfzuxbisvu-dbsNMoD85G11hdk42MNd8/exec";
-    const PHOTO_STORAGE_KEY = "sindu_matcha_photos_v2";
-    const CARD_CROP_STORAGE_KEY = "sindu_matcha_card_crops_v2";
-    const IDB_NAME = "sindu_matcha_media_db";
+    const PHOTO_STORAGE_KEY = "sindu_matcha_photos_v3";
+    const CARD_CROP_STORAGE_KEY = "sindu_matcha_card_crops_v3";
+    const IDB_NAME = "sindu_matcha_media_db_v3";
     const IDB_STORE = "photos";
 
     const TAG_GROUPS = {
@@ -448,12 +447,34 @@
     let editingRecipeTarget = null;
     let photoMemoryCache = loadStoredPhotos();
     let storedCardCrops = loadStoredCardCrops();
+    let brokenPhotoUrls = new Set();
     let cropState = { img: null, zoom: 1, panX: 0, panY: 0, dragging: false, lastX: 0, lastY: 0 };
 
     function str(v) { return v == null ? '' : String(v); }
     function escapeHtml(s) { return str(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function normalizeName(v) { return str(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
     function getRecipeKey(r) { return normalizeName(r?.id || r?.name || 'drink'); }
+
+    function normalizeImageSrc(raw) {
+      const s = str(raw).trim();
+      if (!s) return '';
+      if (s.startsWith('data:image/') || s.startsWith('blob:') || s.startsWith('/')) return s;
+      // Normalize Google Drive share links into direct thumbnail URLs
+      const driveFileMatch = s.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+      if (driveFileMatch) return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1200`;
+      const driveOpenMatch = s.match(/[?&]id=([^&]+)/i);
+      if (s.includes('drive.google.com') && driveOpenMatch) return `https://drive.google.com/thumbnail?id=${driveOpenMatch[1]}&sz=w1200`;
+      return s;
+    }
+
+    function resolveRecipeSheetPhoto(r) {
+      const candidates = [r?.photo_url, r?.photoUrl, r?.photo, r?.image_url, r?.imageUrl, r?.image];
+      for (const c of candidates) {
+        const norm = normalizeImageSrc(c);
+        if (norm) return norm;
+      }
+      return '';
+    }
 
     function loadStoredPhotos() {
       try { return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
@@ -503,21 +524,25 @@
     function getRecipePhoto(r) {
       const k = getRecipeKey(r);
       const nameKey = normalizeName(r?.name);
-      return photoMemoryCache[k] || photoMemoryCache[nameKey] || str(r?.photo_url).trim();
+      const cached = photoMemoryCache[k] || photoMemoryCache[nameKey];
+      if (cached) return normalizeImageSrc(cached);
+      return resolveRecipeSheetPhoto(r);
     }
 
     async function saveStoredPhoto(r, url) {
+      const norm = normalizeImageSrc(url);
       const k = getRecipeKey(r);
       const nameKey = normalizeName(r?.name);
-      if (url) {
-        photoMemoryCache[k] = url;
-        photoMemoryCache[nameKey] = url;
+      brokenPhotoUrls.delete(norm);
+      if (norm) {
+        photoMemoryCache[k] = norm;
+        if (nameKey) photoMemoryCache[nameKey] = norm;
       } else {
         delete photoMemoryCache[k];
         delete photoMemoryCache[nameKey];
       }
-      await idbSetPhoto(k, url);
-      if (nameKey && nameKey !== k) await idbSetPhoto(nameKey, url);
+      await idbSetPhoto(k, norm);
+      if (nameKey && nameKey !== k) await idbSetPhoto(nameKey, norm);
       try {
         const compact = {};
         Object.entries(photoMemoryCache).forEach(([key, val]) => {
@@ -533,11 +558,24 @@
         const nameKey = normalizeName(r?.name);
         const hit = (await idbGetPhoto(k)) || (nameKey ? await idbGetPhoto(nameKey) : '');
         if (hit) {
-          photoMemoryCache[k] = hit;
-          if (nameKey) photoMemoryCache[nameKey] = hit;
-          if (!r.photo_url) r.photo_url = hit;
+          const norm = normalizeImageSrc(hit);
+          photoMemoryCache[k] = norm;
+          if (nameKey) photoMemoryCache[nameKey] = norm;
+          r.photo_url = norm;
+        } else {
+          const sheetPhoto = resolveRecipeSheetPhoto(r);
+          if (sheetPhoto) r.photo_url = sheetPhoto;
         }
       }
+      renderRecipes();
+      if (activeDetailRecipe && document.getElementById('detailModal').classList.contains('open')) {
+        renderDetailContent(activeDetailRecipe);
+      }
+    }
+
+    function markPhotoBroken(src) {
+      if (!src || brokenPhotoUrls.has(src)) return;
+      brokenPhotoUrls.add(src);
       renderRecipes();
       if (activeDetailRecipe && document.getElementById('detailModal').classList.contains('open')) {
         renderDetailContent(activeDetailRecipe);
@@ -568,7 +606,7 @@
     function switchChapter(id) { document.querySelectorAll('.chapter-view').forEach(s => s.classList.toggle('active', s.id === `chapter-${id}`)); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200); }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3400); }
 
     function initTags() {
       const renderRow = (id, list, set, onToggle) => {
@@ -610,7 +648,11 @@
       document.getElementById('recipeCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'Entry' : 'Entries'}`;
       document.getElementById('recipeGrid').innerHTML = filtered.map((r, idx) => {
         const photo = getRecipePhoto(r);
+        const isBroken = photo && brokenPhotoUrls.has(photo);
         const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
+        const thumbHtml = (photo && !isBroken)
+          ? `<img class="card-swatch" src="${escapeHtml(photo)}" alt="" onerror="markPhotoBroken('${escapeHtml(photo)}')" />`
+          : `<div class="card-swatch">${isBroken ? 'Link Error' : 'No Photo'}</div>`;
         return `
           <article class="card" onclick="openRecipe(${idx})">
             <div class="card-body">
@@ -620,11 +662,11 @@
               </div>
               <div class="card-title-row">
                 <h3 class="card-title">${escapeHtml(r.name)}</h3>
-                ${photo ? `<img class="card-swatch" src="${escapeHtml(photo)}" alt="" />` : `<div class="card-swatch" style="display:flex;align-items:center;justify-content:center;font-size:9px;color:#947B68;">No Photo</div>`}
+                ${thumbHtml}
               </div>
               <div class="card-ratio">${escapeHtml(r.matcha_ratio || 'Ceremonial Grade Matcha')}</div>
               ${tags.length ? `<div class="card-tags">${tags.map(t => `<span class="mini-sticker">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
-              <div class="syrup-indicator">${photo ? 'Ready for 4×6 & 9×16 export' : 'Upload photo to export'}<span>No Syrup</span></div>
+              <div class="syrup-indicator">${(photo && !isBroken) ? 'Ready for 4×6 & 9×16 export' : 'Upload photo to export'}<span>No Syrup</span></div>
             </div>
           </article>
         `;
@@ -655,19 +697,24 @@
 
     function renderDetailContent(r) {
       const photo = getRecipePhoto(r);
-      const hasPhoto = Boolean(photo);
+      const isBroken = photo && brokenPhotoUrls.has(photo);
+      const hasPhoto = Boolean(photo && !isBroken);
       document.getElementById('detailTemp').textContent = str(r.temp) || 'Matcha';
       document.getElementById('export4x6Btn').disabled = !hasPhoto;
       document.getElementById('export9x16Btn').disabled = !hasPhoto;
       document.getElementById('cropCardBtn').disabled = !hasPhoto;
       document.getElementById('exportRequirementHint').textContent = hasPhoto
         ? 'No-syrup card exports (photo attached):'
-        : 'Upload a drink photo first to unlock 4×6 & 9×16 exports.';
+        : (isBroken ? 'Saved image URL failed to load — upload a photo.' : 'Upload a drink photo first to unlock 4×6 & 9×16 exports.');
 
       const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean);
+      const heroHtml = hasPhoto
+        ? `<img class="detail-hero" src="${escapeHtml(photo)}" alt="${escapeHtml(r.name)}" onerror="markPhotoBroken('${escapeHtml(photo)}')" />`
+        : `<div class="detail-hero">${isBroken ? 'Image Failed to Load' : 'Photo Required'}</div>`;
+
       document.getElementById('detailContent').innerHTML = `
         <div class="detail-header">
-          ${hasPhoto ? `<img class="detail-hero" src="${escapeHtml(photo)}" alt="${escapeHtml(r.name)}" />` : `<div class="detail-hero" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:#735A48;text-align:center;padding:6px;">Photo Required</div>`}
+          ${heroHtml}
           <div>
             <h2 class="detail-title">${escapeHtml(r.name)}</h2>
             <div style="margin-top:8px;">${tags.map(t => `<span class="mini-sticker" style="margin-right:5px;">${escapeHtml(t)}</span>`).join('')}</div>
@@ -699,7 +746,7 @@
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL('image/jpeg', 0.86));
           };
-          img.onerror = reject;
+          img.onerror = () => resolve(String(reader.result || ''));
           img.src = reader.result;
         };
         reader.onerror = reject;
@@ -843,7 +890,7 @@
     }
 
     function triggerCanvasDownload(canvas, filename) {
-      if (canvas.toBlob) {
+      try {
         canvas.toBlob((blob) => {
           if (!blob) {
             const a = document.createElement('a');
@@ -867,6 +914,8 @@
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 4000);
         }, 'image/png');
+      } catch (_) {
+        showToast('Canvas tainted by external image — re-upload photo');
       }
     }
 
@@ -986,12 +1035,8 @@
       }
 
       const slug = getRecipeKey(r) || 'matcha-drink';
-      try {
-        triggerCanvasDownload(canvas, `${slug}-${format}-no-syrup.png`);
-        showToast(`Downloaded ${format} card`);
-      } catch (_) {
-        showToast('Export failed — check browser download permissions');
-      }
+      triggerCanvasDownload(canvas, `${slug}-${format}-no-syrup.png`);
+      showToast(`Downloaded ${format} card`);
     }
 
     function openAddModal() {
@@ -1057,7 +1102,11 @@
         const res = await fetch(API_URL);
         const data = await res.json();
         if (Array.isArray(data.recipes) && data.recipes.length) {
-          const incoming = [...data.recipes].reverse().map(r => ({ ...r, id: r.id || normalizeName(r.name) }));
+          const incoming = [...data.recipes].reverse().map(r => ({
+            ...r,
+            id: r.id || normalizeName(r.name),
+            photo_url: resolveRecipeSheetPhoto(r)
+          }));
           const seen = new Set(incoming.map(r => normalizeName(r.name)));
           allRecipes = [...incoming, ...allRecipes.filter(r => !seen.has(normalizeName(r.name)))];
         }
