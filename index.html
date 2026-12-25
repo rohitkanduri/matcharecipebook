@@ -2178,6 +2178,46 @@
       ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
     }
 
+    function drawCoverTitleLockup(ctx, centerX, y, scale = 1) {
+      const fontSize = Math.round(32 * scale);
+      const prevAlign = ctx.textAlign;
+      const prevBaseline = ctx.textBaseline;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+
+      ctx.font = `500 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      const s1 = "Sindu’s ";
+      ctx.font = `italic 400 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      const s2 = "Matcha";
+      ctx.font = `500 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      const s3 = " Book";
+
+      ctx.font = `500 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      const w1 = ctx.measureText(s1).width;
+      ctx.font = `italic 400 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      const w2 = ctx.measureText(s2).width;
+      ctx.font = `500 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      const w3 = ctx.measureText(s3).width;
+
+      let cursorX = centerX - (w1 + w2 + w3) / 2;
+      ctx.fillStyle = '#2E1F16';
+      ctx.font = `500 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText(s1, cursorX, y);
+      cursorX += w1;
+
+      ctx.fillStyle = '#4A6B3B';
+      ctx.font = `italic 400 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText(s2, cursorX, y);
+      cursorX += w2;
+
+      ctx.fillStyle = '#2E1F16';
+      ctx.font = `500 ${fontSize}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText(s3, cursorX, y);
+
+      ctx.textAlign = prevAlign;
+      ctx.textBaseline = prevBaseline;
+    }
+
     function computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW, compact = false) {
       const innerW = boxW - (compact ? 48 : 64);
       const padTop = compact ? 34 : 44;
@@ -2263,6 +2303,10 @@
       if (storyBtn) storyBtn.disabled = true;
       btn.textContent = 'Rendering...';
       try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
         const W = isStory ? 1080 : 1200;
         const targetH = isStory ? 1920 : 1800;
         const matchedSyrup = findMatchingSyrup(r.syrup_name);
@@ -2314,7 +2358,7 @@
           : [teaType, pairingSummary, r.temp, r.matcha_ratio].filter(Boolean).join('  •  ');
 
         function measureLayout(scale) {
-          const photoFrameSide = isStory ? Math.round(440 * scale) : Math.round(500 * scale);
+          const photoFrameSide = isStory ? Math.round(470 * scale) : Math.round(540 * scale);
           const titleFont = `600 ${Math.round((isStory ? 50 : 54) * scale)}px "Cormorant Garamond", Georgia, serif`;
           const titleLine = Math.round((isStory ? 58 : 62) * scale);
           const metaFont = `italic ${Math.round((isStory ? 25 : 27) * scale)}px "Cormorant Garamond", Georgia, serif`;
@@ -2322,7 +2366,7 @@
           const bodyFont = `400 ${Math.round((isStory ? 27 : 28) * scale)}px "Cormorant Garamond", Georgia, serif`;
           const bodyLine = Math.round((isStory ? 38 : 37) * scale);
 
-          let y = customPhoto ? (marginX + Math.round(112 * scale) + photoFrameSide + Math.round(44 * scale)) : (marginX + Math.round(356 * scale));
+          let y = customPhoto ? (marginX + Math.round(46 * scale) + photoFrameSide + Math.round(44 * scale)) : (marginX + Math.round(290 * scale));
           mctx.font = titleFont;
           y += measureWrappedLines(mctx, r.name || `${teaType} Drink`, W - marginX * 2 - 90, 2).length * titleLine;
           mctx.font = metaFont;
@@ -2373,19 +2417,12 @@
         ctx.lineWidth = 1.5;
         ctx.strokeRect(marginX + 12, marginX + 12, W - (marginX + 12) * 2, H - (marginX + 12) * 2);
 
-        ctx.fillStyle = '#9A6434';
-        ctx.font = `600 ${Math.round(18 * scale)}px Inter, sans-serif`;
-        ctx.textAlign = 'center';
         const cardKindUpper = teaType.toUpperCase();
-        const headerLabel = isStory
-          ? `SINDU'S MATCHA BOOK  •  ${cardKindUpper} STORY (9×16)`
-          : `SINDU'S MATCHA BOOK  •  ${cardKindUpper} CARD (4×6)`;
-        ctx.fillText(headerLabel, W / 2, marginX + Math.round(74 * scale));
 
         let y;
         if (customPhoto) {
           const px = (W - layout.photoFrameSide) / 2;
-          const py = marginX + Math.round(108 * scale);
+          const py = marginX + Math.round(44 * scale);
           const pw = layout.photoFrameSide;
           const ph = layout.photoFrameSide;
           ctx.fillStyle = '#EFE5D6';
@@ -2401,9 +2438,10 @@
           ctx.strokeRect(px, py, pw, ph);
           ctx.fillStyle = '#2E1F16';
           ctx.font = layout.titleFont;
-          y = wrapCanvasText(ctx, r.name || `${teaType} Drink`, W / 2, py + ph + Math.round(46 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
+          ctx.textAlign = 'center';
+          y = wrapCanvasText(ctx, r.name || `${teaType} Drink`, W / 2, py + ph + Math.round(48 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
         } else {
-          const cy = marginX + Math.round(202 * scale);
+          const cy = marginX + Math.round(136 * scale);
           const radius = Math.round((isStory ? 84 : 92) * scale);
           ctx.save();
           ctx.beginPath();
@@ -2418,9 +2456,11 @@
           ctx.stroke();
           ctx.fillStyle = '#2E1F16';
           ctx.font = layout.titleFont;
+          ctx.textAlign = 'center';
           y = wrapCanvasText(ctx, r.name || `${teaType} Drink`, W / 2, cy + radius + Math.round(58 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
         }
 
+        ctx.textAlign = 'center';
         ctx.fillStyle = teaType === 'Hojicha' ? '#9A6434' : '#4A6B3B';
         ctx.font = layout.metaFont;
         y = wrapCanvasText(ctx, metaText, W / 2, y + Math.round(14 * scale), W - marginX * 2 - 110, layout.metaLine, 2);
@@ -2462,6 +2502,8 @@
         } else {
           pyStep = wrapCanvasText(ctx, '—', contentX, pyStep, contentW, layout.bodyLine, 1);
         }
+
+        let bottomBoxBottom = pyStep;
 
         if (hasSyrup) {
           const boxTop = pyStep + Math.round(22 * scale);
@@ -2513,6 +2555,7 @@
               sy = wrapCanvasText(ctx, `${idx + 1}. ${line}`, boxX + boxPad, sy, boxW - boxPad * 2, isStory ? 32 : 38, 4);
             });
           }
+          bottomBoxBottom = boxTop + layout.syrupBoxH;
         } else {
           const boxTop = pyStep + Math.round(26 * scale);
           const boxPad = Math.round((isStory ? 28 : 34) * scale);
@@ -2586,8 +2629,10 @@
           ctx.font = `italic ${Math.round((isStory ? 22 : 24) * scale)}px "Cormorant Garamond", Georgia, serif`;
           wrapCanvasText(ctx, swapText, boxX + boxPad, fy + 8, innerW, Math.round((isStory ? 30 : 32) * scale), 2);
 
-          if (isStory && sprigImg && (boxTop + layout.fallbackBoxH + 110 <= H - marginX)) {
-            const footerTop = Math.max(boxTop + layout.fallbackBoxH + 28, H - marginX - 116);
+          bottomBoxBottom = boxTop + layout.fallbackBoxH;
+
+          if (isStory && sprigImg && (bottomBoxBottom + 110 <= H - marginX)) {
+            const footerTop = Math.max(bottomBoxBottom + 28, H - marginX - 116);
             ctx.strokeStyle = '#D9C9B4';
             ctx.beginPath();
             ctx.moveTo(contentX, footerTop);
@@ -2599,6 +2644,11 @@
             drawImageCover(ctx, sprigImg, W / 2 - 38, footerTop + 16, 76, 76);
             ctx.restore();
           }
+        }
+
+        const footerLockupY = H - marginX - Math.round(34 * scale);
+        if (bottomBoxBottom + Math.round(24 * scale) <= footerLockupY) {
+          drawCoverTitleLockup(ctx, W / 2, footerLockupY, scale);
         }
 
         const slug = str(r.name || `${teaType.toLowerCase()}-drink`).toLowerCase().replace(/[^a-z0-9]+/g, '-');
