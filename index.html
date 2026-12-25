@@ -2179,7 +2179,7 @@
     }
 
     function drawCoverTitleLockup(ctx, centerX, y, scale = 1) {
-      const fontSize = Math.round(32 * scale);
+      const fontSize = Math.round(36 * scale);
       const prevAlign = ctx.textAlign;
       const prevBaseline = ctx.textBaseline;
       ctx.textAlign = 'left';
@@ -2358,7 +2358,8 @@
           : [teaType, pairingSummary, r.temp, r.matcha_ratio].filter(Boolean).join('  •  ');
 
         function measureLayout(scale) {
-          const photoFrameSide = isStory ? Math.round(470 * scale) : Math.round(540 * scale);
+          const topHeaderBand = Math.round(92 * scale);
+          const photoFrameSide = isStory ? Math.round(450 * scale) : Math.round(500 * scale);
           const titleFont = `600 ${Math.round((isStory ? 50 : 54) * scale)}px "Cormorant Garamond", Georgia, serif`;
           const titleLine = Math.round((isStory ? 58 : 62) * scale);
           const metaFont = `italic ${Math.round((isStory ? 25 : 27) * scale)}px "Cormorant Garamond", Georgia, serif`;
@@ -2366,7 +2367,9 @@
           const bodyFont = `400 ${Math.round((isStory ? 27 : 28) * scale)}px "Cormorant Garamond", Georgia, serif`;
           const bodyLine = Math.round((isStory ? 38 : 37) * scale);
 
-          let y = customPhoto ? (marginX + Math.round(46 * scale) + photoFrameSide + Math.round(44 * scale)) : (marginX + Math.round(290 * scale));
+          let y = customPhoto
+            ? (marginX + topHeaderBand + photoFrameSide + Math.round(44 * scale))
+            : (marginX + topHeaderBand + Math.round(236 * scale));
           mctx.font = titleFont;
           y += measureWrappedLines(mctx, r.name || `${teaType} Drink`, W - marginX * 2 - 90, 2).length * titleLine;
           mctx.font = metaFont;
@@ -2388,10 +2391,10 @@
             y += Math.round(24 * scale) + syrupBoxH;
           } else {
             fallbackBoxH = computeFallbackBoxHeight(mctx, r, matchedPowder, boxW, scale);
-            y += Math.round(28 * scale) + fallbackBoxH + (isStory ? 132 : 40);
+            y += Math.round(28 * scale) + fallbackBoxH + (isStory ? 116 : 20);
           }
 
-          return { totalH: y + marginX + 20, photoFrameSide, titleFont, titleLine, metaFont, metaLine, bodyFont, bodyLine, syrupBoxH, fallbackBoxH };
+          return { totalH: y + marginX + 20, topHeaderBand, photoFrameSide, titleFont, titleLine, metaFont, metaLine, bodyFont, bodyLine, syrupBoxH, fallbackBoxH };
         }
 
         let scale = 1;
@@ -2419,10 +2422,15 @@
 
         const cardKindUpper = teaType.toUpperCase();
 
+        // Top lockup above the image
+        const topLockupY = marginX + Math.round(62 * scale);
+        drawCoverTitleLockup(ctx, W / 2, topLockupY, scale);
+
+        const artStartY = marginX + layout.topHeaderBand;
         let y;
         if (customPhoto) {
           const px = (W - layout.photoFrameSide) / 2;
-          const py = marginX + Math.round(44 * scale);
+          const py = artStartY;
           const pw = layout.photoFrameSide;
           const ph = layout.photoFrameSide;
           ctx.fillStyle = '#EFE5D6';
@@ -2441,8 +2449,8 @@
           ctx.textAlign = 'center';
           y = wrapCanvasText(ctx, r.name || `${teaType} Drink`, W / 2, py + ph + Math.round(48 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
         } else {
-          const cy = marginX + Math.round(136 * scale);
-          const radius = Math.round((isStory ? 84 : 92) * scale);
+          const radius = Math.round((isStory ? 82 : 90) * scale);
+          const cy = artStartY + radius + Math.round(8 * scale);
           ctx.save();
           ctx.beginPath();
           ctx.arc(W / 2, cy, radius, 0, Math.PI * 2);
@@ -2457,7 +2465,7 @@
           ctx.fillStyle = '#2E1F16';
           ctx.font = layout.titleFont;
           ctx.textAlign = 'center';
-          y = wrapCanvasText(ctx, r.name || `${teaType} Drink`, W / 2, cy + radius + Math.round(58 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
+          y = wrapCanvasText(ctx, r.name || `${teaType} Drink`, W / 2, cy + radius + Math.round(54 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
         }
 
         ctx.textAlign = 'center';
@@ -2644,11 +2652,6 @@
             drawImageCover(ctx, sprigImg, W / 2 - 38, footerTop + 16, 76, 76);
             ctx.restore();
           }
-        }
-
-        const footerLockupY = H - marginX - Math.round(34 * scale);
-        if (bottomBoxBottom + Math.round(24 * scale) <= footerLockupY) {
-          drawCoverTitleLockup(ctx, W / 2, footerLockupY, scale);
         }
 
         const slug = str(r.name || `${teaType.toLowerCase()}-drink`).toLowerCase().replace(/[^a-z0-9]+/g, '-');
