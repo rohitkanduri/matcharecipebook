@@ -173,7 +173,7 @@
     .chapter-subtitle { margin: 6px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16.5px; color: var(--ink-sage); }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .btn-editorial { background: var(--surface); color: var(--ink-deep); border: 1px solid var(--ink-deep); border-radius: 3px; padding: 9px 13px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; cursor: pointer; }
+    .btn-editorial { background: var(--surface); color: var(--ink-deep); border: 1px solid var(--ink-deep); border-radius: 3px; padding: 9px 13px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
     .btn-editorial:hover:not(:disabled) { background: var(--ink-deep); color: var(--surface); }
     .btn-editorial.social { background: var(--matcha-soft); border-color: var(--matcha-deep); color: var(--matcha-deep); }
     .btn-editorial.social:hover:not(:disabled) { background: var(--matcha-deep); color: var(--surface); }
@@ -471,6 +471,7 @@
     let storedCardCrops = loadStoredCardCrops();
     let brokenPhotoUrls = new Set();
     let cropState = { img: null, zoom: 1, panX: 0, panY: 0, dragging: false, lastX: 0, lastY: 0 };
+    let activeLightboxBlobUrl = "";
 
     function str(v) { return v == null ? '' : String(v); }
     function escapeHtml(s) { return str(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -599,8 +600,17 @@
       }
     }
 
-    function openImageLightbox(src, title, downloadName = 'matcha-photo.jpg') {
+    function revokeLightboxBlob() {
+      if (activeLightboxBlobUrl) {
+        URL.revokeObjectURL(activeLightboxBlobUrl);
+        activeLightboxBlobUrl = "";
+      }
+    }
+
+    function openImageLightbox(src, title, downloadName = 'matcha-photo.jpg', blobUrl = '') {
       if (!src) return;
+      revokeLightboxBlob();
+      if (blobUrl) activeLightboxBlobUrl = blobUrl;
       const img = document.getElementById('lightboxImg');
       const link = document.getElementById('lightboxDownloadLink');
       document.getElementById('lightboxTitle').textContent = title || 'Photo Preview';
@@ -650,9 +660,12 @@
     function openBookToPageOne() { document.getElementById('bookInterior')?.scrollIntoView({ behavior: 'smooth' }); }
     function returnToCover() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function switchChapter(id) { document.querySelectorAll('.chapter-view').forEach(s => s.classList.toggle('active', s.id === `chapter-${id}`)); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeModal(id) {
+      if (id === 'lightboxModal') revokeLightboxBlob();
+      document.getElementById(id).classList.remove('open');
+    }
     function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600); }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3400); }
 
     function initTags() {
       const renderRow = (id, list, set, onToggle) => {
@@ -815,20 +828,48 @@
       }
     }
 
-    function loadImageElement(src, useCors = true) {
+    function loadImageFromUrl(src, crossOrigin = null) {
       return new Promise((resolve, reject) => {
         const im = new Image();
-        if (useCors && src && !src.startsWith('data:') && !src.startsWith('blob:')) im.crossOrigin = 'anonymous';
-        im.onload = () => resolve(im);
-        im.onerror = () => {
-          if (useCors && src && !src.startsWith('data:') && !src.startsWith('blob:')) {
-            loadImageElement(src, false).then(resolve).catch(reject);
-          } else {
-            reject(new Error('Image load failed'));
-          }
-        };
+        if (crossOrigin) im.crossOrigin = crossOrigin;
+        im.onload = () => resolve({ img: im, cleanup: null });
+        im.onerror = () => reject(new Error('Image load failed'));
         im.src = src;
       });
+    }
+
+    async function loadCorsSafeImage(src) {
+      if (!src) throw new Error('Missing image source');
+      if (src.startsWith('data:') || src.startsWith('blob:')) {
+        return loadImageFromUrl(src, null);
+      }
+
+      // Attempt 1: CORS-enabled fetch -> same-origin object URL for clean canvas export
+      try {
+        const resp = await fetch(src, { mode: 'cors', credentials: 'omit' });
+        if (resp.ok) {
+          const blob = await resp.blob();
+          if (blob && blob.type.startsWith('image/')) {
+            const objUrl = URL.createObjectURL(blob);
+            try {
+              const loaded = await loadImageFromUrl(objUrl, null);
+              return { img: loaded.img, cleanup: () => URL.revokeObjectURL(objUrl) };
+            } catch (err) {
+              URL.revokeObjectURL(objUrl);
+              throw err;
+            }
+          }
+        }
+      } catch (_) {}
+
+      // Attempt 2: Direct crossOrigin image load
+      try {
+        return await loadImageFromUrl(src, 'anonymous');
+      } catch (_) {}
+
+      // Attempt 3: Non-CORS image load (for preview/crop only; canvas export may be tainted)
+      const fallback = await loadImageFromUrl(src, null);
+      return { img: fallback.img, cleanup: null, tainted: true };
     }
 
     function drawCroppedImageInBox(ctx, img, crop, dx, dy, dw, dh) {
@@ -856,12 +897,13 @@
       const photo = activeDetailRecipe && getRecipePhoto(activeDetailRecipe);
       if (!photo) return showToast('Upload a photo first');
       try {
-        const img = await loadImageElement(photo, false);
+        const loaded = await loadCorsSafeImage(photo);
         const existing = getRecipeCardCrop(activeDetailRecipe);
-        cropState = { img, zoom: existing.zoom, panX: existing.panX, panY: existing.panY, dragging: false, lastX: 0, lastY: 0 };
+        cropState = { img: loaded.img, zoom: existing.zoom, panX: existing.panX, panY: existing.panY, dragging: false, lastX: 0, lastY: 0 };
         document.getElementById('cropZoomSlider').value = String(existing.zoom);
         renderCropStageCanvas();
         document.getElementById('cardCropModal').classList.add('open');
+        if (loaded.cleanup) setTimeout(loaded.cleanup, 1500);
       } catch (_) {
         showToast('Re-upload photo to crop & export');
       }
@@ -936,14 +978,12 @@
     }
 
     function triggerCanvasDownload(canvas, filename, title) {
-      let dataUrl = '';
-      try { dataUrl = canvas.toDataURL('image/png'); } catch (_) {}
-
       const fallbackOpen = () => {
-        if (dataUrl) {
+        try {
+          const dataUrl = canvas.toDataURL('image/png');
           openImageLightbox(dataUrl, title, filename);
           showToast('Tap "Save / Download Image" to save PNG');
-        } else {
+        } catch (_) {
           showToast('Remote photo blocks canvas export — re-upload photo');
         }
       };
@@ -964,7 +1004,7 @@
             document.body.appendChild(a);
             a.click();
             a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 5000);
+            openImageLightbox(url, title, filename, url);
             showToast(`Downloaded ${filename}`);
           }, 'image/png');
         } catch (_) {
@@ -981,13 +1021,14 @@
       const photo = getRecipePhoto(r);
       if (!photo) return showToast('A photo is required to download a card');
 
-      let img;
+      let loaded;
       try {
-        img = await loadImageElement(photo, true);
+        loaded = await loadCorsSafeImage(photo);
       } catch (_) {
-        return showToast('Remote image blocked CORS — re-upload photo to export');
+        return showToast('Remote photo blocks canvas export — re-upload photo');
       }
 
+      const { img, cleanup, tainted } = loaded;
       const isStory = format === '9x16';
       const W = isStory ? 1080 : 1200;
       const H = isStory ? 1920 : 1800;
@@ -1091,7 +1132,12 @@
       }
 
       const slug = getRecipeKey(r) || 'matcha-drink';
-      triggerCanvasDownload(canvas, `${slug}-${format}-no-syrup.png`, `${r.name} (${format})`);
+      if (tainted) {
+        showToast('Remote photo blocks canvas export — re-upload photo');
+      } else {
+        triggerCanvasDownload(canvas, `${slug}-${format}-no-syrup.png`, `${r.name} (${format})`);
+      }
+      if (cleanup) setTimeout(cleanup, 6000);
     }
 
     function openAddModal() {
