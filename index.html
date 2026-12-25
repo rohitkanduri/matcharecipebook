@@ -265,7 +265,7 @@
   </style>
 </head>
 <body>
-  <input type="file" id="recipePhotoInput" accept="image/*" style="display:none;" onchange="handleRecipePhotoSelected(event)" />
+  <input type="file" id="recipePhotoInput" accept="image/*" onchange="handleRecipePhotoSelected(event)" style="display:none;" />
   <div id="toast" class="toast"></div>
 
   <section id="bookCover" class="book-cover">
@@ -425,8 +425,10 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxTTsJ3YtaEyAyQIcvI_imObzfQGkjtt3Hczfzuxbisvu-dbsNMoD85G11hdk42MNd8/exec";
-    const PHOTO_STORAGE_KEY = "sindu_matcha_photos_v1";
-    const CARD_CROP_STORAGE_KEY = "sindu_matcha_card_crops_v1";
+    const PHOTO_STORAGE_KEY = "sindu_matcha_photos_v2";
+    const CARD_CROP_STORAGE_KEY = "sindu_matcha_card_crops_v2";
+    const IDB_NAME = "sindu_matcha_media_db";
+    const IDB_STORE = "photos";
 
     const TAG_GROUPS = {
       seasons: ["Spring", "Summer", "Fall", "Winter"],
@@ -435,8 +437,8 @@
     };
 
     const STARTER_RECIPES = [
-      { name: "Maple Sea Salt Hojicha Latte", tags: "Winter, Fall, Hot / Iced, Umami, Nutty", temp: "Hot / Iced", matcha_ratio: "Nami Hojicha • Iced or Warm", ingredients: "• Maple Syrup\n• Pinch of Sea Salt\n• Whole Milk\n• 2x Ice Cubes\n• Nami Hojicha", steps: "1. Pour maple syrup into glass and add a pinch of sea salt, then place 2 ice cubes on top.\n2. Whisk hojicha and pour over.", photo_url: "", card_crop: null },
-      { name: "Spiced Maple Pecan Matcha Cloud", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", photo_url: "", card_crop: null }
+      { id: "maple-sea-salt-hojicha-latte", name: "Maple Sea Salt Hojicha Latte", tags: "Winter, Fall, Hot / Iced, Umami, Nutty", temp: "Hot / Iced", matcha_ratio: "Nami Hojicha • Iced or Warm", ingredients: "• Maple Syrup\n• Pinch of Sea Salt\n• Whole Milk\n• 2x Ice Cubes\n• Nami Hojicha", steps: "1. Pour maple syrup into glass and add a pinch of sea salt, then place 2 ice cubes on top.\n2. Whisk hojicha and pour over.", photo_url: "", card_crop: null },
+      { id: "spiced-maple-pecan-matcha-cloud", name: "Spiced Maple Pecan Matcha Cloud", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", photo_url: "", card_crop: null }
     ];
 
     let allRecipes = [...STARTER_RECIPES];
@@ -444,21 +446,104 @@
     let formSelectedTags = new Set();
     let activeDetailRecipe = null;
     let editingRecipeTarget = null;
-    let uploadedPhotos = loadStoredPhotos();
+    let photoMemoryCache = loadStoredPhotos();
     let storedCardCrops = loadStoredCardCrops();
     let cropState = { img: null, zoom: 1, panX: 0, panY: 0, dragging: false, lastX: 0, lastY: 0 };
 
     function str(v) { return v == null ? '' : String(v); }
     function escapeHtml(s) { return str(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-    function loadStoredPhotos() { try { return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; } }
-    function loadStoredCardCrops() { try { return JSON.parse(localStorage.getItem(CARD_CROP_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; } }
-    function getRecipeKey(r) { return `${str(r?.name).toLowerCase().trim()}|${str(r?.temp).toLowerCase().trim()}`; }
-    function getRecipePhoto(r) { return uploadedPhotos[getRecipeKey(r)] || str(r?.photo_url).trim(); }
-    function saveStoredPhoto(r, url) {
-      const k = getRecipeKey(r);
-      if (url) uploadedPhotos[k] = url; else delete uploadedPhotos[k];
-      try { localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(uploadedPhotos)); } catch (_) {}
+    function normalizeName(v) { return str(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+    function getRecipeKey(r) { return normalizeName(r?.id || r?.name || 'drink'); }
+
+    function loadStoredPhotos() {
+      try { return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
     }
+    function loadStoredCardCrops() {
+      try { return JSON.parse(localStorage.getItem(CARD_CROP_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
+    }
+
+    function openPhotoDb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbGetPhoto(key) {
+      try {
+        const db = await openPhotoDb();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result || '');
+          req.onerror = () => resolve('');
+        });
+      } catch (_) { return ''; }
+    }
+
+    async function idbSetPhoto(key, value) {
+      try {
+        const db = await openPhotoDb();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          if (value) store.put(value, key); else store.delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (_) {}
+    }
+
+    function getRecipePhoto(r) {
+      const k = getRecipeKey(r);
+      const nameKey = normalizeName(r?.name);
+      return photoMemoryCache[k] || photoMemoryCache[nameKey] || str(r?.photo_url).trim();
+    }
+
+    async function saveStoredPhoto(r, url) {
+      const k = getRecipeKey(r);
+      const nameKey = normalizeName(r?.name);
+      if (url) {
+        photoMemoryCache[k] = url;
+        photoMemoryCache[nameKey] = url;
+      } else {
+        delete photoMemoryCache[k];
+        delete photoMemoryCache[nameKey];
+      }
+      await idbSetPhoto(k, url);
+      if (nameKey && nameKey !== k) await idbSetPhoto(nameKey, url);
+      try {
+        const compact = {};
+        Object.entries(photoMemoryCache).forEach(([key, val]) => {
+          if (typeof val === 'string' && val.length < 350000) compact[key] = val;
+        });
+        localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(compact));
+      } catch (_) {}
+    }
+
+    async function hydratePhotosFromDb() {
+      for (const r of allRecipes) {
+        const k = getRecipeKey(r);
+        const nameKey = normalizeName(r?.name);
+        const hit = (await idbGetPhoto(k)) || (nameKey ? await idbGetPhoto(nameKey) : '');
+        if (hit) {
+          photoMemoryCache[k] = hit;
+          if (nameKey) photoMemoryCache[nameKey] = hit;
+          if (!r.photo_url) r.photo_url = hit;
+        }
+      }
+      renderRecipes();
+      if (activeDetailRecipe && document.getElementById('detailModal').classList.contains('open')) {
+        renderDetailContent(activeDetailRecipe);
+      }
+    }
+
     function parseCropObject(raw) {
       if (!raw) return null;
       const obj = typeof raw === 'string' ? (() => { try { return JSON.parse(raw); } catch (_) { return null; } })() : raw;
@@ -469,10 +554,12 @@
         panY: Number.isFinite(Number(obj.panY)) ? Math.min(1, Math.max(-1, Number(obj.panY))) : 0
       };
     }
-    function getRecipeCardCrop(r) { return storedCardCrops[getRecipeKey(r)] || parseCropObject(r?.card_crop) || { zoom: 1, panX: 0, panY: 0 }; }
+    function getRecipeCardCrop(r) { return storedCardCrops[getRecipeKey(r)] || storedCardCrops[normalizeName(r?.name)] || parseCropObject(r?.card_crop) || { zoom: 1, panX: 0, panY: 0 }; }
     function saveStoredCardCrop(r, crop) {
       const k = getRecipeKey(r);
-      if (crop) storedCardCrops[k] = crop; else delete storedCardCrops[k];
+      const nameKey = normalizeName(r?.name);
+      if (crop) { storedCardCrops[k] = crop; if (nameKey) storedCardCrops[nameKey] = crop; }
+      else { delete storedCardCrops[k]; if (nameKey) delete storedCardCrops[nameKey]; }
       try { localStorage.setItem(CARD_CROP_STORAGE_KEY, JSON.stringify(storedCardCrops)); } catch (_) {}
     }
 
@@ -481,7 +568,7 @@
     function switchChapter(id) { document.querySelectorAll('.chapter-view').forEach(s => s.classList.toggle('active', s.id === `chapter-${id}`)); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2800); }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200); }
 
     function initTags() {
       const renderRow = (id, list, set, onToggle) => {
@@ -599,7 +686,7 @@
       input.click();
     }
 
-    function readFileAsDataUrl(file, maxSide = 1400) {
+    function readFileAsDataUrl(file, maxSide = 1200) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -610,7 +697,7 @@
             canvas.width = Math.max(1, Math.round(img.width * scale));
             canvas.height = Math.max(1, Math.round(img.height * scale));
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.88));
+            resolve(canvas.toDataURL('image/jpeg', 0.86));
           };
           img.onerror = reject;
           img.src = reader.result;
@@ -623,20 +710,30 @@
     async function handleRecipePhotoSelected(e) {
       const file = e.target.files?.[0];
       if (!file || !activeDetailRecipe) return;
-      const dataUrl = await readFileAsDataUrl(file);
-      activeDetailRecipe.photo_url = dataUrl;
-      saveStoredPhoto(activeDetailRecipe, dataUrl);
-      renderRecipes();
-      renderDetailContent(activeDetailRecipe);
-      showToast('Photo attached — exports unlocked');
+      try {
+        const dataUrl = await readFileAsDataUrl(file);
+        activeDetailRecipe.photo_url = dataUrl;
+        await saveStoredPhoto(activeDetailRecipe, dataUrl);
+        renderRecipes();
+        renderDetailContent(activeDetailRecipe);
+        showToast('Photo attached — exports unlocked');
+      } catch (_) {
+        showToast('Could not read that image file');
+      }
     }
 
     function loadImageElement(src, useCors = true) {
       return new Promise((resolve, reject) => {
         const im = new Image();
-        if (useCors && src && !src.startsWith('data:')) im.crossOrigin = 'anonymous';
+        if (useCors && src && !src.startsWith('data:') && !src.startsWith('blob:')) im.crossOrigin = 'anonymous';
         im.onload = () => resolve(im);
-        im.onerror = () => useCors && src && !src.startsWith('data:') ? loadImageElement(src, false).then(resolve).catch(reject) : reject(new Error('Image load failed'));
+        im.onerror = () => {
+          if (useCors && src && !src.startsWith('data:') && !src.startsWith('blob:')) {
+            loadImageElement(src, false).then(resolve).catch(reject);
+          } else {
+            reject(new Error('Image load failed'));
+          }
+        };
         im.src = src;
       });
     }
@@ -665,12 +762,16 @@
     async function openCardCropModal() {
       const photo = activeDetailRecipe && getRecipePhoto(activeDetailRecipe);
       if (!photo) return showToast('Upload a photo first');
-      const img = await loadImageElement(photo);
-      const existing = getRecipeCardCrop(activeDetailRecipe);
-      cropState = { img, zoom: existing.zoom, panX: existing.panX, panY: existing.panY, dragging: false, lastX: 0, lastY: 0 };
-      document.getElementById('cropZoomSlider').value = String(existing.zoom);
-      renderCropStageCanvas();
-      document.getElementById('cardCropModal').classList.add('open');
+      try {
+        const img = await loadImageElement(photo, true);
+        const existing = getRecipeCardCrop(activeDetailRecipe);
+        cropState = { img, zoom: existing.zoom, panX: existing.panX, panY: existing.panY, dragging: false, lastX: 0, lastY: 0 };
+        document.getElementById('cropZoomSlider').value = String(existing.zoom);
+        renderCropStageCanvas();
+        document.getElementById('cardCropModal').classList.add('open');
+      } catch (_) {
+        showToast('Re-upload photo to crop & export');
+      }
     }
 
     function updateCropZoom(val) { cropState.zoom = Math.min(3, Math.max(1, Number(val) || 1)); renderCropStageCanvas(); }
@@ -741,11 +842,46 @@
       return y;
     }
 
+    function triggerCanvasDownload(canvas, filename) {
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            return;
+          }
+          if (navigator.msSaveOrOpenBlob) {
+            navigator.msSaveOrOpenBlob(blob, filename);
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+        }, 'image/png');
+      }
+    }
+
     async function exportNoSyrupCard(format) {
       const r = activeDetailRecipe;
       if (!r) return;
       const photo = getRecipePhoto(r);
       if (!photo) return showToast('A photo is required to download a card');
+
+      let img;
+      try {
+        img = await loadImageElement(photo, true);
+      } catch (_) {
+        return showToast('Image blocked by CORS — re-upload photo to export');
+      }
 
       const isStory = format === '9x16';
       const W = isStory ? 1080 : 1200;
@@ -758,8 +894,6 @@
       const contentLeft = innerX + 54;
       const contentRight = innerX + innerW - 54;
       const contentW = contentRight - contentLeft;
-
-      const img = await loadImageElement(photo, true);
       const crop = getRecipeCardCrop(r);
 
       const canvas = document.createElement('canvas');
@@ -780,7 +914,6 @@
 
       drawBookHeaderLockup(ctx, W / 2, innerY + 66);
 
-      // Same text size across 4x6 and 9x16; photo scales to balance vertical height
       const photoSide = isStory ? Math.min(contentW, 790) : Math.min(contentW, 690);
       const photoX = (W - photoSide) / 2;
       const photoY = innerY + 96;
@@ -852,17 +985,13 @@
         ctx.fillText(str(r.matcha_ratio).trim(), W / 2, innerY + innerH - 36);
       }
 
-      const slug = str(r.name || 'matcha-drink').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${slug}-${format}-no-syrup.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-      showToast(`Downloaded ${format} card`);
+      const slug = getRecipeKey(r) || 'matcha-drink';
+      try {
+        triggerCanvasDownload(canvas, `${slug}-${format}-no-syrup.png`);
+        showToast(`Downloaded ${format} card`);
+      } catch (_) {
+        showToast('Export failed — check browser download permissions');
+      }
     }
 
     function openAddModal() {
@@ -897,8 +1026,10 @@
       let photoDataUrl = isEdit ? getRecipePhoto(editingRecipeTarget) : '';
       const file = document.getElementById('fPhoto')?.files?.[0];
       if (file) photoDataUrl = await readFileAsDataUrl(file);
+      const nameVal = document.getElementById('fName').value.trim();
       const entry = {
-        name: document.getElementById('fName').value.trim(),
+        id: isEdit ? (editingRecipeTarget.id || normalizeName(nameVal)) : normalizeName(nameVal),
+        name: nameVal,
         tags: [...formSelectedTags].join(', '),
         temp: document.getElementById('fTemp').value,
         matcha_ratio: document.getElementById('fRatio').value.trim(),
@@ -907,7 +1038,7 @@
         photo_url: photoDataUrl,
         card_crop: isEdit ? getRecipeCardCrop(editingRecipeTarget) : { zoom: 1, panX: 0, panY: 0 }
       };
-      if (photoDataUrl) saveStoredPhoto(entry, photoDataUrl);
+      if (photoDataUrl) await saveStoredPhoto(entry, photoDataUrl);
       if (isEdit) {
         const idx = allRecipes.indexOf(editingRecipeTarget);
         if (idx > -1) allRecipes[idx] = entry;
@@ -926,19 +1057,20 @@
         const res = await fetch(API_URL);
         const data = await res.json();
         if (Array.isArray(data.recipes) && data.recipes.length) {
-          const incoming = [...data.recipes].reverse();
-          const seen = new Set(incoming.map(r => str(r.name).toLowerCase().trim()));
-          allRecipes = [...incoming, ...allRecipes.filter(r => !seen.has(str(r.name).toLowerCase().trim()))];
+          const incoming = [...data.recipes].reverse().map(r => ({ ...r, id: r.id || normalizeName(r.name) }));
+          const seen = new Set(incoming.map(r => normalizeName(r.name)));
+          allRecipes = [...incoming, ...allRecipes.filter(r => !seen.has(normalizeName(r.name)))];
         }
         statusEl.innerHTML = '<span class="sync-dot live"></span>Live Sheet Synced';
       } catch (_) {
         statusEl.innerHTML = '<span class="sync-dot"></span>Offline Mode';
       }
-      renderRecipes();
+      await hydratePhotosFromDb();
     }
 
     initTags();
     renderRecipes();
+    hydratePhotosFromDb();
     loadFromSheet();
   </script>
 </body>
