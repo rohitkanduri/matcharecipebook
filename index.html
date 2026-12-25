@@ -398,8 +398,9 @@
 
     .crop-stage-wrap {
       position: relative;
-      width: 100%;
-      aspect-ratio: 800 / 360;
+      width: min(100%, 420px);
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
       background: #EFE5D6;
       border: 1.5px solid var(--border-strong);
       border-radius: 4px;
@@ -699,14 +700,14 @@
   <div id="cardCropModal" class="modal-backdrop confirm-layer" onclick="closeModalOnBg(event, 'cardCropModal')">
     <div class="modal-sheet">
       <div class="modal-top">
-        <h2 class="mood-title">Crop Card Photo</h2>
+        <h2 class="mood-title">Crop Card Photo (1:1)</h2>
         <button type="button" class="btn-close" onclick="closeModal('cardCropModal')">✕</button>
       </div>
       <p class="confirm-body" style="margin-bottom:12px;">
-        Drag to position and zoom the photo for the downloadable PNG card. Your full uncropped photo stays unchanged on phone views.
+        Drag to position and zoom the 1:1 square photo for the downloadable PNG card. Your full uncropped photo stays unchanged on phone views.
       </p>
       <div class="crop-stage-wrap" id="cropStageWrap">
-        <canvas id="cropCanvas" width="800" height="360"></canvas>
+        <canvas id="cropCanvas" width="600" height="600"></canvas>
       </div>
       <div class="crop-controls-row">
         <label for="cropZoomSlider">Zoom</label>
@@ -1943,8 +1944,8 @@
           artImg = await loadImageElement(getDrinkWatercolorDataUrl(r), false);
         }
 
-        const photoFrameH = 360;
-        let estY = customPhoto ? (172 + photoFrameH + 54) : 435;
+        const photoFrameSide = 540;
+        let estY = customPhoto ? (172 + photoFrameSide + 54) : 435;
         mctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
         estY += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - 180, 2).length * 66;
         mctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
@@ -1981,7 +1982,7 @@
 
         let y;
         if (customPhoto) {
-          const px = 140, py = 172, pw = W - 280, ph = photoFrameH;
+          const px = (W - photoFrameSide) / 2, py = 172, pw = photoFrameSide, ph = photoFrameSide;
           ctx.fillStyle = '#EFE5D6';
           ctx.fillRect(px, py, pw, ph);
           ctx.save();
