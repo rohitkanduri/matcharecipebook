@@ -1,675 +1,806 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Sindu's Matcha Book</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sindu's Matcha Book</title>
 
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="Sindu's Matcha" />
-<link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-<link id="faviconIcon" rel="icon" type="image/png" href="/apple-touch-icon.png?v=2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sindu's Matcha" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <link id="faviconIcon" rel="icon" type="image/png" href="/apple-touch-icon.png?v=2" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
---bg: #F6EFE4;
---bg-sidebar: #ECE1D1;
---surface: #FCF9F4;
---surface-tint: #E4D6C3;
---cover-bg: #EFE5D6;
---border: #D9C9B4;
---border-strong: #B89F82;
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6EFE4;
+      --bg-sidebar: #ECE1D1;
+      --surface: #FCF9F4;
+      --surface-tint: #E4D6C3;
+      --cover-bg: #EFE5D6;
+      --border: #D9C9B4;
+      --border-strong: #B89F82;
 
---ink-deep: #2E1F16;
---ink-body: #4A3528;
---ink-sage: #735A48;
---ink-muted: #947B68;
---brass: #9A6434;
+      --ink-deep: #2E1F16;
+      --ink-body: #4A3528;
+      --ink-sage: #735A48;
+      --ink-muted: #947B68;
+      --brass: #9A6434;
 
---matcha-soft: #DCE7D5;
---matcha-mid: #638752;
---matcha-deep: #4A6B3B;
---amber-soft: #F3E2C6;
---rose-soft: #EEDBD5;
+      --matcha-soft: #DCE7D5;
+      --matcha-mid: #638752;
+      --matcha-deep: #4A6B3B;
+      --amber-soft: #F3E2C6;
+      --rose-soft: #EEDBD5;
       --danger: #9B3B2E;
       --danger-soft: #F5E3DF;
 
---radius: 6px;
---ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
---ease-bloom: cubic-bezier(0.16, 1, 0.3, 1);
-}
+      --radius: 6px;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bloom: cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-html {
-scroll-behavior: smooth;
-width: 100%;
-max-width: 100%;
-overflow-x: hidden;
--webkit-text-size-adjust: 100%;
-}
+    html {
+      scroll-behavior: smooth;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
 
-body {
-margin: 0;
-width: 100%;
-max-width: 100%;
-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-background: var(--bg);
-color: var(--ink-body);
--webkit-font-smoothing: antialiased;
-overflow-x: hidden;
-}
+    body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 
-.book-cover {
-position: relative;
-min-height: 100svh;
-width: 100%;
-background:
-radial-gradient(circle at 50% 44%, rgba(252, 249, 244, 0.94) 0%, rgba(239, 229, 214, 0.85) 55%, rgba(226, 212, 192, 0.96) 100%),
-var(--cover-bg);
-border-bottom: 1px solid var(--border-strong);
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-align-items: center;
-padding: max(16px, env(safe-area-inset-top)) clamp(14px, 3.5vw, 36px) max(18px, env(safe-area-inset-bottom));
-overflow: hidden;
-}
+    .book-cover {
+      position: relative;
+      min-height: 100svh;
+      width: 100%;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(252, 249, 244, 0.94) 0%, rgba(239, 229, 214, 0.85) 55%, rgba(226, 212, 192, 0.96) 100%),
+        var(--cover-bg);
+      border-bottom: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: max(16px, env(safe-area-inset-top)) clamp(14px, 3.5vw, 36px) max(18px, env(safe-area-inset-bottom));
+      overflow: hidden;
+    }
 
-.cover-frame {
-position: relative;
-width: 100%;
-flex: 1;
-border: 1.5px solid var(--border-strong);
-background: rgba(252, 249, 244, 0.68);
-padding: clamp(24px, 5vw, 56px) clamp(18px, 4vw, 48px);
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-align-items: center;
-text-align: center;
-}
+    .cover-frame {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      border: 1.5px solid var(--border-strong);
+      background: rgba(252, 249, 244, 0.68);
+      padding: clamp(24px, 5vw, 56px) clamp(18px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
 
-.cover-frame::after {
-content: "";
-position: absolute;
-inset: 6px;
-border: 1px solid rgba(154, 100, 52, 0.45);
-pointer-events: none;
-}
+    .cover-frame::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(154, 100, 52, 0.45);
+      pointer-events: none;
+    }
 
-.creator-seal {
-position: absolute;
-right: clamp(14px, 3vw, 28px);
-bottom: clamp(14px, 3vw, 28px);
-z-index: 2;
-width: clamp(82px, 18vw, 98px);
-height: clamp(82px, 18vw, 98px);
-border-radius: 999px;
-border: 1.5px solid var(--brass);
-background: radial-gradient(circle at 35% 30%, #FCF9F4 0%, #EFE5D6 68%, #DFCEB7 100%);
-box-shadow: 0 6px 18px rgba(46, 31, 22, 0.14), inset 0 0 0 4px rgba(154, 100, 52, 0.18);
-color: var(--ink-deep);
-cursor: pointer;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-gap: 2px;
-padding: 8px;
-text-align: center;
-transform: rotate(-7deg);
-transition: transform 0.2s var(--ease-editorial), box-shadow 0.2s ease, border-color 0.2s ease;
-}
+    .creator-seal {
+      position: absolute;
+      right: clamp(14px, 3vw, 28px);
+      bottom: clamp(14px, 3vw, 28px);
+      z-index: 2;
+      width: clamp(82px, 18vw, 98px);
+      height: clamp(82px, 18vw, 98px);
+      border-radius: 999px;
+      border: 1.5px solid var(--brass);
+      background: radial-gradient(circle at 35% 30%, #FCF9F4 0%, #EFE5D6 68%, #DFCEB7 100%);
+      box-shadow: 0 6px 18px rgba(46, 31, 22, 0.14), inset 0 0 0 4px rgba(154, 100, 52, 0.18);
+      color: var(--ink-deep);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px;
+      text-align: center;
+      transform: rotate(-7deg);
+      transition: transform 0.2s var(--ease-editorial), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
 
-.creator-seal:hover {
-transform: rotate(-2deg) translateY(-2px);
-border-color: var(--matcha-deep);
-box-shadow: 0 10px 22px rgba(46, 31, 22, 0.2), inset 0 0 0 4px rgba(74, 107, 59, 0.22);
-}
+    .creator-seal:hover {
+      transform: rotate(-2deg) translateY(-2px);
+      border-color: var(--matcha-deep);
+      box-shadow: 0 10px 22px rgba(46, 31, 22, 0.2), inset 0 0 0 4px rgba(74, 107, 59, 0.22);
+    }
 
-.creator-seal-title {
-font-family: 'Cormorant Garamond', Georgia, serif;
-font-style: italic;
-font-size: 14px;
-font-weight: 600;
-line-height: 1.05;
-color: var(--ink-deep);
-}
+    .creator-seal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--ink-deep);
+    }
 
-.creator-seal-cta {
-font-size: 7px;
-font-weight: 600;
-letter-spacing: 0.14em;
-text-transform: uppercase;
-color: var(--matcha-deep);
-margin-top: 2px;
-}
+    .creator-seal-cta {
+      font-size: 7px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--matcha-deep);
+      margin-top: 2px;
+    }
 
-@media (max-width: 639px) {
-.cover-frame { padding-bottom: 108px; }
-.creator-seal { right: 14px; bottom: 14px; width: 78px; height: 78px; }
-}
+    @media (max-width: 639px) {
+      .cover-frame { padding-bottom: 108px; }
+      .creator-seal { right: 14px; bottom: 14px; width: 78px; height: 78px; }
+    }
 
-.cover-top-meta { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); }
-.cover-center { width: 100%; max-width: 560px; margin: auto 0; padding: 14px 0; }
+    .cover-top-meta { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); }
+    .cover-center { width: 100%; max-width: 560px; margin: auto 0; padding: 14px 0; }
 
-.watercolor-plant {
-width: clamp(148px, 36vw, 196px);
-height: clamp(148px, 36vw, 196px);
-margin: 0 auto 12px;
-animation: plantBloom 1.1s var(--ease-bloom) both;
-}
-.watercolor-plant img {
-width: 100%;
-height: 100%;
-object-fit: contain;
-display: block;
-mix-blend-mode: multiply;
-}
+    .watercolor-plant {
+      width: clamp(148px, 36vw, 196px);
+      height: clamp(148px, 36vw, 196px);
+      margin: 0 auto 12px;
+      animation: plantBloom 1.1s var(--ease-bloom) both;
+    }
+    .watercolor-plant img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+    }
 
-@keyframes plantBloom {
-from { opacity: 0; transform: scale(0.92) translateY(8px); }
-to { opacity: 1; transform: scale(1) translateY(0); }
-}
+    @keyframes plantBloom {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
 
-.cover-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(42px, 11vw, 78px); line-height: 0.98; font-weight: 500; color: var(--ink-deep); margin: 0; }
-.cover-title em { font-style: italic; font-weight: 400; color: var(--matcha-deep); }
-.cover-rule { width: 52px; height: 1px; background: var(--brass); margin: 20px auto; }
-.cover-dedication { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(17px, 4.2vw, 21px); line-height: 1.45; color: var(--ink-sage); margin: 0 auto; max-width: 430px; }
+    .cover-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(42px, 11vw, 78px); line-height: 0.98; font-weight: 500; color: var(--ink-deep); margin: 0; }
+    .cover-title em { font-style: italic; font-weight: 400; color: var(--matcha-deep); }
+    .cover-rule { width: 52px; height: 1px; background: var(--brass); margin: 20px auto; }
+    .cover-dedication { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(17px, 4.2vw, 21px); line-height: 1.45; color: var(--ink-sage); margin: 0 auto; max-width: 430px; }
 
-.cover-scroll-cue { background: none; border: none; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px; color: var(--ink-sage); font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
-.scroll-thread { width: 1px; height: 28px; background: var(--border-strong); }
+    .cover-scroll-cue { background: none; border: none; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px; color: var(--ink-sage); font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+    .scroll-thread { width: 1px; height: 28px; background: var(--border-strong); }
 
-.book-interior { position: relative; width: 100%; min-height: 100vh; background: var(--bg); display: grid; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 900px) { .book-interior { grid-template-columns: 285px minmax(0, 1fr); } }
-@media (min-width: 1280px) { .book-interior { grid-template-columns: 315px minmax(0, 1fr); } }
+    .book-interior { position: relative; width: 100%; min-height: 100vh; background: var(--bg); display: grid; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 900px) { .book-interior { grid-template-columns: 285px minmax(0, 1fr); } }
+    @media (min-width: 1280px) { .book-interior { grid-template-columns: 315px minmax(0, 1fr); } }
 
-.toc-sidebar { min-width: 0; background: var(--bg-sidebar); border-bottom: 1px solid var(--border-strong); padding: max(14px, env(safe-area-inset-top)) 16px 14px; }
-@media (min-width: 900px) {
-.toc-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-bottom: none; border-right: 1px solid var(--border-strong); padding: 32px 26px; display: flex; flex-direction: column; justify-content: space-between; }
-}
+    .toc-sidebar { min-width: 0; background: var(--bg-sidebar); border-bottom: 1px solid var(--border-strong); padding: max(14px, env(safe-area-inset-top)) 16px 14px; }
+    @media (min-width: 900px) {
+      .toc-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; border-bottom: none; border-right: 1px solid var(--border-strong); padding: 32px 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    }
 
-.toc-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-.toc-book-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: var(--ink-deep); }
-.toc-book-title em { font-style: italic; color: var(--matcha-deep); }
-.cover-return { background: none; border: none; color: var(--ink-sage); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
-.toc-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); margin: 18px 0 10px; }
+    .toc-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .toc-book-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: var(--ink-deep); }
+    .toc-book-title em { font-style: italic; color: var(--matcha-deep); }
+    .cover-return { background: none; border: none; color: var(--ink-sage); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+    .toc-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); margin: 18px 0 10px; }
 
-.toc-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-@media (min-width: 900px) { .toc-nav { display: flex; flex-direction: column; } }
+    .toc-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    @media (min-width: 900px) { .toc-nav { display: flex; flex-direction: column; } }
 
-.toc-item { width: 100%; text-align: left; background: rgba(252, 249, 244, 0.55); border: 1px solid var(--border); border-radius: 4px; padding: 9px 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; color: var(--ink-body); }
-.toc-item.active { background: var(--surface); border-color: var(--border-strong); color: var(--ink-deep); }
-.toc-item-left { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.toc-num { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; color: var(--brass); }
-.toc-label { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.toc-count { font-size: 10px; font-weight: 600; background: var(--surface-tint); border: 1px solid var(--border); padding: 1px 6px; border-radius: 2px; }
+    .toc-item { width: 100%; text-align: left; background: rgba(252, 249, 244, 0.55); border: 1px solid var(--border); border-radius: 4px; padding: 9px 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; color: var(--ink-body); }
+    .toc-item.active { background: var(--surface); border-color: var(--border-strong); color: var(--ink-deep); }
+    .toc-item-left { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .toc-num { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; color: var(--brass); }
+    .toc-label { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc-count { font-size: 10px; font-weight: 600; background: var(--surface-tint); border: 1px solid var(--border); padding: 1px 6px; border-radius: 2px; }
 
-.toc-footer { display: none; }
-@media (min-width: 900px) { .toc-footer { display: flex; flex-direction: column; gap: 8px; padding-top: 20px; border-top: 1px solid var(--border-strong); } }
+    .toc-footer { display: none; }
+    @media (min-width: 900px) { .toc-footer { display: flex; flex-direction: column; gap: 8px; padding-top: 20px; border-top: 1px solid var(--border-strong); } }
 
-.book-canvas { min-width: 0; padding: 20px 16px 96px; }
-@media (min-width: 900px) { .book-canvas { padding: 36px 44px 96px; } }
+    .book-canvas { min-width: 0; padding: 20px 16px 96px; }
+    @media (min-width: 900px) { .book-canvas { padding: 36px 44px 96px; } }
 
-.chapter-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border-strong); }
-.chapter-kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); margin-bottom: 4px; }
-.chapter-title { font-family: 'Cormorant Garamond', Georgia, serif; margin: 0; font-size: clamp(30px, 7vw, 44px); line-height: 1.04; font-weight: 600; color: var(--ink-deep); }
-.chapter-title em { font-style: italic; color: var(--matcha-deep); }
-.chapter-subtitle { margin: 6px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16.5px; color: var(--ink-sage); }
-.header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chapter-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border-strong); }
+    .chapter-kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); margin-bottom: 4px; }
+    .chapter-title { font-family: 'Cormorant Garamond', Georgia, serif; margin: 0; font-size: clamp(30px, 7vw, 44px); line-height: 1.04; font-weight: 600; color: var(--ink-deep); }
+    .chapter-title em { font-style: italic; color: var(--matcha-deep); }
+    .chapter-subtitle { margin: 6px 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16.5px; color: var(--ink-sage); }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-.btn-editorial { background: var(--surface); color: var(--ink-deep); border: 1px solid var(--ink-deep); border-radius: 3px; padding: 9px 13px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; cursor: pointer; }
-.btn-editorial:hover { background: var(--ink-deep); color: var(--surface); }
-.btn-editorial.social { background: var(--matcha-soft); border-color: var(--matcha-deep); color: var(--matcha-deep); }
-.btn-editorial.social:hover { background: var(--matcha-deep); color: var(--surface); }
-.btn-editorial.primary { background: var(--ink-deep); color: var(--surface); }
-.btn-editorial.subtle { background: var(--bg-sidebar); border-color: var(--border-strong); color: var(--ink-deep); }
-.btn-editorial.subtle:hover { background: var(--border-strong); color: var(--surface); }
+    .btn-editorial { background: var(--surface); color: var(--ink-deep); border: 1px solid var(--ink-deep); border-radius: 3px; padding: 9px 13px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; cursor: pointer; }
+    .btn-editorial:hover { background: var(--ink-deep); color: var(--surface); }
+    .btn-editorial.social { background: var(--matcha-soft); border-color: var(--matcha-deep); color: var(--matcha-deep); }
+    .btn-editorial.social:hover { background: var(--matcha-deep); color: var(--surface); }
+    .btn-editorial.primary { background: var(--ink-deep); color: var(--surface); }
+    .btn-editorial.subtle { background: var(--bg-sidebar); border-color: var(--border-strong); color: var(--ink-deep); }
+    .btn-editorial.subtle:hover { background: var(--border-strong); color: var(--surface); }
     .btn-editorial.danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
     .btn-editorial.danger:hover { background: var(--danger); color: var(--surface); }
 
-.btn-edit-mini {
-background: var(--bg-sidebar);
-border: 1px solid var(--border-strong);
-color: var(--ink-deep);
-border-radius: 3px;
-padding: 4px 9px;
-font-size: 9.5px;
-font-weight: 600;
-letter-spacing: 0.12em;
-text-transform: uppercase;
-cursor: pointer;
-}
-.btn-edit-mini:hover:not(:disabled) { background: var(--ink-deep); color: var(--surface); border-color: var(--ink-deep); }
-.btn-edit-mini:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-edit-mini {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-deep);
+      border-radius: 3px;
+      padding: 4px 9px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-edit-mini:hover:not(:disabled) { background: var(--ink-deep); color: var(--surface); border-color: var(--ink-deep); }
+    .btn-edit-mini:disabled { opacity: 0.35; cursor: not-allowed; }
     .btn-edit-mini.danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
     .btn-edit-mini.danger:hover:not(:disabled) { background: var(--danger); color: var(--surface); }
 
-.chapter-view { display: none; }
-.chapter-view.active { display: block; }
+    .chapter-view { display: none; }
+    .chapter-view.active { display: block; }
 
-.search-wrap { position: relative; margin-bottom: 16px; }
-.search-box { width: 100%; padding: 12px 14px 12px 36px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); font-size: 15px; color: var(--ink-deep); }
-.search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); }
+    .search-wrap { position: relative; margin-bottom: 16px; }
+    .search-box { width: 100%; padding: 12px 14px 12px 36px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); font-size: 15px; color: var(--ink-deep); }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink-muted); }
 
-.mood-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 20px; }
-.mood-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
-.mood-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; margin: 0; color: var(--ink-deep); }
-.btn-clear { background: none; border: none; border-bottom: 1px solid var(--brass); color: var(--brass); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; display: none; }
-.filter-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-@media (min-width: 720px) { .filter-grid { grid-template-columns: 1fr 1fr; } .filter-group.full { grid-column: 1 / -1; } }
-.tag-group-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-muted); margin: 0 0 7px; }
-.tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.sticker-pill { border: 1px solid var(--border); background: var(--bg-sidebar); color: var(--ink-body); border-radius: 3px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
-.sticker-pill.active { background: var(--ink-deep); color: var(--surface); border-color: var(--ink-deep); }
+    .mood-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 20px; }
+    .mood-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 12px; }
+    .mood-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; margin: 0; color: var(--ink-deep); }
+    .btn-clear { background: none; border: none; border-bottom: 1px solid var(--brass); color: var(--brass); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; display: none; }
+    .filter-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    @media (min-width: 720px) { .filter-grid { grid-template-columns: 1fr 1fr; } .filter-group.full { grid-column: 1 / -1; } }
+    .tag-group-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-muted); margin: 0 0 7px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sticker-pill { border: 1px solid var(--border); background: var(--bg-sidebar); color: var(--ink-body); border-radius: 3px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+    .sticker-pill.active { background: var(--ink-deep); color: var(--surface); border-color: var(--ink-deep); }
 
-.results-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border-strong); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-sage); font-weight: 600; }
-.sync-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brass); margin-right: 6px; }
-.sync-dot.live { background: var(--matcha-deep); }
+    .results-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border-strong); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-sage); font-weight: 600; }
+    .sync-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brass); margin-right: 6px; }
+    .sync-dot.live { background: var(--matcha-deep); }
 
-.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-@media (min-width: 620px) { .grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; } }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    @media (min-width: 620px) { .grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; } }
 
-.card {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: var(--radius);
-cursor: pointer;
-display: flex;
-flex-direction: column;
-overflow: hidden;
-transition: transform 0.2s var(--ease-editorial), border-color 0.2s ease, box-shadow 0.22s ease;
-}
-.card:hover { border-color: var(--ink-deep); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(46, 31, 22, 0.08); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.2s var(--ease-editorial), border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .card:hover { border-color: var(--ink-deep); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(46, 31, 22, 0.08); }
 
-.card-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; }
-.card-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-.card-index { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
-.temp-badge { background: var(--bg-sidebar); border: 1px solid var(--border-strong); padding: 2px 8px; border-radius: 2px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-deep); }
+    .card-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .card-index { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
+    .temp-badge { background: var(--bg-sidebar); border: 1px solid var(--border-strong); padding: 2px 8px; border-radius: 2px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-deep); }
 
-.card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-.card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.15; font-weight: 600; margin: 0; color: var(--ink-deep); flex: 1; min-width: 0; }
-.card-swatch {
-width: 50px;
-height: 50px;
-flex-shrink: 0;
-border-radius: 999px;
-object-fit: cover;
-border: 1px solid var(--border);
-background: #FFFFFF;
-}
+    .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.15; font-weight: 600; margin: 0; color: var(--ink-deep); flex: 1; min-width: 0; }
+    .card-swatch {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+    }
 
-.card-ratio { font-size: 12.5px; color: var(--ink-sage); line-height: 1.45; margin-bottom: 12px; }
-.card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
-.syrup-indicator { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; font-weight: 500; color: var(--ink-deep); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.syrup-indicator span { color: var(--matcha-deep); background: var(--matcha-soft); padding: 2px 6px; border-radius: 2px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+    .card-ratio { font-size: 12.5px; color: var(--ink-sage); line-height: 1.45; margin-bottom: 12px; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+    .syrup-indicator { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; font-weight: 500; color: var(--ink-deep); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .syrup-indicator span { color: var(--matcha-deep); background: var(--matcha-soft); padding: 2px 6px; border-radius: 2px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
 
-.syrup-grid, .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
-@media (min-width: 680px) { .syrup-grid, .guide-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); } }
-.syrup-card, .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-.syrup-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .syrup-grid, .guide-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    @media (min-width: 680px) { .syrup-grid, .guide-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); } }
+    .syrup-card, .guide-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .syrup-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .syrup-card-actions { display: flex; align-items: center; gap: 6px; }
-.syrup-meta { font-size: 12px; color: var(--ink-sage); }
-.syrup-pairings { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--matcha-deep); font-weight: 500; }
+    .syrup-meta { font-size: 12px; color: var(--ink-sage); }
+    .syrup-pairings { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--matcha-deep); font-weight: 500; }
 
-.ranking-list { display: flex; flex-direction: column; gap: 14px; }
-.rank-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
-.rank-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.rank-top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.rank-score { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-style: italic; font-weight: 600; color: var(--matcha-deep); white-space: nowrap; margin-right: 4px; }
-.rank-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 600; color: var(--ink-deep); margin: 0; }
-.rank-note { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-body); }
+    .ranking-list { display: flex; flex-direction: column; gap: 14px; }
+    .rank-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+    .rank-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .rank-top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .rank-score { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-style: italic; font-weight: 600; color: var(--matcha-deep); white-space: nowrap; margin-right: 4px; }
+    .rank-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 600; color: var(--ink-deep); margin: 0; }
+    .rank-note { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-body); }
 
-.editorial-list { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.65; color: var(--ink-body); }
-.editorial-list li { margin-bottom: 5px; }
+    .editorial-list { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.65; color: var(--ink-body); }
+    .editorial-list li { margin-bottom: 5px; }
 
-.modal-backdrop { position: fixed; inset: 0; background: rgba(46, 31, 22, 0.48); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
-.modal-backdrop.open { display: flex; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(46, 31, 22, 0.48); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
+    .modal-backdrop.open { display: flex; }
     .modal-backdrop.confirm-layer { z-index: 80; background: rgba(46, 31, 22, 0.62); }
-.modal-sheet { background: var(--surface); width: 100%; max-width: 680px; max-height: 91svh; overflow-y: auto; border-top-left-radius: 12px; border-top-right-radius: 12px; padding: 22px 18px 32px; border: 1px solid var(--border-strong); }
+    .modal-sheet { background: var(--surface); width: 100%; max-width: 680px; max-height: 91svh; overflow-y: auto; border-top-left-radius: 12px; border-top-right-radius: 12px; padding: 22px 18px 32px; border: 1px solid var(--border-strong); }
     .modal-sheet.confirm-sheet { max-width: 440px; }
-@media (min-width: 680px) { .modal-backdrop { align-items: center; padding: 24px; } .modal-sheet { border-radius: var(--radius); max-height: 88vh; padding: 26px 24px 36px; } }
-.modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
-.modal-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-.btn-close { background: transparent; border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 3px; cursor: pointer; color: var(--ink-deep); }
+    @media (min-width: 680px) { .modal-backdrop { align-items: center; padding: 24px; } .modal-sheet { border-radius: var(--radius); max-height: 88vh; padding: 26px 24px 36px; } }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .modal-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn-close { background: transparent; border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 3px; cursor: pointer; color: var(--ink-deep); }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 13, 10, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 95;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    }
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-close {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(252, 249, 244, 0.4);
+      background: rgba(46, 31, 22, 0.78);
+      color: var(--surface);
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 96;
+    }
+    .lightbox-stage {
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox-img {
+      max-width: 96vw;
+      max-height: 82svh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      background: #FFFFFF;
+    }
+    .lightbox-caption {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--surface);
+      text-align: center;
+    }
 
     .confirm-body { font-size: 14.5px; line-height: 1.6; color: var(--ink-body); margin: 0 0 20px; }
     .confirm-target { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: var(--ink-deep); margin: 0 0 8px; }
     .confirm-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
 
-.note-letter {
-background: var(--bg-sidebar);
-border: 1px solid var(--border-strong);
-border-radius: 4px;
-padding: 22px 24px;
-}
-.note-letter p {
-margin: 0 0 14px;
-font-family: 'Cormorant Garamond', Georgia, serif;
-font-size: 20px;
-line-height: 1.58;
-color: var(--ink-deep);
-}
-.note-letter p:last-child { margin-bottom: 0; }
-.note-signature {
-font-style: italic;
-color: var(--matcha-deep) !important;
-margin-top: 18px !important;
-}
+    .crop-stage-wrap {
+      position: relative;
+      width: min(100%, 420px);
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+      background: #EFE5D6;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+    .crop-stage-wrap:active { cursor: grabbing; }
+    .crop-stage-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .crop-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .crop-controls-row label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-deep);
+      white-space: nowrap;
+    }
+    .crop-controls-row input[type="range"] {
+      flex: 1;
+      min-width: 160px;
+      accent-color: var(--matcha-deep);
+    }
 
-.detail-header { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-.detail-hero {
-width: 78px;
-height: 78px;
-flex-shrink: 0;
-border-radius: 999px;
-object-fit: cover;
-border: 1px solid var(--border);
-background: #FFFFFF;
-}
-.detail-title { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--ink-deep); margin: 0; font-size: 28px; font-weight: 600; line-height: 1.1; }
-.photo-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-.detail-section { padding: 14px 0; border-top: 1px solid var(--border); }
-.detail-section h4 { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); }
-.detail-text { margin: 0; white-space: pre-line; line-height: 1.65; font-size: 14px; }
-.mini-sticker { background: var(--bg-sidebar); border: 1px solid var(--border); color: var(--ink-body); padding: 2px 8px; border-radius: 2px; font-size: 10.5px; font-weight: 500; display: inline-block; }
-.syrup-box { background: var(--bg-sidebar); border: 1px solid var(--border-strong); border-radius: 4px; padding: 16px; margin-top: 12px; }
-.syrup-recipe-block { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .note-letter {
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 22px 24px;
+    }
+    .note-letter p {
+      margin: 0 0 14px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      line-height: 1.58;
+      color: var(--ink-deep);
+    }
+    .note-letter p:last-child { margin-bottom: 0; }
+    .note-signature {
+      font-style: italic;
+      color: var(--matcha-deep) !important;
+      margin-top: 18px !important;
+    }
 
-.form-group { margin-bottom: 14px; }
-.form-group label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; color: var(--ink-deep); }
-.form-control { width: 100%; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--bg-sidebar); color: var(--ink-deep); font-family: inherit; font-size: 15px; }
-textarea.form-control { min-height: 82px; resize: vertical; }
-.btn-submit { width: 100%; background: var(--ink-deep); color: var(--surface); border: none; border-radius: 3px; padding: 13px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+    .detail-header { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .detail-hero {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .detail-hero:hover {
+      transform: scale(1.04);
+      box-shadow: 0 4px 12px rgba(46, 31, 22, 0.16);
+    }
+    .detail-title { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--ink-deep); margin: 0; font-size: 28px; font-weight: 600; line-height: 1.1; }
+    .photo-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .detail-section { padding: 14px 0; border-top: 1px solid var(--border); }
+    .detail-section h4 { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); }
+    .detail-text { margin: 0; white-space: pre-line; line-height: 1.65; font-size: 14px; }
+    .mini-sticker { background: var(--bg-sidebar); border: 1px solid var(--border); color: var(--ink-body); padding: 2px 8px; border-radius: 2px; font-size: 10.5px; font-weight: 500; display: inline-block; }
+    .syrup-box { background: var(--bg-sidebar); border: 1px solid var(--border-strong); border-radius: 4px; padding: 16px; margin-top: 12px; }
+    .syrup-recipe-block { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
 
-.toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: var(--ink-deep); color: var(--surface); border: 1px solid var(--brass); padding: 10px 18px; border-radius: 3px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; z-index: 100; display: none; }
-</style>
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; color: var(--ink-deep); }
+    .form-control { width: 100%; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--bg-sidebar); color: var(--ink-deep); font-family: inherit; font-size: 15px; }
+    textarea.form-control { min-height: 82px; resize: vertical; }
+    .btn-submit { width: 100%; background: var(--ink-deep); color: var(--surface); border: none; border-radius: 3px; padding: 13px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+
+    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: var(--ink-deep); color: var(--surface); border: 1px solid var(--brass); padding: 10px 18px; border-radius: 3px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; z-index: 100; display: none; }
+  </style>
 </head>
 <body>
-<svg class="svg-defs" aria-hidden="true">
-<defs>
-<filter id="plant-watercolor" x="-20%" y="-20%" width="140%" height="140%">
-<feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="8" result="leafNoise" />
-<feDisplacementMap in="SourceGraphic" in2="leafNoise" scale="5.5" xChannelSelector="R" yChannelSelector="G" result="leafDisplaced" />
-<feGaussianBlur in="leafDisplaced" stdDeviation="0.9" />
-</filter>
-</defs>
-</svg>
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="plant-watercolor" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="8" result="leafNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="leafNoise" scale="5.5" xChannelSelector="R" yChannelSelector="G" result="leafDisplaced" />
+        <feGaussianBlur in="leafDisplaced" stdDeviation="0.9" />
+      </filter>
+    </defs>
+  </svg>
 
-<input type="file" id="recipePhotoInput" accept="image/*" style="display:none;" onchange="handleRecipePhotoSelected(event)" />
+  <input type="file" id="recipePhotoInput" accept="image/*" style="display:none;" onchange="handleRecipePhotoSelected(event)" />
 
-<div id="toast" class="toast"></div>
+  <div id="toast" class="toast"></div>
 
-<section id="bookCover" class="book-cover">
-<div class="cover-frame">
-<div class="cover-top-meta"> A Private Tea Compendium</div>
-<div class="cover-center">
-<div class="watercolor-plant" aria-hidden="true">
-<img src="/matcha-sprig.png?v=3" alt="Watercolor matcha sprig" />
-</div>
-<h1 class="cover-title">Sindu’s<br><em>Matcha</em> Book</h1>
-<div class="cover-rule"></div>
-<p class="cover-dedication">A curated archive of ceremonial whisks, house-reduced syrups, and ranked tea tins.</p>
-</div>
-<button type="button" class="cover-scroll-cue" onclick="openBookToPageOne()">
-<span>Scroll to Open</span>
-<div class="scroll-thread"></div>
-</button>
+  <div id="photoLightboxModal" class="lightbox-backdrop" onclick="closeLightboxOnBg(event)">
+    <button type="button" class="lightbox-close" onclick="closeFullScreenPhoto()" aria-label="Close full-screen photo">✕</button>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" onerror="handleLightboxImgError(this)" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
 
-<button type="button" id="creatorSealBtn" class="creator-seal" onclick="openCreatorNoteModal()" aria-label="Read A Note from Rohit">
-<span class="creator-seal-title">a note from<br>Rohit</span>
-<span class="creator-seal-cta">Tap to open</span>
-</button>
-</div>
-</section>
+  <section id="bookCover" class="book-cover">
+    <div class="cover-frame">
+      <div class="cover-top-meta"> A Private Tea Compendium</div>
+      <div class="cover-center">
+        <div class="watercolor-plant" aria-hidden="true">
+          <img src="/matcha-sprig.png?v=3" alt="Watercolor matcha sprig" />
+        </div>
+        <h1 class="cover-title">Sindu’s<br><em>Matcha</em> Book</h1>
+        <div class="cover-rule"></div>
+        <p class="cover-dedication">A curated archive of ceremonial whisks, house-reduced syrups, and ranked tea tins.</p>
+      </div>
+      <button type="button" class="cover-scroll-cue" onclick="openBookToPageOne()">
+        <span>Scroll to Open</span>
+        <div class="scroll-thread"></div>
+      </button>
 
-<div id="creatorNoteModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'creatorNoteModal')">
-<div class="modal-sheet">
-<div class="modal-top">
-<span class="mini-sticker">Note from the Creator</span>
-<button type="button" class="btn-close" onclick="closeModal('creatorNoteModal')">✕</button>
-</div>
-<div id="creatorNoteBody" class="note-letter">
-<p>Dear Sindu,</p>
-<p>I put this little 'book' together so you can keep track of all the amazing matchas you make! You can save new recipes, syrup flavors, and even bookmark interesting ones you find online. There's even a page to rank the different matcha powders you try. I've seen how organized you've become and thought this would be a fun way for us to see & share the amazing new recipes you keep coming up with. Have fun filling this up! </p>
-<p class="note-signature">Love, 
-Rohit</p>
-</div>
-</div>
-</div>
+      <button type="button" id="creatorSealBtn" class="creator-seal" onclick="openCreatorNoteModal()" aria-label="Read A Note from Rohit">
+        <span class="creator-seal-title">a note from<br>Rohit</span>
+        <span class="creator-seal-cta">Tap to open</span>
+      </button>
+    </div>
+  </section>
 
-<div id="bookInterior" class="book-interior">
-<aside class="toc-sidebar">
-<div>
-<div class="toc-header">
-<div class="toc-book-title">Sindu’s <em>Matcha</em> Book</div>
-<button type="button" class="cover-return" onclick="returnToCover()">↑ Cover</button>
-</div>
-<div class="toc-eyebrow">Table of Contents</div>
-<nav class="toc-nav">
-<button type="button" class="toc-item active" data-chapter="drinks" onclick="switchChapter('drinks')">
-<span class="toc-item-left"><span class="toc-num">I.</span><span class="toc-label">Drink Index</span></span>
-<span id="tocDrinkCount" class="toc-count">0</span>
-</button>
-<button type="button" class="toc-item" data-chapter="syrups" onclick="switchChapter('syrups')">
-<span class="toc-item-left"><span class="toc-num">II.</span><span class="toc-label">Syrups</span></span>
-<span id="tocSyrupCount" class="toc-count">0</span>
-</button>
-<button type="button" class="toc-item" data-chapter="rankings" onclick="switchChapter('rankings')">
-<span class="toc-item-left"><span class="toc-num">III.</span><span class="toc-label">Rankings</span></span>
-<span id="tocPowderCount" class="toc-count">0</span>
-</button>
-<button type="button" class="toc-item" data-chapter="ratios" onclick="switchChapter('ratios')">
-<span class="toc-item-left"><span class="toc-num">IV.</span><span class="toc-label">Ratios</span></span>
-<span class="toc-count">3</span>
-</button>
-</nav>
-</div>
-<div class="toc-footer">
-<button type="button" class="btn-editorial primary" style="width:100%;" onclick="openAddModal()">+ Archive New Drink</button>
-</div>
-</aside>
+  <div id="creatorNoteModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'creatorNoteModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span class="mini-sticker">Note from the Creator</span>
+        <button type="button" class="btn-close" onclick="closeModal('creatorNoteModal')">✕</button>
+      </div>
+      <div id="creatorNoteBody" class="note-letter">
+        <p>Dear Sindu,</p>
+        <p>I put this little 'book' together so you can keep track of all the amazing matchas you make! You can save new recipes, syrup flavors, and even bookmark interesting ones you find online. There's even a page to rank the different matcha powders you try. I've seen how organized you've become and thought this would be a fun way for us to see & share the amazing new recipes you keep coming up with. Have fun filling this up! </p>
+        <p class="note-signature">Love, 
+          Rohit</p>
+      </div>
+    </div>
+  </div>
 
-<main class="book-canvas">
-<section id="chapter-drinks" class="chapter-view active">
-<div class="chapter-header">
-<div>
-<div class="chapter-kicker">Chapter I &nbsp;•&nbsp; Compendium Archive</div>
-<h2 class="chapter-title">The <em>Drink</em> Index</h2>
-<p class="chapter-subtitle">Browse every recorded latte, cloud, fizz, and saved inspiration.</p>
-</div>
-<div class="header-actions">
-<button type="button" class="btn-editorial social" onclick="openSocialModal()">Import Social Link</button>
-<button type="button" class="btn-editorial" onclick="surpriseMe()">Curator’s Choice</button>
-<button type="button" class="btn-editorial primary" onclick="openAddModal()">+ Archive New Drink</button>
-</div>
-</div>
+  <div id="bookInterior" class="book-interior">
+    <aside class="toc-sidebar">
+      <div>
+        <div class="toc-header">
+          <div class="toc-book-title">Sindu’s <em>Matcha</em> Book</div>
+          <button type="button" class="cover-return" onclick="returnToCover()">↑ Cover</button>
+        </div>
+        <div class="toc-eyebrow">Table of Contents</div>
+        <nav class="toc-nav">
+          <button type="button" class="toc-item active" data-chapter="drinks" onclick="switchChapter('drinks')">
+            <span class="toc-item-left"><span class="toc-num">I.</span><span class="toc-label">Drink Index</span></span>
+            <span id="tocDrinkCount" class="toc-count">0</span>
+          </button>
+          <button type="button" class="toc-item" data-chapter="syrups" onclick="switchChapter('syrups')">
+            <span class="toc-item-left"><span class="toc-num">II.</span><span class="toc-label">Syrups</span></span>
+            <span id="tocSyrupCount" class="toc-count">0</span>
+          </button>
+          <button type="button" class="toc-item" data-chapter="rankings" onclick="switchChapter('rankings')">
+            <span class="toc-item-left"><span class="toc-num">III.</span><span class="toc-label">Rankings</span></span>
+            <span id="tocPowderCount" class="toc-count">0</span>
+          </button>
+          <button type="button" class="toc-item" data-chapter="ratios" onclick="switchChapter('ratios')">
+            <span class="toc-item-left"><span class="toc-num">IV.</span><span class="toc-label">Ratios</span></span>
+            <span class="toc-count">3</span>
+          </button>
+        </nav>
+      </div>
+      <div class="toc-footer">
+        <button type="button" class="btn-editorial primary" style="width:100%;" onclick="openAddModal()">+ Archive New Drink</button>
+      </div>
+    </aside>
 
-<div class="search-wrap">
-<span class="search-icon">⌕</span>
-<input type="text" id="searchInput" class="search-box" placeholder="Search by drink title, botanical, or syrup..." oninput="renderRecipes()" />
-</div>
+    <main class="book-canvas">
+      <section id="chapter-drinks" class="chapter-view active">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter I &nbsp;•&nbsp; Compendium Archive</div>
+            <h2 class="chapter-title">The <em>Drink</em> Index</h2>
+            <p class="chapter-subtitle">Browse every recorded latte, cloud, fizz, and saved inspiration.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-editorial social" onclick="openSocialModal()">Import Social Link</button>
+            <button type="button" class="btn-editorial" onclick="surpriseMe()">Curator’s Choice</button>
+            <button type="button" class="btn-editorial primary" onclick="openAddModal()">+ Archive New Drink</button>
+          </div>
+        </div>
 
-<section class="mood-panel">
-<div class="mood-header">
-<h3 class="mood-title">Filter by Profile &amp; Season</h3>
-<button id="clearFiltersBtn" class="btn-clear" onclick="clearFilters()">Clear Selection</button>
-</div>
-<div class="filter-grid">
-<div class="filter-group"><div class="tag-group-label">Season</div><div class="tag-row" id="seasonTags"></div></div>
-<div class="filter-group"><div class="tag-group-label">Preparation &amp; Texture</div><div class="tag-row" id="tempTags"></div></div>
-<div class="filter-group full"><div class="tag-group-label">Tasting Notes</div><div class="tag-row" id="flavorTags"></div></div>
-</div>
-</section>
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" class="search-box" placeholder="Search by drink title, botanical, or syrup..." oninput="renderRecipes()" />
+        </div>
 
-<div class="results-bar">
-<span id="recipeCount">Loading Archive...</span>
-<span id="syncStatus"><span class="sync-dot"></span>Connecting</span>
-</div>
+        <section class="mood-panel">
+          <div class="mood-header">
+            <h3 class="mood-title">Filter by Profile &amp; Season</h3>
+            <button id="clearFiltersBtn" class="btn-clear" onclick="clearFilters()">Clear Selection</button>
+          </div>
+          <div class="filter-grid">
+            <div class="filter-group"><div class="tag-group-label">Season</div><div class="tag-row" id="seasonTags"></div></div>
+            <div class="filter-group"><div class="tag-group-label">Preparation &amp; Texture</div><div class="tag-row" id="tempTags"></div></div>
+            <div class="filter-group full"><div class="tag-group-label">Tasting Notes</div><div class="tag-row" id="flavorTags"></div></div>
+          </div>
+        </section>
 
-<div id="recipeGrid" class="grid"></div>
-</section>
+        <div class="results-bar">
+          <span id="recipeCount">Loading Archive...</span>
+          <span id="syncStatus"><span class="sync-dot"></span>Connecting</span>
+        </div>
 
-<section id="chapter-syrups" class="chapter-view">
-<div class="chapter-header">
-<div>
-<div class="chapter-kicker">Chapter II &nbsp;•&nbsp; House Reductions</div>
-<h2 class="chapter-title">Syrup <em>Apothecary</em></h2>
-<p class="chapter-subtitle">Small-batch reductions, infusions, and compotes for lattes and foams.</p>
-</div>
-<div class="header-actions">
-<button type="button" class="btn-editorial primary" onclick="openSyrupModal()">+ New Syrup</button>
-</div>
-</div>
-<div id="syrupGrid" class="syrup-grid"></div>
-</section>
+        <div id="recipeGrid" class="grid"></div>
+      </section>
 
-<section id="chapter-rankings" class="chapter-view">
-<div class="chapter-header">
-<div>
-<div class="chapter-kicker">Chapter III &nbsp;•&nbsp; Personal Tea Leaderboard</div>
-<h2 class="chapter-title">Matcha <em>Rankings</em></h2>
-<p class="chapter-subtitle">Reorder tins with ↑ / ↓, update tasting notes, and track pairings.</p>
-</div>
-<div class="header-actions">
-<button type="button" class="btn-editorial primary" onclick="openPowderModal()">+ Add Matcha</button>
-</div>
-</div>
-<div id="powderRankingList" class="ranking-list"></div>
-</section>
+      <section id="chapter-syrups" class="chapter-view">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter II &nbsp;•&nbsp; House Reductions</div>
+            <h2 class="chapter-title">Syrup <em>Apothecary</em></h2>
+            <p class="chapter-subtitle">Small-batch reductions, infusions, and compotes for lattes and foams.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-editorial primary" onclick="openSyrupModal()">+ New Syrup</button>
+          </div>
+        </div>
+        <div id="syrupGrid" class="syrup-grid"></div>
+      </section>
 
-<section id="chapter-ratios" class="chapter-view">
-<div class="chapter-header">
-<div>
-<div class="chapter-kicker">Chapter IV &nbsp;•&nbsp; Preparation Reference</div>
-<h2 class="chapter-title">Whisking &amp; <em>Ratios</em></h2>
-</div>
-</div>
-<div class="guide-grid">
-<article class="guide-card">
-<div class="card-index">Preparation 01</div>
-<h3 class="card-title">Iced Ceremonial Latte</h3>
-<p class="card-ratio">3.0–3.5g ceremonial matcha + 35ml water at 175°F.</p>
-</article>
-<article class="guide-card">
-<div class="card-index">Preparation 02</div>
-<h3 class="card-title">Cold Foam / Cloud</h3>
-<p class="card-ratio">30–45ml chilled cream + 10–15ml syrup, frothed until ribbony.</p>
-</article>
-<article class="guide-card">
-<div class="card-index">Preparation 03</div>
-<h3 class="card-title">Matcha Fizz</h3>
-<p class="card-ratio">2.5g matcha + 30ml water over ice, topped with unsweetened sparkling water.</p>
-</article>
-</div>
-</section>
-</main>
-</div>
+      <section id="chapter-rankings" class="chapter-view">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter III &nbsp;•&nbsp; Personal Tea Leaderboard</div>
+            <h2 class="chapter-title">Matcha <em>Rankings</em></h2>
+            <p class="chapter-subtitle">Reorder tins with ↑ / ↓, update tasting notes, and track pairings.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-editorial primary" onclick="openPowderModal()">+ Add Matcha</button>
+          </div>
+        </div>
+        <div id="powderRankingList" class="ranking-list"></div>
+      </section>
 
-<div id="detailModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'detailModal')">
-<div class="modal-sheet">
-<div class="modal-top">
-<span id="detailTemp" class="mini-sticker"></span>
-<div class="modal-top-actions">
-<button type="button" class="btn-editorial subtle" onclick="openEditRecipeModal()">Edit Entry</button>
-<button type="button" class="btn-editorial subtle" onclick="triggerRecipePhotoUpload()">Upload Photo</button>
-<button type="button" id="exportCardBtn" class="btn-editorial social" onclick="exportActiveRecipeCard()">Download Card PNG</button>
+      <section id="chapter-ratios" class="chapter-view">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter IV &nbsp;•&nbsp; Preparation Reference</div>
+            <h2 class="chapter-title">Whisking &amp; <em>Ratios</em></h2>
+          </div>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <div class="card-index">Preparation 01</div>
+            <h3 class="card-title">Iced Ceremonial Latte</h3>
+            <p class="card-ratio">3.0–3.5g ceremonial matcha + 35ml water at 175°F.</p>
+          </article>
+          <article class="guide-card">
+            <div class="card-index">Preparation 02</div>
+            <h3 class="card-title">Cold Foam / Cloud</h3>
+            <p class="card-ratio">30–45ml chilled cream + 10–15ml syrup, frothed until ribbony.</p>
+          </article>
+          <article class="guide-card">
+            <div class="card-index">Preparation 03</div>
+            <h3 class="card-title">Matcha Fizz</h3>
+            <p class="card-ratio">2.5g matcha + 30ml water over ice, topped with unsweetened sparkling water.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="detailModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'detailModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span id="detailTemp" class="mini-sticker"></span>
+        <div class="modal-top-actions">
+          <button type="button" class="btn-editorial subtle" onclick="openEditRecipeModal()">Edit Entry</button>
+          <button type="button" class="btn-editorial subtle" onclick="triggerRecipePhotoUpload()">Upload Photo</button>
+          <button type="button" id="cropCardBtn" class="btn-editorial subtle" onclick="openCardCropModal()">Crop Card Photo</button>
+          <button type="button" id="exportCardBtn" class="btn-editorial social" onclick="exportActiveRecipeCard()">Download Card PNG</button>
           <button type="button" class="btn-editorial danger" onclick="requestDeleteActiveRecipe()">Delete</button>
-<button type="button" class="btn-close" onclick="closeModal('detailModal')">✕</button>
-</div>
-</div>
-<div id="detailContent"></div>
-</div>
-</div>
+          <button type="button" class="btn-close" onclick="closeModal('detailModal')">✕</button>
+        </div>
+      </div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
 
-<div id="addModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'addModal')">
-<div class="modal-sheet">
-<div class="modal-top">
-<h2 id="recipeModalTitle" class="mood-title">New Compendium Entry</h2>
-<button type="button" class="btn-close" onclick="closeModal('addModal')">✕</button>
-</div>
-<form id="recipeForm" onsubmit="submitRecipe(event)">
-<div class="form-group"><label>Drink Title *</label><input type="text" id="fName" class="form-control" required /></div>
-<div class="form-group"><label>Tags</label><div class="tag-row" id="formTagSelector"></div></div>
-<div class="form-group">
-<label>Serving Style *</label>
-<select id="fTemp" class="form-control">
-<option value="Iced">Iced</option>
-<option value="Hot">Hot</option>
-<option value="Hot / Iced">Hot / Iced</option>
-<option value="Cloud / Foam">Cloud / Foam</option>
-<option value="Fizzy">Fizzy</option>
-</select>
-</div>
-<div class="form-group"><label>Drink Photo (Optional)</label><input type="file" id="fPhoto" class="form-control" accept="image/*" /></div>
-<div class="form-group"><label>Matcha Ratio &amp; Temperature</label><input type="text" id="fRatio" class="form-control" /></div>
-<div class="form-group"><label>Ingredients *</label><textarea id="fIngredients" class="form-control" required></textarea></div>
-<div class="form-group"><label>Method *</label><textarea id="fSteps" class="form-control" required></textarea></div>
-<div class="form-group"><label>Social Link (Optional)</label><input type="url" id="fSourceUrl" class="form-control" placeholder="https://..." /></div>
-<div class="syrup-box">
-<div class="form-group" style="margin-bottom:0;"><label>House Syrup Pairing</label><input type="text" id="sName" class="form-control" list="syrupOptions" /></div>
-<datalist id="syrupOptions"></datalist>
-</div>
-<button type="submit" id="recipeSubmitBtn" class="btn-submit" style="margin-top:14px;">Save Entry to Archive</button>
-</form>
-</div>
-</div>
+  <div id="cardCropModal" class="modal-backdrop confirm-layer" onclick="closeModalOnBg(event, 'cardCropModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="mood-title">Crop Card Photo (1:1)</h2>
+        <button type="button" class="btn-close" onclick="closeModal('cardCropModal')">✕</button>
+      </div>
+      <p class="confirm-body" style="margin-bottom:12px;">
+        Drag to position and zoom the 1:1 square photo for the downloadable PNG card. Your full uncropped photo stays unchanged on phone views.
+      </p>
+      <div class="crop-stage-wrap" id="cropStageWrap">
+        <canvas id="cropCanvas" width="600" height="600"></canvas>
+      </div>
+      <div class="crop-controls-row">
+        <label for="cropZoomSlider">Zoom</label>
+        <input type="range" id="cropZoomSlider" min="1" max="3" step="0.02" value="1" oninput="updateCropZoom(this.value)" />
+        <button type="button" class="btn-editorial subtle" onclick="resetCardCrop()">Reset</button>
+      </div>
+      <div class="confirm-actions">
+        <button type="button" class="btn-editorial subtle" onclick="closeModal('cardCropModal')">Cancel</button>
+        <button type="button" class="btn-editorial primary" onclick="saveCardCrop()">Save Card Crop</button>
+      </div>
+    </div>
+  </div>
 
-<div id="socialModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'socialModal')">
-<div class="modal-sheet">
-<div class="modal-top">
-<h2 class="mood-title">Import Social Media Inspiration</h2>
-<button type="button" class="btn-close" onclick="closeModal('socialModal')">✕</button>
-</div>
-<form id="socialForm" onsubmit="submitSocialInspiration(event)">
-<div class="form-group"><label>Drink Title *</label><input type="text" id="socName" class="form-control" required placeholder="e.g., Pistachio Cream Matcha" /></div>
-<div class="form-group"><label>Instagram / TikTok URL</label><input type="url" id="socUrl" class="form-control" placeholder="https://www.instagram.com/..." /></div>
-<div class="form-group"><label>Caption / Observed Ingredients</label><textarea id="socNotes" class="form-control" placeholder="Paste recipe notes or syrup ideas from the post..."></textarea></div>
-<button type="submit" class="btn-submit">Add to Drink Index</button>
-</form>
-</div>
-</div>
+  <div id="addModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'addModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 id="recipeModalTitle" class="mood-title">New Compendium Entry</h2>
+        <button type="button" class="btn-close" onclick="closeModal('addModal')">✕</button>
+      </div>
+      <form id="recipeForm" onsubmit="submitRecipe(event)">
+        <div class="form-group"><label>Drink Title *</label><input type="text" id="fName" class="form-control" required /></div>
+        <div class="form-group"><label>Tags</label><div class="tag-row" id="formTagSelector"></div></div>
+        <div class="form-group">
+          <label>Serving Style *</label>
+          <select id="fTemp" class="form-control">
+            <option value="Iced">Iced</option>
+            <option value="Hot">Hot</option>
+            <option value="Hot / Iced">Hot / Iced</option>
+            <option value="Cloud / Foam">Cloud / Foam</option>
+            <option value="Fizzy">Fizzy</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Drink Photo (Optional)</label><input type="file" id="fPhoto" class="form-control" accept="image/*" /></div>
+        <div class="form-group"><label>Matcha Ratio &amp; Temperature</label><input type="text" id="fRatio" class="form-control" /></div>
+        <div class="form-group"><label>Ingredients *</label><textarea id="fIngredients" class="form-control" required></textarea></div>
+        <div class="form-group"><label>Method *</label><textarea id="fSteps" class="form-control" required></textarea></div>
+        <div class="form-group"><label>Social Link (Optional)</label><input type="url" id="fSourceUrl" class="form-control" placeholder="https://..." /></div>
+        <div class="syrup-box">
+          <div class="form-group" style="margin-bottom:0;"><label>House Syrup Pairing</label><input type="text" id="sName" class="form-control" list="syrupOptions" /></div>
+          <datalist id="syrupOptions"></datalist>
+        </div>
+        <button type="submit" id="recipeSubmitBtn" class="btn-submit" style="margin-top:14px;">Save Entry to Archive</button>
+      </form>
+    </div>
+  </div>
 
-<div id="syrupModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'syrupModal')">
-<div class="modal-sheet">
-<div class="modal-top">
-<h2 id="syrupModalTitle" class="mood-title">New Syrup Reduction</h2>
-<button type="button" class="btn-close" onclick="closeModal('syrupModal')">✕</button>
-</div>
-<form id="syrupForm" onsubmit="submitSyrup(event)">
-<div class="form-group"><label>Syrup Name *</label><input type="text" id="syName" class="form-control" required /></div>
-<div class="form-group"><label>Ratio / Yield Note</label><input type="text" id="syRatio" class="form-control" placeholder="1:1 sugar-to-water • Keeps 3 weeks" /></div>
-<div class="form-group"><label>Ingredients *</label><textarea id="syIngredients" class="form-control" required></textarea></div>
-<div class="form-group"><label>Method *</label><textarea id="sySteps" class="form-control" required></textarea></div>
-<button type="submit" id="syrupSubmitBtn" class="btn-submit">Save Syrup</button>
-</form>
-</div>
-</div>
+  <div id="socialModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'socialModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="mood-title">Import Social Media Inspiration</h2>
+        <button type="button" class="btn-close" onclick="closeModal('socialModal')">✕</button>
+      </div>
+      <form id="socialForm" onsubmit="submitSocialInspiration(event)">
+        <div class="form-group"><label>Drink Title *</label><input type="text" id="socName" class="form-control" required placeholder="e.g., Pistachio Cream Matcha" /></div>
+        <div class="form-group"><label>Instagram / TikTok URL</label><input type="url" id="socUrl" class="form-control" placeholder="https://www.instagram.com/..." /></div>
+        <div class="form-group"><label>Caption / Observed Ingredients</label><textarea id="socNotes" class="form-control" placeholder="Paste recipe notes or syrup ideas from the post..."></textarea></div>
+        <button type="submit" class="btn-submit">Add to Drink Index</button>
+      </form>
+    </div>
+  </div>
 
-<div id="powderModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'powderModal')">
-<div class="modal-sheet">
-<div class="modal-top">
-<h2 id="powderModalTitle" class="mood-title">Add Matcha to Rankings</h2>
-<button type="button" class="btn-close" onclick="closeModal('powderModal')">✕</button>
-</div>
-<form id="powderForm" onsubmit="submitPowder(event)">
-<div class="form-group"><label>Matcha / Cultivar Name *</label><input type="text" id="pwName" class="form-control" required /></div>
-<div class="form-group"><label>Brand / Origin</label><input type="text" id="pwBrand" class="form-control" placeholder="e.g., Uji / Kyoto" /></div>
-<div class="form-group"><label>Score</label><input type="text" id="pwScore" class="form-control" placeholder="9.4 / 10" /></div>
-<div class="form-group"><label>Best For</label><input type="text" id="pwBestFor" class="form-control" placeholder="Iced Lattes, Cold Foam" /></div>
-<div class="form-group"><label>Tasting Notes *</label><textarea id="pwNote" class="form-control" required></textarea></div>
-<button type="submit" id="powderSubmitBtn" class="btn-submit">Save Ranking</button>
-</form>
-</div>
-</div>
+  <div id="syrupModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'syrupModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 id="syrupModalTitle" class="mood-title">New Syrup Reduction</h2>
+        <button type="button" class="btn-close" onclick="closeModal('syrupModal')">✕</button>
+      </div>
+      <form id="syrupForm" onsubmit="submitSyrup(event)">
+        <div class="form-group"><label>Syrup Name *</label><input type="text" id="syName" class="form-control" required /></div>
+        <div class="form-group"><label>Ratio / Yield Note</label><input type="text" id="syRatio" class="form-control" placeholder="1:1 sugar-to-water • Keeps 3 weeks" /></div>
+        <div class="form-group"><label>Ingredients *</label><textarea id="syIngredients" class="form-control" required></textarea></div>
+        <div class="form-group"><label>Method *</label><textarea id="sySteps" class="form-control" required></textarea></div>
+        <button type="submit" id="syrupSubmitBtn" class="btn-submit">Save Syrup</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="powderModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'powderModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 id="powderModalTitle" class="mood-title">Add Matcha to Rankings</h2>
+        <button type="button" class="btn-close" onclick="closeModal('powderModal')">✕</button>
+      </div>
+      <form id="powderForm" onsubmit="submitPowder(event)">
+        <div class="form-group"><label>Matcha / Cultivar Name *</label><input type="text" id="pwName" class="form-control" required /></div>
+        <div class="form-group"><label>Brand / Origin</label><input type="text" id="pwBrand" class="form-control" placeholder="e.g., Uji / Kyoto" /></div>
+        <div class="form-group"><label>Score</label><input type="text" id="pwScore" class="form-control" placeholder="9.4 / 10" /></div>
+        <div class="form-group"><label>Best For</label><input type="text" id="pwBestFor" class="form-control" placeholder="Iced Lattes, Cold Foam" /></div>
+        <div class="form-group"><label>Tasting Notes *</label><textarea id="pwNote" class="form-control" required></textarea></div>
+        <button type="submit" id="powderSubmitBtn" class="btn-submit">Save Ranking</button>
+      </form>
+    </div>
+  </div>
 
   <div id="confirmDeleteModal" class="modal-backdrop confirm-layer" onclick="closeModalOnBg(event, 'confirmDeleteModal')">
     <div class="modal-sheet confirm-sheet">
@@ -686,81 +817,79 @@ Rohit</p>
     </div>
   </div>
 
-<script>
-const API_URL = "https://script.google.com/macros/s/AKfycbxTTsJ3YtaEyAyQIcvI_imObzfQGkjtt3Hczfzuxbisvu-dbsNMoD85G11hdk42MNd8/exec";
-const PHOTO_STORAGE_KEY = "sindu_matcha_photos_v1";
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxTTsJ3YtaEyAyQIcvI_imObzfQGkjtt3Hczfzuxbisvu-dbsNMoD85G11hdk42MNd8/exec";
+    const PHOTO_STORAGE_KEY = "sindu_matcha_photos_v1";
+    const CARD_CROP_STORAGE_KEY = "sindu_matcha_card_crops_v1";
     const DISMISSED_STARTERS_KEY = "sindu_dismissed_starters_v1";
 
-const TAG_GROUPS = {
-seasons: ["Spring", "Summer", "Fall", "Winter"],
-temp: ["Iced", "Hot", "Hot / Iced", "Cloud / Foam", "Fizzy"],
-flavor: ["Sweet", "Savory", "Spicy", "Umami", "Tangy", "Fruity", "Nutty", "Herbal"]
-};
+    const TAG_GROUPS = {
+      seasons: ["Spring", "Summer", "Fall", "Winter"],
+      temp: ["Iced", "Hot", "Hot / Iced", "Cloud / Foam", "Fizzy"],
+      flavor: ["Sweet", "Savory", "Spicy", "Umami", "Tangy", "Fruity", "Nutty", "Herbal"]
+    };
 
-const STARTER_RECIPES = [
-{ name: "Spiced Maple Pecan Matcha Cloud", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", syrup_name: "Maple Pecan Syrup", photo_url: "" },
-{ name: "Cookie Butter Matcha Latte", tags: "Fall, Winter, Hot / Iced, Sweet, Nutty", temp: "Hot / Iced", matcha_ratio: "3.5g matcha + 35ml water", ingredients: "• 3.5g matcha\n• 1 tbsp cookie butter\n• 140ml milk\n• Ice (if serving iced)", steps: "1. Swirl cookie butter into cup.\n2. Add milk (steamed for hot, chilled over ice for iced).\n3. Top with whisked matcha.", syrup_name: "Speculoos Reduction", photo_url: "" },
-{ name: "Lavender Honey Matcha", tags: "Spring, Iced, Herbal, Sweet", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 3g matcha\n• 15ml lavender honey syrup\n• 140ml milk", steps: "1. Whisk matcha.\n2. Stir syrup into milk.\n3. Combine over ice.", syrup_name: "Lavender Honey Syrup", photo_url: "" },
-{ name: "Strawberry Cloud Matcha", tags: "Spring, Summer, Iced, Cloud / Foam, Fruity", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• Strawberry purée\n• 120ml milk\n• 3g matcha", steps: "1. Spoon purée at base.\n2. Add ice and milk.\n3. Float matcha.", syrup_name: "Strawberry Compote", photo_url: "" },
-{ name: "Black Sesame Latte", tags: "Fall, Winter, Hot / Iced, Nutty, Umami", temp: "Hot / Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml milk\n• Ice (if serving iced)", steps: "1. Whisk sesame with milk.\n2. Fold in whisked matcha.", syrup_name: "Ginger-Cardamom-Cinnamon Syrup", photo_url: "" },
-{ name: "Yuzu Matcha Fizz", tags: "Summer, Fizzy, Tangy, Fruity", temp: "Fizzy", matcha_ratio: "2.5g matcha + 30ml water", ingredients: "• 15ml yuzu juice\n• Sparkling water\n• 2.5g matcha", steps: "1. Add yuzu and ice.\n2. Top with sparkling water.\n3. Float matcha.", syrup_name: "Blackberry Reduction", photo_url: "" }
-];
+    const STARTER_RECIPES = [
+      { name: "Spiced Maple Pecan Matcha Cloud", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", syrup_name: "Maple Pecan Syrup", photo_url: "", card_crop: null },
+      { name: "Cookie Butter Matcha Latte", tags: "Fall, Winter, Hot / Iced, Sweet, Nutty", temp: "Hot / Iced", matcha_ratio: "3.5g matcha + 35ml water", ingredients: "• 3.5g matcha\n• 1 tbsp cookie butter\n• 140ml milk\n• Ice (if serving iced)", steps: "1. Swirl cookie butter into cup.\n2. Add milk (steamed for hot, chilled over ice for iced).\n3. Top with whisked matcha.", syrup_name: "Speculoos Reduction", photo_url: "", card_crop: null },
+      { name: "Lavender Honey Matcha", tags: "Spring, Iced, Herbal, Sweet", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 3g matcha\n• 15ml lavender honey syrup\n• 140ml milk", steps: "1. Whisk matcha.\n2. Stir syrup into milk.\n3. Combine over ice.", syrup_name: "Lavender Honey Syrup", photo_url: "", card_crop: null },
+      { name: "Strawberry Cloud Matcha", tags: "Spring, Summer, Iced, Cloud / Foam, Fruity", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• Strawberry purée\n• 120ml milk\n• 3g matcha", steps: "1. Spoon purée at base.\n2. Add ice and milk.\n3. Float matcha.", syrup_name: "Strawberry Compote", photo_url: "", card_crop: null },
+      { name: "Black Sesame Latte", tags: "Fall, Winter, Hot / Iced, Nutty, Umami", temp: "Hot / Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml milk\n• Ice (if serving iced)", steps: "1. Whisk sesame with milk.\n2. Fold in whisked matcha.", syrup_name: "Ginger-Cardamom-Cinnamon Syrup", photo_url: "", card_crop: null },
+      { name: "Yuzu Matcha Fizz", tags: "Summer, Fizzy, Tangy, Fruity", temp: "Fizzy", matcha_ratio: "2.5g matcha + 30ml water", ingredients: "• 15ml yuzu juice\n• Sparkling water\n• 2.5g matcha", steps: "1. Add yuzu and ice.\n2. Top with sparkling water.\n3. Float matcha.", syrup_name: "Blackberry Reduction", photo_url: "", card_crop: null }
+    ];
 
-const STARTER_SYRUPS = [
-{
-name: "Ginger-Cardamom-Cinnamon Syrup",
-ratio: "1:1 sugar-to-water warm spice reduction",
-yield_note: "Keeps ~3 weeks refrigerated",
-ingredients: "• 1 cup water\n• 1 cup demerara or granulated sugar\n• 6–8 slices fresh ginger\n• 5 green cardamom pods, lightly crushed\n• 1 cinnamon stick",
-steps: "1. Simmer water, ginger, cardamom, and cinnamon for 10 min.\n2. Dissolve sugar over low heat.\n3. Steep off heat 15 min, strain, and bottle."
-},
-{
-name: "Blackberry Reduction",
-ratio: "2 parts berries : 1 part sugar : 1 part water",
-yield_note: "Great swirled into cold foam or fizzy bases",
-ingredients: "• 2 cups fresh or frozen blackberries\n• 1 cup sugar\n• 1 cup water\n• Squeeze of lemon juice",
-steps: "1. Simmer blackberries, sugar, and water until jammy (12–15 min).\n2. Mash gently and fine-strain.\n3. Finish with lemon and chill."
-},
-{
-name: "Maple Pecan Syrup",
-ratio: "2:1 toasted nut infusion",
-yield_note: "Pairs with cold foam clouds",
-ingredients: "• 3/4 cup pure maple syrup\n• 1/4 cup water\n• 1/2 cup toasted pecans\n• Pinch of flaky salt",
-steps: "1. Toast pecans dry until fragrant.\n2. Warm with maple and water for 5 min.\n3. Cool and strain."
-},
-{
-name: "Lavender Honey Syrup",
-ratio: "1:1 floral honey base",
-yield_note: "Keep steep under 5 min to avoid soapiness",
-ingredients: "• 1/2 cup wildflower honey\n• 1/2 cup water\n• 1.5 tsp culinary lavender buds",
-steps: "1. Warm water and lavender off boil for 4 min.\n2. Strain and whisk in honey until smooth."
-},
-{
-name: "Strawberry Compote",
-ratio: "Spoonable fruit reduction",
-yield_note: "Layer at bottom of iced glasses",
-ingredients: "• 1.5 cups diced strawberries\n• 1/3 cup sugar\n• 1 tbsp lemon juice",
-steps: "1. Simmer until berries break down and thicken.\n2. Cool completely before layering."
-},
-{
-name: "Speculoos Reduction",
-ratio: "Melted cookie-butter glaze",
-yield_note: "Thin with warm milk before pouring",
-ingredients: "• 1/2 cup cookie butter\n• 3 tbsp brown sugar\n• 1/3 cup water or oat milk",
-steps: "1. Whisk over low heat until glossy and pourable.\n2. Store in a squeeze bottle."
-}
-];
+    const STARTER_SYRUPS = [
+      {
+        name: "Ginger-Cardamom-Cinnamon Syrup",
+        ratio: "1:1 sugar-to-water warm spice reduction",
+        yield_note: "Keeps ~3 weeks refrigerated",
+        ingredients: "• 1 cup water\n• 1 cup demerara or granulated sugar\n• 6–8 slices fresh ginger\n• 5 green cardamom pods, lightly crushed\n• 1 cinnamon stick",
+        steps: "1. Simmer water, ginger, cardamom, and cinnamon for 10 min.\n2. Dissolve sugar over low heat.\n3. Steep off heat 15 min, strain, and bottle."
+      },
+      {
+        name: "Blackberry Reduction",
+        ratio: "2 parts berries : 1 part sugar : 1 part water",
+        yield_note: "Great swirled into cold foam or fizzy bases",
+        ingredients: "• 2 cups fresh or frozen blackberries\n• 1 cup sugar\n• 1 cup water\n• Squeeze of lemon juice",
+        steps: "1. Simmer blackberries, sugar, and water until jammy (12–15 min).\n2. Mash gently and fine-strain.\n3. Finish with lemon and chill."
+      },
+      {
+        name: "Maple Pecan Syrup",
+        ratio: "2:1 toasted nut infusion",
+        yield_note: "Pairs with cold foam clouds",
+        ingredients: "• 3/4 cup pure maple syrup\n• 1/4 cup water\n• 1/2 cup toasted pecans\n• Pinch of flaky salt",
+        steps: "1. Toast pecans dry until fragrant.\n2. Warm with maple and water for 5 min.\n3. Cool and strain."
+      },
+      {
+        name: "Lavender Honey Syrup",
+        ratio: "1:1 floral honey base",
+        yield_note: "Keep steep under 5 min to avoid soapiness",
+        ingredients: "• 1/2 cup wildflower honey\n• 1/2 cup water\n• 1.5 tsp culinary lavender buds",
+        steps: "1. Warm water and lavender off boil for 4 min.\n2. Strain and whisk in honey until smooth."
+      },
+      {
+        name: "Strawberry Compote",
+        ratio: "Spoonable fruit reduction",
+        yield_note: "Layer at bottom of iced glasses",
+        ingredients: "• 1.5 cups diced strawberries\n• 1/3 cup sugar\n• 1 tbsp lemon juice",
+        steps: "1. Simmer until berries break down and thicken.\n2. Cool completely before layering."
+      },
+      {
+        name: "Speculoos Reduction",
+        ratio: "Melted cookie-butter glaze",
+        yield_note: "Thin with warm milk before pouring",
+        ingredients: "• 1/2 cup cookie butter\n• 3 tbsp brown sugar\n• 1/3 cup water or oat milk",
+        steps: "1. Whisk over low heat until glossy and pourable.\n2. Store in a squeeze bottle."
+      }
+    ];
 
-const STARTER_POWDERS = [
-{ name: "Uji Ceremonial Lot", brand: "Kyoto Reserve", score: "9.6 / 10", best_for: "Usucha & Iced Lattes", note: "Sweet umami finish, vivid jade color, minimal astringency." },
-{ name: "First-Harvest Samidori", brand: "House Tin", score: "9.2 / 10", best_for: "Cold Foam Clouds", note: "Creamy pistachio aroma that holds up against sweet reductions." },
-{ name: "Daily Whisk Tin", brand: "House Rotation", score: "8.8 / 10", best_for: "Spiced & Citrus Lattes", note: "Balanced in oat milk and sparkling yuzu without getting lost." },
-{ name: "Roasted Houjicha Blend", brand: "Evening Pantry", score: "8.5 / 10", best_for: "Hot Evening Cups", note: "Toasted cacao and warm wood notes; low caffeine." }
-];
+    const STARTER_POWDERS = [
+      { name: "Uji Ceremonial Lot", brand: "Kyoto Reserve", score: "9.6 / 10", best_for: "Usucha & Iced Lattes", note: "Sweet umami finish, vivid jade color, minimal astringency." },
+      { name: "First-Harvest Samidori", brand: "House Tin", score: "9.2 / 10", best_for: "Cold Foam Clouds", note: "Creamy pistachio aroma that holds up against sweet reductions." },
+      { name: "Daily Whisk Tin", brand: "House Rotation", score: "8.8 / 10", best_for: "Spiced & Citrus Lattes", note: "Balanced in oat milk and sparkling yuzu without getting lost." },
+      { name: "Roasted Houjicha Blend", brand: "Evening Pantry", score: "8.5 / 10", best_for: "Hot Evening Cups", note: "Toasted cacao and warm wood notes; low caffeine." }
+    ];
 
-    let allRecipes = [...STARTER_RECIPES];
-    let allSyrups = [...STARTER_SYRUPS];
-    let allPowders = [...STARTER_POWDERS];
     function loadDismissedStarters() {
       try {
         const parsed = JSON.parse(localStorage.getItem(DISMISSED_STARTERS_KEY) || '{}') || {};
@@ -792,522 +921,760 @@ const STARTER_POWDERS = [
     let allRecipes = STARTER_RECIPES.filter(r => !dismissedStarters.recipe.has(r.name.toLowerCase()));
     let allSyrups = STARTER_SYRUPS.filter(s => !dismissedStarters.syrup.has(s.name.toLowerCase()));
     let allPowders = STARTER_POWDERS.filter(p => !dismissedStarters.powder.has(p.name.toLowerCase()));
-let activeTags = new Set();
-let formSelectedTags = new Set();
-let activeDetailRecipe = null;
+    let activeTags = new Set();
+    let formSelectedTags = new Set();
+    let activeDetailRecipe = null;
     let pendingDeleteAction = null;
 
-let editingRecipeTarget = null;
-let editingSyrupIndex = null;
-let editingPowderIndex = null;
+    let editingRecipeTarget = null;
+    let editingSyrupIndex = null;
+    let editingPowderIndex = null;
 
-const watercolorCache = new Map();
-let uploadedPhotos = loadStoredPhotos();
+    const watercolorCache = new Map();
+    let uploadedPhotos = loadStoredPhotos();
+    let storedCardCrops = loadStoredCardCrops();
 
-function str(v) {
-return v == null ? '' : String(v);
-}
+    let cropState = {
+      img: null,
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0
+    };
 
-function normalizeRecipe(raw) {
-      if (!raw || typeof raw !== 'object') return { name: str(raw), tags: '', temp: '', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '' };
+    function str(v) {
+      return v == null ? '' : String(v);
+    }
+
+    function normalizeImageUrl(rawUrl) {
+      const u = str(rawUrl).trim();
+      if (!u) return '';
+      if (u.startsWith('data:')) return u;
+      const driveMatch =
+        u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+        u.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/) ||
+        u.match(/drive\.google\.com\/uc\?[^#]*[?&]id=([a-zA-Z0-9_-]+)/) ||
+        u.match(/docs\.google\.com\/uc\?[^#]*[?&]id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}=w1400`;
+      }
+      return u;
+    }
+
+    function handleSwatchImgError(imgEl, recipeIdx) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+      imgEl.dataset.fallbackApplied = '1';
+      const r = (window._currentFiltered || allRecipes)[recipeIdx];
+      if (r) imgEl.src = getDrinkWatercolorDataUrl(r);
+    }
+
+    function handleDetailImgError(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+      imgEl.dataset.fallbackApplied = '1';
+      if (activeDetailRecipe) imgEl.src = getDrinkWatercolorDataUrl(activeDetailRecipe);
+    }
+
+    function handleLightboxImgError(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+      imgEl.dataset.fallbackApplied = '1';
+      if (activeDetailRecipe) imgEl.src = getDrinkWatercolorDataUrl(activeDetailRecipe);
+    }
+
+    function openFullScreenPhoto() {
+      const r = activeDetailRecipe;
+      if (!r) return;
+      const src = getRecipePhoto(r) || getDrinkWatercolorDataUrl(r);
+      const img = document.getElementById('lightboxImg');
+      img.dataset.fallbackApplied = '0';
+      img.src = src;
+      img.alt = str(r.name) || 'Drink photo';
+      document.getElementById('lightboxCaption').textContent = str(r.name) || '';
+      document.getElementById('photoLightboxModal').classList.add('open');
+    }
+
+    function closeFullScreenPhoto() {
+      document.getElementById('photoLightboxModal').classList.remove('open');
+    }
+
+    function closeLightboxOnBg(e) {
+      if (e.target.id === 'photoLightboxModal') closeFullScreenPhoto();
+    }
+
+    function parseCropObject(raw) {
+      if (!raw) return null;
+      let obj = raw;
+      if (typeof raw === 'string') {
+        try { obj = JSON.parse(raw); } catch (_) { return null; }
+      }
+      if (!obj || typeof obj !== 'object') return null;
+      const zoom = Number(obj.zoom);
+      const panX = Number(obj.panX);
+      const panY = Number(obj.panY);
+      if (!Number.isFinite(zoom) && !Number.isFinite(panX) && !Number.isFinite(panY)) return null;
+      return {
+        zoom: Number.isFinite(zoom) ? Math.min(3, Math.max(1, zoom)) : 1,
+        panX: Number.isFinite(panX) ? Math.min(1, Math.max(-1, panX)) : 0,
+        panY: Number.isFinite(panY) ? Math.min(1, Math.max(-1, panY)) : 0
+      };
+    }
+
+    function normalizeRecipe(raw) {
       if (!raw || typeof raw !== 'object') {
-        return { name: str(raw), tags: '', temp: 'Iced', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '' };
+        return { name: str(raw), tags: '', temp: 'Iced', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '', card_crop: null };
       }
       const rawTemp = str(raw.temp).trim();
       const cleanTemp = (!rawTemp || /^\d+$/.test(rawTemp)) ? 'Iced' : rawTemp;
-return {
-...raw,
-id: str(raw.id),
-name: str(raw.name || raw.title),
-tags: str(raw.tags),
-        temp: str(raw.temp),
+      return {
+        ...raw,
+        id: str(raw.id),
+        name: str(raw.name || raw.title),
+        tags: str(raw.tags),
         temp: cleanTemp,
-matcha_ratio: str(raw.matcha_ratio),
-ingredients: str(raw.ingredients),
-steps: str(raw.steps),
-syrup_name: str(raw.syrup_name),
-source_url: str(raw.source_url),
-photo_url: str(raw.photo_url)
-};
-}
+        matcha_ratio: str(raw.matcha_ratio),
+        ingredients: str(raw.ingredients),
+        steps: str(raw.steps),
+        syrup_name: str(raw.syrup_name),
+        source_url: str(raw.source_url),
+        photo_url: normalizeImageUrl(raw.photo_url),
+        card_crop: parseCropObject(raw.card_crop)
+      };
+    }
 
-function normalizeSyrup(raw) {
-if (!raw || typeof raw !== 'object') return { name: str(raw), ratio: '', yield_note: '', ingredients: '', steps: '' };
-return {
-...raw,
-id: str(raw.id),
-name: getSyrupTitle(raw),
-ratio: str(raw.ratio),
-yield_note: str(raw.yield_note),
-ingredients: str(raw.ingredients),
-steps: str(raw.steps)
-};
-}
+    function normalizeSyrup(raw) {
+      if (!raw || typeof raw !== 'object') return { name: str(raw), ratio: '', yield_note: '', ingredients: '', steps: '' };
+      return {
+        ...raw,
+        id: str(raw.id),
+        name: getSyrupTitle(raw),
+        ratio: str(raw.ratio),
+        yield_note: str(raw.yield_note),
+        ingredients: str(raw.ingredients),
+        steps: str(raw.steps)
+      };
+    }
 
-function normalizePowder(raw) {
-if (!raw || typeof raw !== 'object') return { name: str(raw), brand: '', score: '', best_for: '', note: '' };
-return {
-...raw,
-id: str(raw.id),
-name: str(raw.name),
-brand: str(raw.brand),
-score: str(raw.score),
-best_for: str(raw.best_for),
-note: str(raw.note)
-};
-}
+    function normalizePowder(raw) {
+      if (!raw || typeof raw !== 'object') return { name: str(raw), brand: '', score: '', best_for: '', note: '' };
+      return {
+        ...raw,
+        id: str(raw.id),
+        name: str(raw.name),
+        brand: str(raw.brand),
+        score: str(raw.score),
+        best_for: str(raw.best_for),
+        note: str(raw.note)
+      };
+    }
 
-function loadStoredPhotos() {
-try {
-return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || '{}') || {};
-} catch (_) {
-return {};
-}
-}
+    function loadStoredPhotos() {
+      try {
+        return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || '{}') || {};
+      } catch (_) {
+        return {};
+      }
+    }
 
-function saveStoredPhoto(recipe, dataUrl) {
-const key = getRecipeKey(recipe);
-if (dataUrl) uploadedPhotos[key] = dataUrl;
-else delete uploadedPhotos[key];
-try {
-localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(uploadedPhotos));
-} catch (_) {
-showToast('Photo active for session (storage full)');
-}
-}
+    function saveStoredPhoto(recipe, dataUrl) {
+      const key = getRecipeKey(recipe);
+      if (dataUrl) uploadedPhotos[key] = dataUrl;
+      else delete uploadedPhotos[key];
+      try {
+        localStorage.setItem(PHOTO_STORAGE_KEY, JSON.stringify(uploadedPhotos));
+      } catch (_) {
+        showToast('Photo active for session (storage full)');
+      }
+    }
 
-function getRecipeKey(recipe) {
-return `${str(recipe?.name).toLowerCase().trim()}|${str(recipe?.temp).toLowerCase().trim()}`;
-}
+    function loadStoredCardCrops() {
+      try {
+        return JSON.parse(localStorage.getItem(CARD_CROP_STORAGE_KEY) || '{}') || {};
+      } catch (_) {
+        return {};
+      }
+    }
 
-function getRecipePhoto(recipe) {
-return uploadedPhotos[getRecipeKey(recipe)] || str(recipe?.photo_url);
-}
+    function saveStoredCardCrop(recipe, crop) {
+      const key = getRecipeKey(recipe);
+      if (crop) storedCardCrops[key] = crop;
+      else delete storedCardCrops[key];
+      try {
+        localStorage.setItem(CARD_CROP_STORAGE_KEY, JSON.stringify(storedCardCrops));
+      } catch (_) {}
+    }
 
-function getSyrupTitle(s) {
-if (!s) return 'Untitled Syrup';
-if (typeof s === 'string') return s.trim() || 'Untitled Syrup';
-return str(
-s.name || s.syrup_name || s.title || s.syrup || 'Untitled Syrup'
-).trim() || 'Untitled Syrup';
-}
+    function getRecipeKey(recipe) {
+      return `${str(recipe?.name).toLowerCase().trim()}|${str(recipe?.temp).toLowerCase().trim()}`;
+    }
 
-function findMatchingSyrup(syrupName) {
-const target = str(syrupName).toLowerCase().trim();
-if (!target) return null;
-return (
-allSyrups.find(s => getSyrupTitle(s).toLowerCase() === target) ||
-allSyrups.find(s => {
-const title = getSyrupTitle(s).toLowerCase();
-return title.includes(target) || target.includes(title);
-}) ||
-null
-);
-}
+    function getRecipePhoto(recipe) {
+      return uploadedPhotos[getRecipeKey(recipe)] || normalizeImageUrl(recipe?.photo_url);
+    }
 
-function syncSyrupDatalist() {
-const dl = document.getElementById('syrupOptions');
-if (!dl) return;
-dl.innerHTML = allSyrups.map(s => `<option value="${escapeHtml(getSyrupTitle(s))}"></option>`).join('');
-}
+    function getRecipeCardCrop(recipe) {
+      return storedCardCrops[getRecipeKey(recipe)] || parseCropObject(recipe?.card_crop) || { zoom: 1, panX: 0, panY: 0 };
+    }
 
-function escapeHtml(s) {
-return str(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
+    function getSyrupTitle(s) {
+      if (!s) return 'Untitled Syrup';
+      if (typeof s === 'string') return s.trim() || 'Untitled Syrup';
+      return str(
+        s.name || s.syrup_name || s.title || s.syrup || 'Untitled Syrup'
+      ).trim() || 'Untitled Syrup';
+    }
 
-function hashSeed(textIn) {
-let h = 2166136261 >>> 0;
-const text = str(textIn || 'matcha');
-for (let i = 0; i < text.length; i++) {
-h ^= text.charCodeAt(i);
-h = Math.imul(h, 16777619);
-}
-return h >>> 0;
-}
+    function findMatchingSyrup(syrupName) {
+      const target = str(syrupName).toLowerCase().trim();
+      if (!target) return null;
+      return (
+        allSyrups.find(s => getSyrupTitle(s).toLowerCase() === target) ||
+        allSyrups.find(s => {
+          const title = getSyrupTitle(s).toLowerCase();
+          return title.includes(target) || target.includes(title);
+        }) ||
+        null
+      );
+    }
 
-function mulberry32(seed) {
-let a = seed >>> 0;
-return function() {
-a |= 0;
-a = (a + 0x6D2B79F5) | 0;
-let t = Math.imul(a ^ (a >>> 15), 1 | a);
-t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-};
-}
+    function syncSyrupDatalist() {
+      const dl = document.getElementById('syrupOptions');
+      if (!dl) return;
+      dl.innerHTML = allSyrups.map(s => `<option value="${escapeHtml(getSyrupTitle(s))}"></option>`).join('');
+    }
 
-function getWatercolorPalette(recipe) {
-const hay = `${str(recipe.name)} ${str(recipe.tags)} ${str(recipe.syrup_name)}`.toLowerCase();
-if (hay.includes('strawberry') || hay.includes('blackberry') || hay.includes('hibiscus') || hay.includes('rose')) {
-return { top: [247, 138, 178], bottom: [248, 194, 176], rim: [232, 108, 154] };
-}
-if (hay.includes('yuzu') || hay.includes('citrus') || hay.includes('tangy')) {
-return { top: [246, 204, 104], bottom: [244, 162, 128], rim: [224, 174, 72] };
-}
-if (hay.includes('maple') || hay.includes('pecan') || hay.includes('cookie') || hay.includes('sesame') || hay.includes('nutty') || hay.includes('ginger')) {
-return { top: [216, 166, 134], bottom: [238, 204, 172], rim: [176, 122, 92] };
-}
-if (hay.includes('lavender') || hay.includes('herbal')) {
-return { top: [194, 164, 224], bottom: [236, 194, 212], rim: [158, 126, 196] };
-}
-return { top: [154, 196, 138], bottom: [218, 228, 176], rim: [108, 158, 96] };
-}
+    function escapeHtml(s) {
+      return str(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
 
-function rgba(rgb, a) {
-return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`;
-}
+    function hashSeed(textIn) {
+      let h = 2166136261 >>> 0;
+      const text = str(textIn || 'matcha');
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
 
-function traceScallopedBlotch(ctx, cx, cy, rx, ry, rng, points = 42, wobble = 0.22) {
-const pts = [];
-const phase1 = rng() * Math.PI * 2;
-const phase2 = rng() * Math.PI * 2;
-for (let i = 0; i < points; i++) {
-const t = (i / points) * Math.PI * 2;
-const wave =
-1 +
-Math.sin(t * 3 + phase1) * wobble * 0.55 +
-Math.cos(t * 5 + phase2) * wobble * 0.35 +
-(rng() - 0.5) * wobble * 0.5;
-pts.push({
-x: cx + Math.cos(t) * rx * wave,
-y: cy + Math.sin(t) * ry * wave
-});
-}
-ctx.beginPath();
-for (let i = 0; i < pts.length; i++) {
-const curr = pts[i];
-const next = pts[(i + 1) % pts.length];
-const midX = (curr.x + next.x) / 2;
-const midY = (curr.y + next.y) / 2;
-if (i === 0) {
-const prev = pts[pts.length - 1];
-ctx.moveTo((prev.x + curr.x) / 2, (prev.y + curr.y) / 2);
-}
-ctx.quadraticCurveTo(curr.x, curr.y, midX, midY);
-}
-ctx.closePath();
-}
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
 
-function getDrinkWatercolorDataUrl(recipe) {
-const key = `${str(recipe.name)}|${str(recipe.temp)}|${str(recipe.tags)}|${str(recipe.syrup_name)}`;
-if (watercolorCache.has(key)) return watercolorCache.get(key);
+    function getWatercolorPalette(recipe) {
+      const hay = `${str(recipe.name)} ${str(recipe.tags)} ${str(recipe.syrup_name)}`.toLowerCase();
+      if (hay.includes('strawberry') || hay.includes('blackberry') || hay.includes('hibiscus') || hay.includes('rose')) {
+        return { top: [247, 138, 178], bottom: [248, 194, 176], rim: [232, 108, 154] };
+      }
+      if (hay.includes('yuzu') || hay.includes('citrus') || hay.includes('tangy')) {
+        return { top: [246, 204, 104], bottom: [244, 162, 128], rim: [224, 174, 72] };
+      }
+      if (hay.includes('maple') || hay.includes('pecan') || hay.includes('cookie') || hay.includes('sesame') || hay.includes('nutty') || hay.includes('ginger')) {
+        return { top: [216, 166, 134], bottom: [238, 204, 172], rim: [176, 122, 92] };
+      }
+      if (hay.includes('lavender') || hay.includes('herbal')) {
+        return { top: [194, 164, 224], bottom: [236, 194, 212], rim: [158, 126, 196] };
+      }
+      return { top: [154, 196, 138], bottom: [218, 228, 176], rim: [108, 158, 96] };
+    }
 
-const W = 280, H = 280;
-const canvas = document.createElement('canvas');
-canvas.width = W;
-canvas.height = H;
-const ctx = canvas.getContext('2d');
-const rng = mulberry32(hashSeed(key));
-const pal = getWatercolorPalette(recipe);
+    function rgba(rgb, a) {
+      return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`;
+    }
 
-ctx.fillStyle = '#FFFFFF';
-ctx.fillRect(0, 0, W, H);
+    function traceScallopedBlotch(ctx, cx, cy, rx, ry, rng, points = 42, wobble = 0.22) {
+      const pts = [];
+      const phase1 = rng() * Math.PI * 2;
+      const phase2 = rng() * Math.PI * 2;
+      for (let i = 0; i < points; i++) {
+        const t = (i / points) * Math.PI * 2;
+        const wave =
+          1 +
+          Math.sin(t * 3 + phase1) * wobble * 0.55 +
+          Math.cos(t * 5 + phase2) * wobble * 0.35 +
+          (rng() - 0.5) * wobble * 0.5;
+        pts.push({
+          x: cx + Math.cos(t) * rx * wave,
+          y: cy + Math.sin(t) * ry * wave
+        });
+      }
+      ctx.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        const curr = pts[i];
+        const next = pts[(i + 1) % pts.length];
+        const midX = (curr.x + next.x) / 2;
+        const midY = (curr.y + next.y) / 2;
+        if (i === 0) {
+          const prev = pts[pts.length - 1];
+          ctx.moveTo((prev.x + curr.x) / 2, (prev.y + curr.y) / 2);
+        }
+        ctx.quadraticCurveTo(curr.x, curr.y, midX, midY);
+      }
+      ctx.closePath();
+    }
 
-for (let i = 0; i < 5; i++) {
-const angle = (i / 5) * Math.PI * 2 + rng() * 0.5;
-const cx = W * 0.5 + Math.cos(angle) * (24 + rng() * 14);
-const cy = H * 0.5 + Math.sin(angle) * (24 + rng() * 14);
-const r = 74 + rng() * 24;
-const col = i < 3 ? pal.top : pal.bottom;
-const g = ctx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r);
-g.addColorStop(0, rgba(col, 0.24));
-g.addColorStop(0.68, rgba(col, 0.10));
-g.addColorStop(1, rgba(col, 0));
-ctx.fillStyle = g;
-ctx.beginPath();
-ctx.arc(cx, cy, r, 0, Math.PI * 2);
-ctx.fill();
-}
+    function getDrinkWatercolorDataUrl(recipe) {
+      const key = `${str(recipe.name)}|${str(recipe.temp)}|${str(recipe.tags)}|${str(recipe.syrup_name)}`;
+      if (watercolorCache.has(key)) return watercolorCache.get(key);
 
-const layers = [
-{ dx: -6, dy: -6, rx: 86, ry: 78, col: pal.top, alpha: 0.36, rim: 0.18 },
-{ dx: 11, dy: -14, rx: 74, ry: 68, col: pal.rim, alpha: 0.28, rim: 0.24 },
-{ dx: -10, dy: 15, rx: 80, ry: 74, col: pal.bottom, alpha: 0.40, rim: 0.16 },
-{ dx: 8, dy: 10, rx: 64, ry: 60, col: pal.bottom, alpha: 0.32, rim: 0.12 }
-];
+      const W = 280, H = 280;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const rng = mulberry32(hashSeed(key));
+      const pal = getWatercolorPalette(recipe);
 
-layers.forEach((l) => {
-const cx = W * 0.5 + l.dx + (rng() - 0.5) * 10;
-const cy = H * 0.5 + l.dy + (rng() - 0.5) * 10;
-traceScallopedBlotch(ctx, cx, cy, l.rx, l.ry, rng, 42, 0.24);
-const grad = ctx.createRadialGradient(cx, cy - l.ry * 0.2, 6, cx, cy, Math.max(l.rx, l.ry) * 1.15);
-grad.addColorStop(0, rgba(l.col, l.alpha * 0.65));
-grad.addColorStop(0.75, rgba(l.col, l.alpha));
-grad.addColorStop(1, rgba(l.col, l.alpha * 0.25));
-ctx.fillStyle = grad;
-ctx.fill();
-ctx.strokeStyle = rgba(pal.rim, l.rim);
-ctx.lineWidth = 1.8;
-ctx.stroke();
-});
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
 
-const blooms = [
-{ x: W * 0.48, y: H * 0.62, r: 44, a: 0.62 },
-{ x: W * 0.44, y: H * 0.36, r: 22, a: 0.45 },
-{ x: W * 0.58, y: H * 0.46, r: 18, a: 0.32 }
-];
-blooms.forEach((b) => {
-const bx = b.x + (rng() - 0.5) * 12;
-const by = b.y + (rng() - 0.5) * 10;
-const bg = ctx.createRadialGradient(bx, by, 2, bx, by, b.r);
-bg.addColorStop(0, `rgba(255, 255, 255, ${b.a})`);
-bg.addColorStop(0.7, `rgba(255, 253, 250, ${b.a * 0.45})`);
-bg.addColorStop(1, 'rgba(255, 255, 255, 0)');
-ctx.fillStyle = bg;
-ctx.beginPath();
-ctx.arc(bx, by, b.r, 0, Math.PI * 2);
-ctx.fill();
-});
+      for (let i = 0; i < 5; i++) {
+        const angle = (i / 5) * Math.PI * 2 + rng() * 0.5;
+        const cx = W * 0.5 + Math.cos(angle) * (24 + rng() * 14);
+        const cy = H * 0.5 + Math.sin(angle) * (24 + rng() * 14);
+        const r = 74 + rng() * 24;
+        const col = i < 3 ? pal.top : pal.bottom;
+        const g = ctx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r);
+        g.addColorStop(0, rgba(col, 0.24));
+        g.addColorStop(0.68, rgba(col, 0.10));
+        g.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-const url = canvas.toDataURL('image/png');
-watercolorCache.set(key, url);
-return url;
-}
+      const layers = [
+        { dx: -6, dy: -6, rx: 86, ry: 78, col: pal.top, alpha: 0.36, rim: 0.18 },
+        { dx: 11, dy: -14, rx: 74, ry: 68, col: pal.rim, alpha: 0.28, rim: 0.24 },
+        { dx: -10, dy: 15, rx: 80, ry: 74, col: pal.bottom, alpha: 0.40, rim: 0.16 },
+        { dx: 8, dy: 10, rx: 64, ry: 60, col: pal.bottom, alpha: 0.32, rim: 0.12 }
+      ];
 
-function readFileAsDataUrl(file, maxSide = 1200) {
-return new Promise((resolve, reject) => {
-const reader = new FileReader();
-reader.onload = () => {
-const img = new Image();
-img.onload = () => {
-const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-const canvas = document.createElement('canvas');
-canvas.width = Math.max(1, Math.round(img.width * scale));
-canvas.height = Math.max(1, Math.round(img.height * scale));
-const ctx = canvas.getContext('2d');
-ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-resolve(canvas.toDataURL('image/jpeg', 0.86));
-};
-img.onerror = reject;
-img.src = reader.result;
-};
-reader.onerror = reject;
-reader.readAsDataURL(file);
-});
-}
+      layers.forEach((l) => {
+        const cx = W * 0.5 + l.dx + (rng() - 0.5) * 10;
+        const cy = H * 0.5 + l.dy + (rng() - 0.5) * 10;
+        traceScallopedBlotch(ctx, cx, cy, l.rx, l.ry, rng, 42, 0.24);
+        const grad = ctx.createRadialGradient(cx, cy - l.ry * 0.2, 6, cx, cy, Math.max(l.rx, l.ry) * 1.15);
+        grad.addColorStop(0, rgba(l.col, l.alpha * 0.65));
+        grad.addColorStop(0.75, rgba(l.col, l.alpha));
+        grad.addColorStop(1, rgba(l.col, l.alpha * 0.25));
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = rgba(pal.rim, l.rim);
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      });
 
-function triggerRecipePhotoUpload() {
-if (!activeDetailRecipe) return;
-const input = document.getElementById('recipePhotoInput');
-input.value = '';
-input.click();
-}
+      const blooms = [
+        { x: W * 0.48, y: H * 0.62, r: 44, a: 0.62 },
+        { x: W * 0.44, y: H * 0.36, r: 22, a: 0.45 },
+        { x: W * 0.58, y: H * 0.46, r: 18, a: 0.32 }
+      ];
+      blooms.forEach((b) => {
+        const bx = b.x + (rng() - 0.5) * 12;
+        const by = b.y + (rng() - 0.5) * 10;
+        const bg = ctx.createRadialGradient(bx, by, 2, bx, by, b.r);
+        bg.addColorStop(0, `rgba(255, 255, 255, ${b.a})`);
+        bg.addColorStop(0.7, `rgba(255, 253, 250, ${b.a * 0.45})`);
+        bg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
 
-async function handleRecipePhotoSelected(e) {
-const file = e.target.files?.[0];
-if (!file || !activeDetailRecipe) return;
-try {
-const dataUrl = await readFileAsDataUrl(file);
-activeDetailRecipe.photo_url = dataUrl;
-saveStoredPhoto(activeDetailRecipe, dataUrl);
-renderRecipes();
-renderDetailContent(activeDetailRecipe);
-const body = new URLSearchParams();
-body.append('payload', JSON.stringify({
-type: 'photo',
-name: activeDetailRecipe.name,
-temp: activeDetailRecipe.temp,
-photo_base64: dataUrl
-}));
-fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-showToast('Drink photo uploaded');
-} catch (_) {
-showToast('Could not read photo');
-}
-}
+      const url = canvas.toDataURL('image/png');
+      watercolorCache.set(key, url);
+      return url;
+    }
 
-function removeRecipePhoto() {
-if (!activeDetailRecipe) return;
-activeDetailRecipe.photo_url = '';
-saveStoredPhoto(activeDetailRecipe, '');
-renderRecipes();
-renderDetailContent(activeDetailRecipe);
-showToast('Photo removed');
-}
+    function readFileAsDataUrl(file, maxSide = 1200) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.86));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
-function parseToItems(raw) {
-const text = str(raw).trim();
-if (!text) return [];
-let lines = text.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
-if (lines.length === 1) {
-const single = lines[0];
-if (/(?:^|\s)2[\.\)]\s+/.test(single)) {
-lines = single.split(/(?=(?:^|\s)\d+[\.\)]\s+)/).map(l => l.trim()).filter(Boolean);
-} else if (single.includes('•')) {
-lines = single.split(/\s*•\s*/).filter(Boolean);
-} else if (single.includes(';')) {
-lines = single.split(/\s*;\s*/).filter(Boolean);
-}
-}
-return lines.map(l => l.replace(/^(?:[•\-\*]\s*|\d+[\.\)]\s+)/, '').trim()).filter(Boolean);
-}
+    function triggerRecipePhotoUpload() {
+      if (!activeDetailRecipe) return;
+      const input = document.getElementById('recipePhotoInput');
+      input.value = '';
+      input.click();
+    }
 
-function renderList(raw, tag = 'ul') {
-const items = parseToItems(raw);
-if (!items.length) return '<p class="detail-text">—</p>';
-return `<${tag} class="editorial-list">${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</${tag}>`;
-}
+    async function handleRecipePhotoSelected(e) {
+      const file = e.target.files?.[0];
+      if (!file || !activeDetailRecipe) return;
+      try {
+        const dataUrl = await readFileAsDataUrl(file);
+        activeDetailRecipe.photo_url = dataUrl;
+        saveStoredPhoto(activeDetailRecipe, dataUrl);
+        renderRecipes();
+        renderDetailContent(activeDetailRecipe);
+        const body = new URLSearchParams();
+        body.append('payload', JSON.stringify({
+          type: 'photo',
+          name: activeDetailRecipe.name,
+          temp: activeDetailRecipe.temp,
+          photo_base64: dataUrl
+        }));
+        fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+        showToast('Drink photo uploaded');
+      } catch (_) {
+        showToast('Could not read photo');
+      }
+    }
 
-function openBookToPageOne() { document.getElementById('bookInterior')?.scrollIntoView({ behavior: 'smooth' }); }
-function returnToCover() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-function openCreatorNoteModal() { document.getElementById('creatorNoteModal').classList.add('open'); }
+    function removeRecipePhoto() {
+      if (!activeDetailRecipe) return;
+      activeDetailRecipe.photo_url = '';
+      activeDetailRecipe.card_crop = null;
+      saveStoredPhoto(activeDetailRecipe, '');
+      saveStoredCardCrop(activeDetailRecipe, null);
+      renderRecipes();
+      renderDetailContent(activeDetailRecipe);
+      showToast('Photo removed');
+    }
 
-function switchChapter(id) {
-document.querySelectorAll('.toc-item').forEach(b => b.classList.toggle('active', b.dataset.chapter === id));
-document.querySelectorAll('.chapter-view').forEach(s => s.classList.toggle('active', s.id === `chapter-${id}`));
-if (id === 'syrups') renderSyrups();
-if (id === 'rankings') renderRankings();
-}
+    function loadImageElement(src, useCors = true) {
+      return new Promise((resolve, reject) => {
+        const im = new Image();
+        if (useCors && src && !src.startsWith('data:')) {
+          im.crossOrigin = 'anonymous';
+        }
+        im.onload = () => resolve(im);
+        im.onerror = () => {
+          if (useCors && src && !src.startsWith('data:')) {
+            loadImageElement(src, false).then(resolve).catch(reject);
+          } else {
+            reject(new Error('Image load failed'));
+          }
+        };
+        im.src = src;
+      });
+    }
 
-function initTags() {
-const renderRow = (id, list, set, onToggle) => {
-const el = document.getElementById(id);
-if (!el) return;
-el.innerHTML = '';
-list.forEach(t => {
-const btn = document.createElement('button');
-btn.type = 'button';
-btn.className = 'sticker-pill' + (set.has(t) ? ' active' : '');
-btn.textContent = t;
-btn.onclick = () => onToggle(t);
-el.appendChild(btn);
-});
-};
-const toggleFilter = t => { activeTags.has(t) ? activeTags.delete(t) : activeTags.add(t); initTags(); renderRecipes(); };
-renderRow('seasonTags', TAG_GROUPS.seasons, activeTags, toggleFilter);
-renderRow('tempTags', TAG_GROUPS.temp, activeTags, toggleFilter);
-renderRow('flavorTags', TAG_GROUPS.flavor, activeTags, toggleFilter);
-renderRow('formTagSelector', [...TAG_GROUPS.seasons, ...TAG_GROUPS.temp, ...TAG_GROUPS.flavor], formSelectedTags, t => {
-formSelectedTags.has(t) ? formSelectedTags.delete(t) : formSelectedTags.add(t);
-initTags();
-});
-}
+    function drawCroppedImageInBox(ctx, img, crop, dx, dy, dw, dh) {
+      const c = parseCropObject(crop) || { zoom: 1, panX: 0, panY: 0 };
+      const baseScale = Math.max(dw / img.width, dh / img.height);
+      const drawW = img.width * baseScale * c.zoom;
+      const drawH = img.height * baseScale * c.zoom;
+      const maxOffsetX = Math.max(0, (drawW - dw) / 2);
+      const maxOffsetY = Math.max(0, (drawH - dh) / 2);
+      const x = dx + (dw - drawW) / 2 + c.panX * maxOffsetX;
+      const y = dy + (dh - drawH) / 2 + c.panY * maxOffsetY;
+      ctx.drawImage(img, x, y, drawW, drawH);
+    }
 
-function clearFilters() { activeTags.clear(); document.getElementById('searchInput').value = ''; initTags(); renderRecipes(); }
+    function renderCropStageCanvas() {
+      const canvas = document.getElementById('cropCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#EFE5D6';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (cropState.img) {
+        drawCroppedImageInBox(ctx, cropState.img, cropState, 0, 0, canvas.width, canvas.height);
+      }
+      ctx.strokeStyle = 'rgba(252, 249, 244, 0.7)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+    }
 
-function matchesTempFilter(recipe, filterTag) {
-const f = str(filterTag).toLowerCase().trim();
-const temp = str(recipe?.temp).toLowerCase().trim();
-const tagStr = str(recipe?.tags).toLowerCase();
+    async function openCardCropModal() {
+      const r = activeDetailRecipe;
+      if (!r) return;
+      const photoSrc = getRecipePhoto(r);
+      if (!photoSrc) {
+        showToast('Upload a photo first to crop for cards');
+        return;
+      }
+      try {
+        const img = await loadImageElement(photoSrc);
+        const existing = getRecipeCardCrop(r);
+        cropState = {
+          img,
+          zoom: existing.zoom,
+          panX: existing.panX,
+          panY: existing.panY,
+          dragging: false,
+          lastX: 0,
+          lastY: 0
+        };
+        document.getElementById('cropZoomSlider').value = String(existing.zoom);
+        renderCropStageCanvas();
+        document.getElementById('cardCropModal').classList.add('open');
+      } catch (_) {
+        showToast('Could not load photo for cropping');
+      }
+    }
 
-if (f === 'hot' || f === 'iced') {
-if (temp.includes('hot / iced') || tagStr.includes('hot / iced')) return true;
-return temp.includes(f) || tagStr.includes(f);
-}
-return temp.includes(f) || tagStr.includes(f);
-}
+    function updateCropZoom(val) {
+      cropState.zoom = Math.min(3, Math.max(1, Number(val) || 1));
+      renderCropStageCanvas();
+    }
 
-function renderRecipes() {
-const q = str(document.getElementById('searchInput')?.value).toLowerCase().trim();
-document.getElementById('tocDrinkCount').textContent = allRecipes.length;
-document.getElementById('clearFiltersBtn').style.display = (activeTags.size || q) ? 'inline-block' : 'none';
+    function resetCardCrop() {
+      cropState.zoom = 1;
+      cropState.panX = 0;
+      cropState.panY = 0;
+      document.getElementById('cropZoomSlider').value = '1';
+      renderCropStageCanvas();
+    }
 
-const tempFilters = [...activeTags].filter(t => TAG_GROUPS.temp.includes(t));
-const nonTempFilters = [...activeTags].filter(t => !TAG_GROUPS.temp.includes(t));
+    function saveCardCrop() {
+      const r = activeDetailRecipe;
+      if (!r) return;
+      const nextCrop = {
+        zoom: Number(cropState.zoom.toFixed(3)),
+        panX: Number(cropState.panX.toFixed(3)),
+        panY: Number(cropState.panY.toFixed(3))
+      };
+      r.card_crop = nextCrop;
+      saveStoredCardCrop(r, nextCrop);
+      closeModal('cardCropModal');
+      showToast('Card crop saved');
 
-const filtered = allRecipes.filter(r => {
-const tagStr = str(r.tags).toLowerCase();
-const okOtherTags = nonTempFilters.every(t => tagStr.includes(str(t).toLowerCase()));
-const okTempTags = tempFilters.every(t => matchesTempFilter(r, t));
-const okSearch = !q || `${str(r.name)} ${str(r.tags)} ${str(r.temp)} ${str(r.syrup_name)}`.toLowerCase().includes(q);
-return okOtherTags && okTempTags && okSearch;
-});
-window._currentFiltered = filtered;
-document.getElementById('recipeCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'Entry' : 'Entries'}`;
+      const body = new URLSearchParams();
+      body.append('payload', JSON.stringify({
+        type: 'photo',
+        name: r.name,
+        temp: r.temp,
+        card_crop: nextCrop
+      }));
+      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    }
 
-document.getElementById('recipeGrid').innerHTML = filtered.map((r, idx) => {
-const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
-const swatchSrc = getRecipePhoto(r) || getDrinkWatercolorDataUrl(r);
-return `
-         <article class="card" onclick="openRecipe(${idx})">
-           <div class="card-body">
-             <div class="card-top-row">
-               <span class="card-index">Plate No. ${String(idx + 1).padStart(2, '0')}</span>
-               <span class="temp-badge">${escapeHtml(r.temp || 'Matcha')}</span>
-             </div>
-             <div class="card-title-row">
-               <h3 class="card-title">${escapeHtml(r.name)}</h3>
-               <img class="card-swatch" src="${escapeHtml(swatchSrc)}" alt="" />
-             </div>
-             <div class="card-ratio">${escapeHtml(r.matcha_ratio || 'Ceremonial Grade Matcha')}</div>
-             ${tags.length ? `<div class="card-tags">${tags.map(t => `<span class="mini-sticker">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
-             ${r.syrup_name ? `<div class="syrup-indicator">${escapeHtml(r.syrup_name)}<span>Syrup</span></div>` : ''}
-           </div>
-         </article>
-       `;
-}).join('');
-}
+    (function initCropDragHandlers() {
+      const wrap = document.getElementById('cropStageWrap');
+      if (!wrap) return;
+      wrap.addEventListener('pointerdown', (e) => {
+        if (!cropState.img) return;
+        cropState.dragging = true;
+        cropState.lastX = e.clientX;
+        cropState.lastY = e.clientY;
+        wrap.setPointerCapture(e.pointerId);
+      });
+      wrap.addEventListener('pointermove', (e) => {
+        if (!cropState.dragging) return;
+        const rect = wrap.getBoundingClientRect();
+        const dx = (e.clientX - cropState.lastX) / Math.max(1, rect.width);
+        const dy = (e.clientY - cropState.lastY) / Math.max(1, rect.height);
+        cropState.lastX = e.clientX;
+        cropState.lastY = e.clientY;
+        cropState.panX = Math.min(1, Math.max(-1, cropState.panX + dx * 2));
+        cropState.panY = Math.min(1, Math.max(-1, cropState.panY + dy * 2));
+        renderCropStageCanvas();
+      });
+      const stopDrag = () => { cropState.dragging = false; };
+      wrap.addEventListener('pointerup', stopDrag);
+      wrap.addEventListener('pointercancel', stopDrag);
+    })();
 
-function renderSyrups() {
-syncSyrupDatalist();
-const countEl = document.getElementById('tocSyrupCount');
-const gridEl = document.getElementById('syrupGrid');
-if (countEl) countEl.textContent = allSyrups.length;
-if (!gridEl) return;
+    function parseToItems(raw) {
+      const text = str(raw).trim();
+      if (!text) return [];
+      let lines = text.split(/\r?\n+/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 1) {
+        const single = lines[0];
+        if (/(?:^|\s)2[\.\)]\s+/.test(single)) {
+          lines = single.split(/(?=(?:^|\s)\d+[\.\)]\s+)/).map(l => l.trim()).filter(Boolean);
+        } else if (single.includes('•')) {
+          lines = single.split(/\s*•\s*/).filter(Boolean);
+        } else if (single.includes(';')) {
+          lines = single.split(/\s*;\s*/).filter(Boolean);
+        }
+      }
+      return lines.map(l => l.replace(/^(?:[•\-\*]\s*|\d+[\.\)]\s+)/, '').trim()).filter(Boolean);
+    }
 
-if (!allSyrups.length) {
-gridEl.innerHTML = '<article class="syrup-card"><p class="syrup-meta">No syrups saved yet.</p></article>';
-return;
-}
+    function renderList(raw, tag = 'ul') {
+      const items = parseToItems(raw);
+      if (!items.length) return '<p class="detail-text">—</p>';
+      return `<${tag} class="editorial-list">${items.map(i => `<li>${escapeHtml(i)}</li>`).join('')}</${tag}>`;
+    }
 
-gridEl.innerHTML = allSyrups.map((s, idx) => {
-const item = normalizeSyrup(s);
-const title = getSyrupTitle(item);
-const sn = title.toLowerCase();
-const pairings = allRecipes
-.filter(r => {
-const rn = str(r.syrup_name).toLowerCase().trim();
-return rn && sn && (rn === sn || rn.includes(sn) || sn.includes(rn));
-})
-.map(r => r.name);
-const ratioLine = [item.ratio, item.yield_note].filter(Boolean).join(' • ');
-return `
-         <article class="syrup-card">
-           <div class="syrup-card-top">
-             <div class="card-index">Reduction No. ${String(idx + 1).padStart(2, '0')}</div>
-              <button type="button" class="btn-edit-mini" onclick="openEditSyrupModal(${idx})">Edit</button>
+    function openBookToPageOne() { document.getElementById('bookInterior')?.scrollIntoView({ behavior: 'smooth' }); }
+    function returnToCover() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function openCreatorNoteModal() { document.getElementById('creatorNoteModal').classList.add('open'); }
+
+    function switchChapter(id) {
+      document.querySelectorAll('.toc-item').forEach(b => b.classList.toggle('active', b.dataset.chapter === id));
+      document.querySelectorAll('.chapter-view').forEach(s => s.classList.toggle('active', s.id === `chapter-${id}`));
+      if (id === 'syrups') renderSyrups();
+      if (id === 'rankings') renderRankings();
+    }
+
+    function initTags() {
+      const renderRow = (id, list, set, onToggle) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = '';
+        list.forEach(t => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sticker-pill' + (set.has(t) ? ' active' : '');
+          btn.textContent = t;
+          btn.onclick = () => onToggle(t);
+          el.appendChild(btn);
+        });
+      };
+      const toggleFilter = t => { activeTags.has(t) ? activeTags.delete(t) : activeTags.add(t); initTags(); renderRecipes(); };
+      renderRow('seasonTags', TAG_GROUPS.seasons, activeTags, toggleFilter);
+      renderRow('tempTags', TAG_GROUPS.temp, activeTags, toggleFilter);
+      renderRow('flavorTags', TAG_GROUPS.flavor, activeTags, toggleFilter);
+      renderRow('formTagSelector', [...TAG_GROUPS.seasons, ...TAG_GROUPS.temp, ...TAG_GROUPS.flavor], formSelectedTags, t => {
+        formSelectedTags.has(t) ? formSelectedTags.delete(t) : formSelectedTags.add(t);
+        initTags();
+      });
+    }
+
+    function clearFilters() { activeTags.clear(); document.getElementById('searchInput').value = ''; initTags(); renderRecipes(); }
+
+    function matchesTempFilter(recipe, filterTag) {
+      const f = str(filterTag).toLowerCase().trim();
+      const temp = str(recipe?.temp).toLowerCase().trim();
+      const tagStr = str(recipe?.tags).toLowerCase();
+
+      if (f === 'hot' || f === 'iced') {
+        if (temp.includes('hot / iced') || tagStr.includes('hot / iced')) return true;
+        return temp.includes(f) || tagStr.includes(f);
+      }
+      return temp.includes(f) || tagStr.includes(f);
+    }
+
+    function renderRecipes() {
+      const q = str(document.getElementById('searchInput')?.value).toLowerCase().trim();
+      document.getElementById('tocDrinkCount').textContent = allRecipes.length;
+      document.getElementById('clearFiltersBtn').style.display = (activeTags.size || q) ? 'inline-block' : 'none';
+
+      const tempFilters = [...activeTags].filter(t => TAG_GROUPS.temp.includes(t));
+      const nonTempFilters = [...activeTags].filter(t => !TAG_GROUPS.temp.includes(t));
+
+      const filtered = allRecipes.filter(r => {
+        const tagStr = str(r.tags).toLowerCase();
+        const okOtherTags = nonTempFilters.every(t => tagStr.includes(str(t).toLowerCase()));
+        const okTempTags = tempFilters.every(t => matchesTempFilter(r, t));
+        const okSearch = !q || `${str(r.name)} ${str(r.tags)} ${str(r.temp)} ${str(r.syrup_name)}`.toLowerCase().includes(q);
+        return okOtherTags && okTempTags && okSearch;
+      });
+      window._currentFiltered = filtered;
+      document.getElementById('recipeCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'Entry' : 'Entries'}`;
+
+      document.getElementById('recipeGrid').innerHTML = filtered.map((r, idx) => {
+        const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
+        const swatchSrc = getRecipePhoto(r) || getDrinkWatercolorDataUrl(r);
+        return `
+          <article class="card" onclick="openRecipe(${idx})">
+            <div class="card-body">
+              <div class="card-top-row">
+                <span class="card-index">Plate No. ${String(idx + 1).padStart(2, '0')}</span>
+                <span class="temp-badge">${escapeHtml(r.temp || 'Matcha')}</span>
+              </div>
+              <div class="card-title-row">
+                <h3 class="card-title">${escapeHtml(r.name)}</h3>
+                <img class="card-swatch" src="${escapeHtml(swatchSrc)}" alt="" onerror="handleSwatchImgError(this, ${idx})" />
+              </div>
+              <div class="card-ratio">${escapeHtml(r.matcha_ratio || 'Ceremonial Grade Matcha')}</div>
+              ${tags.length ? `<div class="card-tags">${tags.map(t => `<span class="mini-sticker">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+              ${r.syrup_name ? `<div class="syrup-indicator">${escapeHtml(r.syrup_name)}<span>Syrup</span></div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderSyrups() {
+      syncSyrupDatalist();
+      const countEl = document.getElementById('tocSyrupCount');
+      const gridEl = document.getElementById('syrupGrid');
+      if (countEl) countEl.textContent = allSyrups.length;
+      if (!gridEl) return;
+
+      if (!allSyrups.length) {
+        gridEl.innerHTML = '<article class="syrup-card"><p class="syrup-meta">No syrups saved yet.</p></article>';
+        return;
+      }
+
+      gridEl.innerHTML = allSyrups.map((s, idx) => {
+        const item = normalizeSyrup(s);
+        const title = getSyrupTitle(item);
+        const sn = title.toLowerCase();
+        const pairings = allRecipes
+          .filter(r => {
+            const rn = str(r.syrup_name).toLowerCase().trim();
+            return rn && sn && (rn === sn || rn.includes(sn) || sn.includes(rn));
+          })
+          .map(r => r.name);
+        const ratioLine = [item.ratio, item.yield_note].filter(Boolean).join(' • ');
+        return `
+          <article class="syrup-card">
+            <div class="syrup-card-top">
+              <div class="card-index">Reduction No. ${String(idx + 1).padStart(2, '0')}</div>
               <div class="syrup-card-actions">
                 <button type="button" class="btn-edit-mini" onclick="openEditSyrupModal(${idx})">Edit</button>
                 <button type="button" class="btn-edit-mini danger" onclick="requestDeleteSyrup(${idx})">Delete</button>
               </div>
-           </div>
-           <h3 class="card-title">${escapeHtml(title)}</h3>
-           ${ratioLine ? `<div class="syrup-meta">${escapeHtml(ratioLine)}</div>` : ''}
-           ${item.ingredients ? `<div><div class="tag-group-label">Ingredients</div>${renderList(item.ingredients, 'ul')}</div>` : ''}
-           ${item.steps ? `<div><div class="tag-group-label">Method</div>${renderList(item.steps, 'ol')}</div>` : ''}
-           <div class="syrup-pairings">${pairings.length ? `Pairs with: ${escapeHtml(pairings.join(', '))}` : 'House pantry syrup'}</div>
-         </article>
-       `;
-}).join('');
-}
+            </div>
+            <h3 class="card-title">${escapeHtml(title)}</h3>
+            ${ratioLine ? `<div class="syrup-meta">${escapeHtml(ratioLine)}</div>` : ''}
+            ${item.ingredients ? `<div><div class="tag-group-label">Ingredients</div>${renderList(item.ingredients, 'ul')}</div>` : ''}
+            ${item.steps ? `<div><div class="tag-group-label">Method</div>${renderList(item.steps, 'ol')}</div>` : ''}
+            <div class="syrup-pairings">${pairings.length ? `Pairs with: ${escapeHtml(pairings.join(', '))}` : 'House pantry syrup'}</div>
+          </article>
+        `;
+      }).join('');
+    }
 
-function renderRankings() {
-const countEl = document.getElementById('tocPowderCount');
-const listEl = document.getElementById('powderRankingList');
-if (countEl) countEl.textContent = allPowders.length;
-if (!listEl) return;
+    function renderRankings() {
+      const countEl = document.getElementById('tocPowderCount');
+      const listEl = document.getElementById('powderRankingList');
+      if (countEl) countEl.textContent = allPowders.length;
+      if (!listEl) return;
 
-listEl.innerHTML = allPowders.map((rawP, i) => {
-const p = normalizePowder(rawP);
-return `
-       <article class="rank-card">
-         <div class="rank-top">
-           <span class="card-index">#${i + 1} • ${escapeHtml(p.brand || 'Reserve')}</span>
-           <div class="rank-top-right">
-             <span class="rank-score">${escapeHtml(p.score)}</span>
-             <button type="button" class="btn-edit-mini" ${i === 0 ? 'disabled' : ''} onclick="movePowder(${i}, -1)" aria-label="Move up">↑</button>
-             <button type="button" class="btn-edit-mini" ${i === allPowders.length - 1 ? 'disabled' : ''} onclick="movePowder(${i}, 1)" aria-label="Move down">↓</button>
-             <button type="button" class="btn-edit-mini" onclick="openEditPowderModal(${i})">Edit</button>
+      listEl.innerHTML = allPowders.map((rawP, i) => {
+        const p = normalizePowder(rawP);
+        return `
+        <article class="rank-card">
+          <div class="rank-top">
+            <span class="card-index">#${i + 1} • ${escapeHtml(p.brand || 'Reserve')}</span>
+            <div class="rank-top-right">
+              <span class="rank-score">${escapeHtml(p.score)}</span>
+              <button type="button" class="btn-edit-mini" ${i === 0 ? 'disabled' : ''} onclick="movePowder(${i}, -1)" aria-label="Move up">↑</button>
+              <button type="button" class="btn-edit-mini" ${i === allPowders.length - 1 ? 'disabled' : ''} onclick="movePowder(${i}, 1)" aria-label="Move down">↓</button>
+              <button type="button" class="btn-edit-mini" onclick="openEditPowderModal(${i})">Edit</button>
               <button type="button" class="btn-edit-mini danger" onclick="requestDeletePowder(${i})">Delete</button>
-           </div>
-         </div>
-         <h3 class="rank-title">${escapeHtml(p.name)}</h3>
-         ${p.best_for ? `<div class="card-ratio" style="margin-bottom:0;">Best for: ${escapeHtml(p.best_for)}</div>` : ''}
-         <p class="rank-note">${escapeHtml(p.note)}</p>
-       </article>
-     `;
-}).join('');
-}
+            </div>
+          </div>
+          <h3 class="rank-title">${escapeHtml(p.name)}</h3>
+          ${p.best_for ? `<div class="card-ratio" style="margin-bottom:0;">Best for: ${escapeHtml(p.best_for)}</div>` : ''}
+          <p class="rank-note">${escapeHtml(p.note)}</p>
+        </article>
+      `;
+      }).join('');
+    }
 
     function openDeleteConfirmation({ title, message, onConfirm }) {
       pendingDeleteAction = onConfirm;
@@ -1339,6 +1706,7 @@ return `
           allRecipes = allRecipes.filter(item => str(item.name).toLowerCase().trim() !== targetName);
           markStarterDismissed('recipe', r.name);
           saveStoredPhoto(r, '');
+          saveStoredCardCrop(r, null);
           activeDetailRecipe = null;
           closeModal('detailModal');
           renderRecipes();
@@ -1406,577 +1774,634 @@ return `
       });
     }
 
-function movePowder(idx, delta) {
-const target = idx + delta;
-if (target < 0 || target >= allPowders.length) return;
-const copy = [...allPowders];
-const [moved] = copy.splice(idx, 1);
-copy.splice(target, 0, moved);
-allPowders = copy;
-renderRankings();
-showToast(`Moved ${moved.name} to #${target + 1}`);
+    function movePowder(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= allPowders.length) return;
+      const copy = [...allPowders];
+      const [moved] = copy.splice(idx, 1);
+      copy.splice(target, 0, moved);
+      allPowders = copy;
+      renderRankings();
+      showToast(`Moved ${moved.name} to #${target + 1}`);
 
-const body = new URLSearchParams();
-body.append('payload', JSON.stringify({
-type: 'powder',
-action: 'reorder',
-order: allPowders.map(p => str(p.name))
-}));
-fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-}
+      const body = new URLSearchParams();
+      body.append('payload', JSON.stringify({
+        type: 'powder',
+        action: 'reorder',
+        order: allPowders.map(p => str(p.name))
+      }));
+      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    }
 
-function renderDetailContent(r) {
-document.getElementById('detailTemp').textContent = str(r.temp) || 'Matcha';
-const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean);
-const customPhoto = getRecipePhoto(r);
-const swatchSrc = customPhoto || getDrinkWatercolorDataUrl(r);
-const matchedSyrup = findMatchingSyrup(r.syrup_name);
+    function renderDetailContent(r) {
+      document.getElementById('detailTemp').textContent = str(r.temp) || 'Matcha';
+      const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean);
+      const customPhoto = getRecipePhoto(r);
+      const swatchSrc = customPhoto || getDrinkWatercolorDataUrl(r);
+      const matchedSyrup = findMatchingSyrup(r.syrup_name);
 
-const syrupSectionHtml = r.syrup_name ? `
-       <div class="syrup-box">
-         <div class="card-index">House Syrup Pairing</div>
-         <h4 style="margin:4px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;">${escapeHtml(r.syrup_name)}</h4>
-         ${matchedSyrup ? `
-           <div class="syrup-recipe-block">
-             ${matchedSyrup.ratio ? `<p class="detail-text" style="margin-bottom:8px;"><strong>Ratio:</strong> ${escapeHtml([matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '))}</p>` : ''}
-             <div class="tag-group-label">Syrup Ingredients</div>
-             ${renderList(matchedSyrup.ingredients, 'ul')}
-             <div class="tag-group-label" style="margin-top:8px;">Syrup Method</div>
-             ${renderList(matchedSyrup.steps, 'ol')}
-           </div>
-         ` : ''}
-       </div>
-     ` : '';
+      const syrupSectionHtml = r.syrup_name ? `
+        <div class="syrup-box">
+          <div class="card-index">House Syrup Pairing</div>
+          <h4 style="margin:4px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;">${escapeHtml(r.syrup_name)}</h4>
+          ${matchedSyrup ? `
+            <div class="syrup-recipe-block">
+              ${matchedSyrup.ratio ? `<p class="detail-text" style="margin-bottom:8px;"><strong>Ratio:</strong> ${escapeHtml([matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '))}</p>` : ''}
+              <div class="tag-group-label">Syrup Ingredients</div>
+              ${renderList(matchedSyrup.ingredients, 'ul')}
+              <div class="tag-group-label" style="margin-top:8px;">Syrup Method</div>
+              ${renderList(matchedSyrup.steps, 'ol')}
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
 
-const sourceLinkHtml = r.source_url
-? `<div class="detail-section"><h4>Social Reference</h4><p class="detail-text"><a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--matcha-deep);">${escapeHtml(r.source_url)}</a></p></div>`
-: '';
+      const sourceLinkHtml = r.source_url
+        ? `<div class="detail-section"><h4>Social Reference</h4><p class="detail-text"><a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--matcha-deep);">${escapeHtml(r.source_url)}</a></p></div>`
+        : '';
 
-document.getElementById('detailContent').innerHTML = `
-       <div class="detail-header">
-         <img class="detail-hero" src="${escapeHtml(swatchSrc)}" alt="${escapeHtml(r.name)}" />
-         <div>
-           <h2 class="detail-title">${escapeHtml(r.name)}</h2>
-           <div class="photo-controls" style="margin-top:8px;margin-bottom:0;">
-             ${customPhoto ? '<button type="button" class="btn-editorial" style="padding:5px 9px;font-size:9.5px;" onclick="removeRecipePhoto()">Use Watercolor</button>' : ''}
-           </div>
-         </div>
-       </div>
-       <div style="margin-bottom:14px;">${tags.map(t => `<span class="mini-sticker" style="margin-right:5px;margin-bottom:5px;">${escapeHtml(t)}</span>`).join('')}</div>
-       <div class="detail-section"><h4>Proportion &amp; Temperature</h4><p class="detail-text">${escapeHtml(r.matcha_ratio || '3g ceremonial matcha + 35ml water')}</p></div>
-       <div class="detail-section"><h4>Ingredients</h4>${renderList(r.ingredients, 'ul')}</div>
-       <div class="detail-section"><h4>Preparation Steps</h4>${renderList(r.steps, 'ol')}</div>
-       ${sourceLinkHtml}
-       ${syrupSectionHtml}
-     `;
-}
+      document.getElementById('detailContent').innerHTML = `
+        <div class="detail-header">
+          <img class="detail-hero" src="${escapeHtml(swatchSrc)}" alt="${escapeHtml(r.name)}" role="button" tabindex="0" title="Tap to view full screen" onclick="openFullScreenPhoto()" onerror="handleDetailImgError(this)" />
+          <div>
+            <h2 class="detail-title">${escapeHtml(r.name)}</h2>
+            <div class="photo-controls" style="margin-top:8px;margin-bottom:0;">
+              <button type="button" class="btn-editorial subtle" style="padding:5px 9px;font-size:9.5px;" onclick="openFullScreenPhoto()">Full Screen</button>
+              ${customPhoto ? '<button type="button" class="btn-editorial" style="padding:5px 9px;font-size:9.5px;" onclick="removeRecipePhoto()">Use Watercolor</button>' : ''}
+            </div>
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">${tags.map(t => `<span class="mini-sticker" style="margin-right:5px;margin-bottom:5px;">${escapeHtml(t)}</span>`).join('')}</div>
+        <div class="detail-section"><h4>Proportion &amp; Temperature</h4><p class="detail-text">${escapeHtml(r.matcha_ratio || '3g ceremonial matcha + 35ml water')}</p></div>
+        <div class="detail-section"><h4>Ingredients</h4>${renderList(r.ingredients, 'ul')}</div>
+        <div class="detail-section"><h4>Preparation Steps</h4>${renderList(r.steps, 'ol')}</div>
+        ${sourceLinkHtml}
+        ${syrupSectionHtml}
+      `;
+    }
 
-function openRecipe(idx) {
-const r = (window._currentFiltered || allRecipes)[idx];
-if (!r) return;
-activeDetailRecipe = r;
-renderDetailContent(r);
-document.getElementById('detailModal').classList.add('open');
-}
+    function openRecipe(idx) {
+      const r = (window._currentFiltered || allRecipes)[idx];
+      if (!r) return;
+      activeDetailRecipe = r;
+      renderDetailContent(r);
+      document.getElementById('detailModal').classList.add('open');
+    }
 
-function measureWrappedLines(ctx, text, maxWidth, maxLines = 4) {
-const words = str(text).split(/\s+/).filter(Boolean);
-const lines = [];
-let line = '';
-for (const word of words) {
-const test = line ? `${line} ${word}` : word;
-if (ctx.measureText(test).width > maxWidth && line) {
-lines.push(line);
-line = word;
-if (lines.length >= maxLines) break;
-} else {
-line = test;
-}
-}
-if (line && lines.length < maxLines) lines.push(line);
-return lines;
-}
+    function measureWrappedLines(ctx, text, maxWidth, maxLines = 6) {
+      const words = str(text).split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = '';
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+          if (lines.length >= maxLines) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      return lines;
+    }
 
-function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
-const lines = measureWrappedLines(ctx, text, maxWidth, maxLines);
-lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
-return y + lines.length * lineHeight;
-}
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 6) {
+      const lines = measureWrappedLines(ctx, text, maxWidth, maxLines);
+      lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+      return y + lines.length * lineHeight;
+    }
 
-function drawImageCover(ctx, img, dx, dy, dw, dh) {
-const sRatio = img.width / img.height;
-const dRatio = dw / dh;
-let sx = 0, sy = 0, sw = img.width, sh = img.height;
-if (sRatio > dRatio) {
-sw = img.height * dRatio;
-sx = (img.width - sw) / 2;
-} else {
-sh = img.width / dRatio;
-sy = (img.height - sh) / 2;
-}
-ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
-}
+    function drawImageCover(ctx, img, dx, dy, dw, dh) {
+      const sRatio = img.width / img.height;
+      const dRatio = dw / dh;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (sRatio > dRatio) {
+        sw = img.height * dRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / dRatio;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+    }
 
-async function exportActiveRecipeCard() {
-const r = activeDetailRecipe;
-if (!r) return;
-const btn = document.getElementById('exportCardBtn');
-const prev = btn.textContent;
-btn.disabled = true;
-btn.textContent = 'Rendering...';
-try {
-const W = 1080;
-const matchedSyrup = findMatchingSyrup(r.syrup_name);
-const ingredientItems = parseToItems(r.ingredients);
-const syrupIngredientItems = matchedSyrup ? parseToItems(matchedSyrup.ingredients) : [];
-const syrupStepItems = matchedSyrup ? parseToItems(matchedSyrup.steps) : [];
+    function computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW) {
+      const innerW = boxW - 64;
+      let h = 44 + 46;
+      if (matchedSyrup?.ratio || matchedSyrup?.yield_note) {
+        mctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
+        h += measureWrappedLines(mctx, [matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '), innerW, 2).length * 34 + 6;
+      }
+      if (syrupIngredientItems.length) {
+        h += 28 + 34;
+        mctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+        syrupIngredientItems.forEach(line => {
+          h += measureWrappedLines(mctx, `• ${line}`, innerW, 3).length * 38;
+        });
+      }
+      if (syrupStepItems.length) {
+        h += 28 + 34;
+        mctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+        syrupStepItems.forEach((line, idx) => {
+          h += measureWrappedLines(mctx, `${idx + 1}. ${line}`, innerW, 4).length * 38;
+        });
+      }
+      return h + 32;
+    }
 
-const measureCanvas = document.createElement('canvas');
-measureCanvas.width = W;
-measureCanvas.height = 100;
-const mctx = measureCanvas.getContext('2d');
+    async function exportActiveRecipeCard() {
+      const r = activeDetailRecipe;
+      if (!r) return;
+      const btn = document.getElementById('exportCardBtn');
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Rendering...';
+      try {
+        const W = 1080;
+        const matchedSyrup = findMatchingSyrup(r.syrup_name);
+        const ingredientItems = parseToItems(r.ingredients);
+        const stepItems = parseToItems(r.steps);
+        const syrupIngredientItems = matchedSyrup ? parseToItems(matchedSyrup.ingredients) : [];
+        const syrupStepItems = matchedSyrup ? parseToItems(matchedSyrup.steps) : [];
 
-const customPhoto = getRecipePhoto(r);
-const artUrl = customPhoto || getDrinkWatercolorDataUrl(r);
-const artImg = await new Promise((resolve, reject) => {
-const im = new Image();
-im.crossOrigin = 'anonymous';
-im.onload = () => resolve(im);
-im.onerror = reject;
-im.src = artUrl;
-});
+        const measureCanvas = document.createElement('canvas');
+        measureCanvas.width = W;
+        measureCanvas.height = 100;
+        const mctx = measureCanvas.getContext('2d');
 
-let estY = customPhoto ? 535 : 435;
-mctx.font = customPhoto ? '600 56px "Cormorant Garamond", Georgia, serif' : '600 58px "Cormorant Garamond", Georgia, serif';
-estY += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - 180, 2).length * (customPhoto ? 66 : 68);
-mctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
-estY += 18 + measureWrappedLines(mctx, [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  '), W - 200, 2).length * 38;
-estY += 120;
-mctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
-ingredientItems.slice(0, 7).forEach(line => {
-estY += measureWrappedLines(mctx, `• ${line}`, W - 280, 2).length * 42;
-});
+        let customPhoto = getRecipePhoto(r);
+        const cardCrop = getRecipeCardCrop(r);
+        let artImg = null;
+        if (customPhoto) {
+          try {
+            artImg = await loadImageElement(customPhoto, true);
+          } catch (_) {
+            customPhoto = '';
+            artImg = await loadImageElement(getDrinkWatercolorDataUrl(r), false);
+          }
+        } else {
+          artImg = await loadImageElement(getDrinkWatercolorDataUrl(r), false);
+        }
 
-if (r.syrup_name || matchedSyrup) {
-estY += 96;
-if (matchedSyrup?.ratio) {
-mctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
-estY += measureWrappedLines(mctx, matchedSyrup.ratio, W - 340, 2).length * 36 + 12;
-}
-mctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
-syrupIngredientItems.slice(0, 6).forEach(line => {
-estY += measureWrappedLines(mctx, `• ${line}`, W - 340, 2).length * 38;
-});
-estY += 56;
-syrupStepItems.slice(0, 5).forEach(line => {
-estY += measureWrappedLines(mctx, line, W - 340, 2).length * 38;
-});
-estY += 70;
-}
+        const photoFrameSide = 540;
+        let estY = customPhoto ? (172 + photoFrameSide + 54) : 435;
+        mctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
+        estY += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - 180, 2).length * 66;
+        mctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
+        estY += 18 + measureWrappedLines(mctx, [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  '), W - 200, 2).length * 38;
+        estY += 120;
+        mctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
+        ingredientItems.forEach(line => {
+          estY += measureWrappedLines(mctx, `• ${line}`, W - 280, 3).length * 42;
+        });
 
-const H = Math.max(1350, estY + 120);
-const canvas = document.createElement('canvas');
-canvas.width = W; canvas.height = H;
-const ctx = canvas.getContext('2d');
-ctx.fillStyle = '#F6EFE4'; ctx.fillRect(0, 0, W, H);
-ctx.fillStyle = '#FCF9F4'; ctx.fillRect(54, 54, W - 108, H - 108);
-ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108);
+        estY += 102;
+        mctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
+        stepItems.forEach((line, idx) => {
+          estY += measureWrappedLines(mctx, `${idx + 1}. ${line}`, W - 280, 4).length * 42;
+        });
 
-ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif'; ctx.textAlign = 'center';
-ctx.fillText("SINDU'S MATCHA BOOK  •  RECIPE CARD", W / 2, 134);
+        const boxW = W - 240;
+        let syrupBoxH = 0;
+        if (r.syrup_name || matchedSyrup) {
+          syrupBoxH = computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW);
+          estY += 26 + syrupBoxH;
+        }
 
-let y;
-if (customPhoto) {
-const px = 140, py = 172, pw = W - 280, ph = 290;
-ctx.save();
-ctx.beginPath();
-ctx.rect(px, py, pw, ph);
-ctx.clip();
-drawImageCover(ctx, artImg, px, py, pw, ph);
-ctx.restore();
-ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 2.5;
-ctx.strokeRect(px, py, pw, ph);
-ctx.fillStyle = '#2E1F16'; ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
-y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 535, W - 180, 66, 2);
-} else {
-ctx.save();
-ctx.beginPath();
-ctx.arc(W / 2, 265, 86, 0, Math.PI * 2);
-ctx.clip();
-drawImageCover(ctx, artImg, W / 2 - 86, 179, 172, 172);
-ctx.restore();
-ctx.strokeStyle = '#D9C9B4'; ctx.lineWidth = 2.5;
-ctx.beginPath(); ctx.arc(W / 2, 265, 86, 0, Math.PI * 2); ctx.stroke();
-ctx.fillStyle = '#2E1F16'; ctx.font = '600 58px "Cormorant Garamond", Georgia, serif';
-y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 68, 2);
-}
+        const H = Math.max(1350, estY + 140);
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#F6EFE4'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#FCF9F4'; ctx.fillRect(54, 54, W - 108, H - 108);
+        ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108);
 
-ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
-y = wrapCanvasText(ctx, [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  '), W / 2, y + 18, W - 200, 38, 2);
+        ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText("SINDU'S MATCHA BOOK  •  RECIPE CARD", W / 2, 134);
 
-ctx.strokeStyle = '#D9C9B4'; ctx.beginPath(); ctx.moveTo(140, y + 24); ctx.lineTo(W - 140, y + 24); ctx.stroke();
+        let y;
+        if (customPhoto) {
+          const px = (W - photoFrameSide) / 2, py = 172, pw = photoFrameSide, ph = photoFrameSide;
+          ctx.fillStyle = '#EFE5D6';
+          ctx.fillRect(px, py, pw, ph);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(px + 6, py + 6, pw - 12, ph - 12);
+          ctx.clip();
+          drawCroppedImageInBox(ctx, artImg, cardCrop, px + 6, py + 6, pw - 12, ph - 12);
+          ctx.restore();
+          ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 2.5;
+          ctx.strokeRect(px, py, pw, ph);
+          ctx.fillStyle = '#2E1F16'; ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
+          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, py + ph + 54, W - 180, 66, 2);
+        } else {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(W / 2, 265, 86, 0, Math.PI * 2);
+          ctx.clip();
+          drawImageCover(ctx, artImg, W / 2 - 86, 179, 172, 172);
+          ctx.restore();
+          ctx.strokeStyle = '#D9C9B4'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(W / 2, 265, 86, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#2E1F16'; ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
+          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 66, 2);
+        }
 
-ctx.textAlign = 'left'; ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif';
-ctx.fillText('INGREDIENTS', 140, y + 74);
+        ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
+        y = wrapCanvasText(ctx, [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  '), W / 2, y + 18, W - 200, 38, 2);
 
-ctx.fillStyle = '#4A3528'; ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
-let iy = y + 120;
-ingredientItems.slice(0, 7).forEach(line => {
-iy = wrapCanvasText(ctx, `• ${line}`, 140, iy, W - 280, 42, 2);
-});
+        ctx.strokeStyle = '#D9C9B4'; ctx.beginPath(); ctx.moveTo(140, y + 24); ctx.lineTo(W - 140, y + 24); ctx.stroke();
 
-if (r.syrup_name || matchedSyrup) {
-const boxTop = iy + 26;
-const boxX = 120;
-const boxW = W - 240;
-let sy = boxTop + 44;
+        ctx.textAlign = 'left'; ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif';
+        ctx.fillText('INGREDIENTS', 140, y + 74);
 
-ctx.fillStyle = '#ECE1D1';
-ctx.strokeStyle = '#B89F82';
-ctx.lineWidth = 2;
+        ctx.fillStyle = '#4A3528'; ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
+        let iy = y + 120;
+        ingredientItems.forEach(line => {
+          iy = wrapCanvasText(ctx, `• ${line}`, 140, iy, W - 280, 42, 3);
+        });
 
-const boxBottomEstimate = H - 84;
-ctx.fillRect(boxX, boxTop, boxW, Math.max(180, boxBottomEstimate - boxTop));
-ctx.strokeRect(boxX, boxTop, boxW, Math.max(180, boxBottomEstimate - boxTop));
+        ctx.strokeStyle = '#D9C9B4'; ctx.beginPath(); ctx.moveTo(140, iy + 18); ctx.lineTo(W - 140, iy + 18); ctx.stroke();
+        ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif';
+        ctx.fillText('PREPARATION DIRECTIONS', 140, iy + 62);
 
-ctx.fillStyle = '#9A6434'; ctx.font = '600 16px Inter, sans-serif';
-ctx.fillText('HOUSE SYRUP RECIPE', boxX + 32, sy);
-sy += 42;
+        ctx.fillStyle = '#4A3528'; ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
+        let pyStep = iy + 106;
+        if (stepItems.length) {
+          stepItems.forEach((line, idx) => {
+            pyStep = wrapCanvasText(ctx, `${idx + 1}. ${line}`, 140, pyStep, W - 280, 42, 4);
+          });
+        } else {
+          pyStep = wrapCanvasText(ctx, '—', 140, pyStep, W - 280, 42, 1);
+        }
 
-ctx.fillStyle = '#2E1F16'; ctx.font = '600 38px "Cormorant Garamond", Georgia, serif';
-sy = wrapCanvasText(ctx, getSyrupTitle(matchedSyrup || { name: r.syrup_name }), boxX + 32, sy, boxW - 64, 46, 2);
+        if (r.syrup_name || matchedSyrup) {
+          const boxTop = pyStep + 26;
+          const boxX = 120;
+          let sy = boxTop + 44;
 
-if (matchedSyrup?.ratio) {
-ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
-sy = wrapCanvasText(ctx, [matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '), boxX + 32, sy + 6, boxW - 64, 34, 2);
-}
+          ctx.fillStyle = '#ECE1D1';
+          ctx.strokeStyle = '#B89F82';
+          ctx.lineWidth = 2;
 
-if (syrupIngredientItems.length) {
-ctx.fillStyle = '#9A6434'; ctx.font = '600 15px Inter, sans-serif';
-ctx.fillText('SYRUP INGREDIENTS', boxX + 32, sy + 28);
-sy += 62;
-ctx.fillStyle = '#4A3528'; ctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
-syrupIngredientItems.slice(0, 6).forEach(line => {
-sy = wrapCanvasText(ctx, `• ${line}`, boxX + 32, sy, boxW - 64, 38, 2);
-});
-}
+          ctx.fillRect(boxX, boxTop, boxW, syrupBoxH);
+          ctx.strokeRect(boxX, boxTop, boxW, syrupBoxH);
 
-if (syrupStepItems.length) {
-ctx.fillStyle = '#9A6434'; ctx.font = '600 15px Inter, sans-serif';
-ctx.fillText('SYRUP METHOD', boxX + 32, sy + 28);
-sy += 62;
-ctx.fillStyle = '#4A3528'; ctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
-syrupStepItems.slice(0, 5).forEach((line, idx) => {
-sy = wrapCanvasText(ctx, `${idx + 1}. ${line}`, boxX + 32, sy, boxW - 64, 38, 2);
-});
-}
-}
+          ctx.fillStyle = '#9A6434'; ctx.font = '600 16px Inter, sans-serif';
+          ctx.fillText('HOUSE SYRUP RECIPE', boxX + 32, sy);
+          sy += 42;
 
-const slug = str(r.name || 'matcha-drink').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-const url = URL.createObjectURL(blob);
-const a = document.createElement('a');
-a.href = url; a.download = `${slug}-card.png`;
-document.body.appendChild(a); a.click(); a.remove();
-setTimeout(() => URL.revokeObjectURL(url), 4000);
-showToast('Drink card downloaded');
-} catch (_) {
-showToast('Could not export card');
-} finally {
-btn.disabled = false; btn.textContent = prev;
-}
-}
+          ctx.fillStyle = '#2E1F16'; ctx.font = '600 38px "Cormorant Garamond", Georgia, serif';
+          sy = wrapCanvasText(ctx, getSyrupTitle(matchedSyrup || { name: r.syrup_name }), boxX + 32, sy, boxW - 64, 46, 2);
 
-function openAddModal() {
-editingRecipeTarget = null;
-document.getElementById('recipeModalTitle').textContent = 'New Compendium Entry';
-document.getElementById('recipeSubmitBtn').textContent = 'Save Entry to Archive';
-formSelectedTags.clear();
-syncSyrupDatalist();
-initTags();
-document.getElementById('recipeForm').reset();
-document.getElementById('addModal').classList.add('open');
-}
+          if (matchedSyrup?.ratio || matchedSyrup?.yield_note) {
+            ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
+            sy = wrapCanvasText(ctx, [matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '), boxX + 32, sy + 6, boxW - 64, 34, 2);
+          }
 
-function openEditRecipeModal() {
-const r = activeDetailRecipe;
-if (!r) return;
-editingRecipeTarget = r;
-closeModal('detailModal');
+          if (syrupIngredientItems.length) {
+            ctx.fillStyle = '#9A6434'; ctx.font = '600 15px Inter, sans-serif';
+            ctx.fillText('SYRUP INGREDIENTS', boxX + 32, sy + 28);
+            sy += 62;
+            ctx.fillStyle = '#4A3528'; ctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+            syrupIngredientItems.forEach(line => {
+              sy = wrapCanvasText(ctx, `• ${line}`, boxX + 32, sy, boxW - 64, 38, 3);
+            });
+          }
 
-document.getElementById('recipeModalTitle').textContent = 'Edit Drink Entry';
-document.getElementById('recipeSubmitBtn').textContent = 'Update Entry';
-document.getElementById('recipeForm').reset();
+          if (syrupStepItems.length) {
+            ctx.fillStyle = '#9A6434'; ctx.font = '600 15px Inter, sans-serif';
+            ctx.fillText('SYRUP METHOD', boxX + 32, sy + 28);
+            sy += 62;
+            ctx.fillStyle = '#4A3528'; ctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+            syrupStepItems.forEach((line, idx) => {
+              sy = wrapCanvasText(ctx, `${idx + 1}. ${line}`, boxX + 32, sy, boxW - 64, 38, 4);
+            });
+          }
+        }
 
-formSelectedTags = new Set(
-str(r.tags).split(',').map(t => t.trim()).filter(Boolean)
-);
-syncSyrupDatalist();
-initTags();
+        const slug = str(r.name || 'matcha-drink').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('Canvas export blocked');
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `${slug}-card.png`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('Drink card downloaded');
+      } catch (_) {
+        showToast('Could not export card');
+      } finally {
+        btn.disabled = false; btn.textContent = prev;
+      }
+    }
 
-document.getElementById('fName').value = str(r.name);
-document.getElementById('fTemp').value = str(r.temp) || 'Iced';
-document.getElementById('fRatio').value = str(r.matcha_ratio);
-document.getElementById('fIngredients').value = str(r.ingredients);
-document.getElementById('fSteps').value = str(r.steps);
-document.getElementById('fSourceUrl').value = str(r.source_url);
-document.getElementById('sName').value = str(r.syrup_name);
+    function openAddModal() {
+      editingRecipeTarget = null;
+      document.getElementById('recipeModalTitle').textContent = 'New Compendium Entry';
+      document.getElementById('recipeSubmitBtn').textContent = 'Save Entry to Archive';
+      formSelectedTags.clear();
+      syncSyrupDatalist();
+      initTags();
+      document.getElementById('recipeForm').reset();
+      document.getElementById('addModal').classList.add('open');
+    }
 
-document.getElementById('addModal').classList.add('open');
-}
+    function openEditRecipeModal() {
+      const r = activeDetailRecipe;
+      if (!r) return;
+      editingRecipeTarget = r;
+      closeModal('detailModal');
 
-function openSocialModal() { document.getElementById('socialForm').reset(); document.getElementById('socialModal').classList.add('open'); }
+      document.getElementById('recipeModalTitle').textContent = 'Edit Drink Entry';
+      document.getElementById('recipeSubmitBtn').textContent = 'Update Entry';
+      document.getElementById('recipeForm').reset();
 
-function openSyrupModal() {
-editingSyrupIndex = null;
-document.getElementById('syrupModalTitle').textContent = 'New Syrup Reduction';
-document.getElementById('syrupSubmitBtn').textContent = 'Save Syrup';
-document.getElementById('syrupForm').reset();
-document.getElementById('syrupModal').classList.add('open');
-}
+      formSelectedTags = new Set(
+        str(r.tags).split(',').map(t => t.trim()).filter(Boolean)
+      );
+      syncSyrupDatalist();
+      initTags();
 
-function openEditSyrupModal(idx) {
-const s = allSyrups[idx];
-if (!s) return;
-editingSyrupIndex = idx;
-document.getElementById('syrupModalTitle').textContent = 'Edit Syrup Reduction';
-document.getElementById('syrupSubmitBtn').textContent = 'Update Syrup';
-document.getElementById('syName').value = getSyrupTitle(s);
-document.getElementById('syRatio').value = [str(s.ratio), str(s.yield_note)].filter(Boolean).join(' • ');
-document.getElementById('syIngredients').value = str(s.ingredients);
-document.getElementById('sySteps').value = str(s.steps);
-document.getElementById('syrupModal').classList.add('open');
-}
+      document.getElementById('fName').value = str(r.name);
+      document.getElementById('fTemp').value = str(r.temp) || 'Iced';
+      document.getElementById('fRatio').value = str(r.matcha_ratio);
+      document.getElementById('fIngredients').value = str(r.ingredients);
+      document.getElementById('fSteps').value = str(r.steps);
+      document.getElementById('fSourceUrl').value = str(r.source_url);
+      document.getElementById('sName').value = str(r.syrup_name);
 
-function openPowderModal() {
-editingPowderIndex = null;
-document.getElementById('powderModalTitle').textContent = 'Add Matcha to Rankings';
-document.getElementById('powderSubmitBtn').textContent = 'Save Ranking';
-document.getElementById('powderForm').reset();
-document.getElementById('powderModal').classList.add('open');
-}
+      document.getElementById('addModal').classList.add('open');
+    }
 
-function openEditPowderModal(idx) {
-const p = allPowders[idx];
-if (!p) return;
-editingPowderIndex = idx;
-document.getElementById('powderModalTitle').textContent = 'Edit Matcha Ranking';
-document.getElementById('powderSubmitBtn').textContent = 'Update Ranking';
-document.getElementById('pwName').value = str(p.name);
-document.getElementById('pwBrand').value = str(p.brand);
-document.getElementById('pwScore').value = str(p.score);
-document.getElementById('pwBestFor').value = str(p.best_for);
-document.getElementById('pwNote').value = str(p.note);
-document.getElementById('powderModal').classList.add('open');
-}
+    function openSocialModal() { document.getElementById('socialForm').reset(); document.getElementById('socialModal').classList.add('open'); }
 
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-    function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
+    function openSyrupModal() {
+      editingSyrupIndex = null;
+      document.getElementById('syrupModalTitle').textContent = 'New Syrup Reduction';
+      document.getElementById('syrupSubmitBtn').textContent = 'Save Syrup';
+      document.getElementById('syrupForm').reset();
+      document.getElementById('syrupModal').classList.add('open');
+    }
+
+    function openEditSyrupModal(idx) {
+      const s = allSyrups[idx];
+      if (!s) return;
+      editingSyrupIndex = idx;
+      document.getElementById('syrupModalTitle').textContent = 'Edit Syrup Reduction';
+      document.getElementById('syrupSubmitBtn').textContent = 'Update Syrup';
+      document.getElementById('syName').value = getSyrupTitle(s);
+      document.getElementById('syRatio').value = [str(s.ratio), str(s.yield_note)].filter(Boolean).join(' • ');
+      document.getElementById('syIngredients').value = str(s.ingredients);
+      document.getElementById('sySteps').value = str(s.steps);
+      document.getElementById('syrupModal').classList.add('open');
+    }
+
+    function openPowderModal() {
+      editingPowderIndex = null;
+      document.getElementById('powderModalTitle').textContent = 'Add Matcha to Rankings';
+      document.getElementById('powderSubmitBtn').textContent = 'Save Ranking';
+      document.getElementById('powderForm').reset();
+      document.getElementById('powderModal').classList.add('open');
+    }
+
+    function openEditPowderModal(idx) {
+      const p = allPowders[idx];
+      if (!p) return;
+      editingPowderIndex = idx;
+      document.getElementById('powderModalTitle').textContent = 'Edit Matcha Ranking';
+      document.getElementById('powderSubmitBtn').textContent = 'Update Ranking';
+      document.getElementById('pwName').value = str(p.name);
+      document.getElementById('pwBrand').value = str(p.brand);
+      document.getElementById('pwScore').value = str(p.score);
+      document.getElementById('pwBestFor').value = str(p.best_for);
+      document.getElementById('pwNote').value = str(p.note);
+      document.getElementById('powderModal').classList.add('open');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeModalOnBg(e, id) {
       if (e.target.id === id) {
         if (id === 'confirmDeleteModal') cancelDeleteConfirmation();
         else closeModal(id);
       }
     }
-function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2800); }
-function surpriseMe() { if (allRecipes.length) { window._currentFiltered = allRecipes; openRecipe(Math.floor(Math.random() * allRecipes.length)); } }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => { t.style.display = 'none'; }, 2800); }
+    function surpriseMe() { if (allRecipes.length) { window._currentFiltered = allRecipes; openRecipe(Math.floor(Math.random() * allRecipes.length)); } }
 
-document.addEventListener('keydown', (e) => {
-if (e.key === 'Escape') {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (document.getElementById('photoLightboxModal').classList.contains('open')) {
+          closeFullScreenPhoto();
+          return;
+        }
+        if (document.getElementById('cardCropModal').classList.contains('open')) {
+          closeModal('cardCropModal');
+          return;
+        }
         if (document.getElementById('confirmDeleteModal').classList.contains('open')) {
           cancelDeleteConfirmation();
           return;
         }
-['creatorNoteModal', 'detailModal', 'addModal', 'socialModal', 'syrupModal', 'powderModal'].forEach(closeModal);
-}
-});
+        ['creatorNoteModal', 'detailModal', 'addModal', 'socialModal', 'syrupModal', 'powderModal'].forEach(closeModal);
+      }
+    });
 
-async function submitRecipe(e) {
-e.preventDefault();
-const isEdit = Boolean(editingRecipeTarget);
-const originalName = isEdit ? str(editingRecipeTarget.name) : '';
-let photoDataUrl = isEdit ? getRecipePhoto(editingRecipeTarget) : '';
+    async function submitRecipe(e) {
+      e.preventDefault();
+      const isEdit = Boolean(editingRecipeTarget);
+      const originalName = isEdit ? str(editingRecipeTarget.name) : '';
+      let photoDataUrl = isEdit ? getRecipePhoto(editingRecipeTarget) : '';
+      const existingCrop = isEdit ? getRecipeCardCrop(editingRecipeTarget) : { zoom: 1, panX: 0, panY: 0 };
 
-const photoFile = document.getElementById('fPhoto')?.files?.[0];
-if (photoFile) {
-try {
-photoDataUrl = await readFileAsDataUrl(photoFile);
-} catch (_) {
-showToast('Photo skipped; saving recipe');
-}
-}
+      const photoFile = document.getElementById('fPhoto')?.files?.[0];
+      let cropToKeep = existingCrop;
+      if (photoFile) {
+        try {
+          photoDataUrl = await readFileAsDataUrl(photoFile);
+          cropToKeep = { zoom: 1, panX: 0, panY: 0 };
+        } catch (_) {
+          showToast('Photo skipped; saving recipe');
+        }
+      }
 
-const entry = {
-name: document.getElementById('fName').value.trim(),
-tags: [...formSelectedTags].join(', '),
-temp: document.getElementById('fTemp').value,
-matcha_ratio: document.getElementById('fRatio').value.trim(),
-ingredients: document.getElementById('fIngredients').value.trim(),
-steps: document.getElementById('fSteps').value.trim(),
-syrup_name: document.getElementById('sName').value.trim(),
-source_url: document.getElementById('fSourceUrl').value.trim(),
-photo_url: photoDataUrl
-};
+      const entry = {
+        name: document.getElementById('fName').value.trim(),
+        tags: [...formSelectedTags].join(', '),
+        temp: document.getElementById('fTemp').value,
+        matcha_ratio: document.getElementById('fRatio').value.trim(),
+        ingredients: document.getElementById('fIngredients').value.trim(),
+        steps: document.getElementById('fSteps').value.trim(),
+        syrup_name: document.getElementById('sName').value.trim(),
+        source_url: document.getElementById('fSourceUrl').value.trim(),
+        photo_url: photoDataUrl,
+        card_crop: cropToKeep
+      };
 
-if (photoDataUrl) saveStoredPhoto(entry, photoDataUrl);
+      if (photoDataUrl) {
+        saveStoredPhoto(entry, photoDataUrl);
+        saveStoredCardCrop(entry, cropToKeep);
+      }
 
-if (isEdit) {
-const listIdx = allRecipes.indexOf(editingRecipeTarget);
-if (listIdx > -1) allRecipes[listIdx] = entry;
-activeDetailRecipe = entry;
-} else {
-allRecipes = [entry, ...allRecipes];
-}
+      if (isEdit) {
+        const listIdx = allRecipes.indexOf(editingRecipeTarget);
+        if (listIdx > -1) allRecipes[listIdx] = entry;
+        activeDetailRecipe = entry;
+      } else {
+        allRecipes = [entry, ...allRecipes];
+      }
 
-editingRecipeTarget = null;
-closeModal('addModal');
-renderRecipes();
-renderSyrups();
-showToast(isEdit ? 'Entry Updated' : 'Entry Archived');
+      editingRecipeTarget = null;
+      closeModal('addModal');
+      renderRecipes();
+      renderSyrups();
+      showToast(isEdit ? 'Entry Updated' : 'Entry Archived');
 
-const body = new URLSearchParams();
-body.append('payload', JSON.stringify({
-type: 'recipe',
-action: isEdit ? 'update' : 'create',
-original_name: originalName,
-...entry,
-photo_base64: photoFile ? photoDataUrl : ''
-}));
-fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-}
+      const body = new URLSearchParams();
+      body.append('payload', JSON.stringify({
+        type: 'recipe',
+        action: isEdit ? 'update' : 'create',
+        original_name: originalName,
+        ...entry,
+        photo_base64: photoFile ? photoDataUrl : ''
+      }));
+      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    }
 
-async function submitSocialInspiration(e) {
-e.preventDefault();
-const notes = document.getElementById('socNotes').value.trim();
-const entry = {
-name: document.getElementById('socName').value.trim(),
-tags: 'Social Inspiration, Iced',
-temp: 'Iced',
-matcha_ratio: 'Saved from social link',
-ingredients: notes || '• See linked social post',
-steps: '1. Review linked post.\n2. Whisk matcha and layer over ice.',
-syrup_name: '',
-source_url: document.getElementById('socUrl').value.trim(),
-photo_url: ''
-};
-allRecipes = [entry, ...allRecipes];
-closeModal('socialModal');
-renderRecipes();
-showToast('Social link archived');
-const body = new URLSearchParams();
-body.append('payload', JSON.stringify({ type: 'recipe', action: 'create', ...entry }));
-fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-}
+    async function submitSocialInspiration(e) {
+      e.preventDefault();
+      const notes = document.getElementById('socNotes').value.trim();
+      const entry = {
+        name: document.getElementById('socName').value.trim(),
+        tags: 'Social Inspiration, Iced',
+        temp: 'Iced',
+        matcha_ratio: 'Saved from social link',
+        ingredients: notes || '• See linked social post',
+        steps: '1. Review linked post.\n2. Whisk matcha and layer over ice.',
+        syrup_name: '',
+        source_url: document.getElementById('socUrl').value.trim(),
+        photo_url: '',
+        card_crop: null
+      };
+      allRecipes = [entry, ...allRecipes];
+      closeModal('socialModal');
+      renderRecipes();
+      showToast('Social link archived');
+      const body = new URLSearchParams();
+      body.append('payload', JSON.stringify({ type: 'recipe', action: 'create', ...entry }));
+      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    }
 
-async function submitSyrup(e) {
-e.preventDefault();
-const isEdit = editingSyrupIndex !== null;
-const originalName = isEdit ? getSyrupTitle(allSyrups[editingSyrupIndex]) : '';
+    async function submitSyrup(e) {
+      e.preventDefault();
+      const isEdit = editingSyrupIndex !== null;
+      const originalName = isEdit ? getSyrupTitle(allSyrups[editingSyrupIndex]) : '';
 
-const entry = {
-name: document.getElementById('syName').value.trim(),
-ratio: document.getElementById('syRatio').value.trim(),
-yield_note: '',
-ingredients: document.getElementById('syIngredients').value.trim(),
-steps: document.getElementById('sySteps').value.trim()
-};
+      const entry = {
+        name: document.getElementById('syName').value.trim(),
+        ratio: document.getElementById('syRatio').value.trim(),
+        yield_note: '',
+        ingredients: document.getElementById('syIngredients').value.trim(),
+        steps: document.getElementById('sySteps').value.trim()
+      };
 
-if (isEdit) {
-allSyrups[editingSyrupIndex] = entry;
-} else {
-allSyrups = [entry, ...allSyrups];
-}
+      if (isEdit) {
+        allSyrups[editingSyrupIndex] = entry;
+      } else {
+        allSyrups = [entry, ...allSyrups];
+      }
 
-editingSyrupIndex = null;
-closeModal('syrupModal');
-renderSyrups();
-showToast(isEdit ? 'Syrup updated' : 'Syrup saved');
+      editingSyrupIndex = null;
+      closeModal('syrupModal');
+      renderSyrups();
+      showToast(isEdit ? 'Syrup updated' : 'Syrup saved');
 
-const body = new URLSearchParams();
-body.append('payload', JSON.stringify({
-type: 'syrup',
-action: isEdit ? 'update' : 'create',
-original_name: originalName,
-...entry
-}));
-fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-}
+      const body = new URLSearchParams();
+      body.append('payload', JSON.stringify({
+        type: 'syrup',
+        action: isEdit ? 'update' : 'create',
+        original_name: originalName,
+        ...entry
+      }));
+      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    }
 
-async function submitPowder(e) {
-e.preventDefault();
-const isEdit = editingPowderIndex !== null;
-const originalName = isEdit ? str(allPowders[editingPowderIndex].name) : '';
+    async function submitPowder(e) {
+      e.preventDefault();
+      const isEdit = editingPowderIndex !== null;
+      const originalName = isEdit ? str(allPowders[editingPowderIndex].name) : '';
 
-const entry = {
-name: document.getElementById('pwName').value.trim(),
-brand: document.getElementById('pwBrand').value.trim(),
-score: document.getElementById('pwScore').value.trim() || '9.0 / 10',
-best_for: document.getElementById('pwBestFor').value.trim(),
-note: document.getElementById('pwNote').value.trim()
-};
+      const entry = {
+        name: document.getElementById('pwName').value.trim(),
+        brand: document.getElementById('pwBrand').value.trim(),
+        score: document.getElementById('pwScore').value.trim() || '9.0 / 10',
+        best_for: document.getElementById('pwBestFor').value.trim(),
+        note: document.getElementById('pwNote').value.trim()
+      };
 
-if (isEdit) {
-allPowders[editingPowderIndex] = entry;
-} else {
-allPowders = [entry, ...allPowders];
-}
+      if (isEdit) {
+        allPowders[editingPowderIndex] = entry;
+      } else {
+        allPowders = [entry, ...allPowders];
+      }
 
-editingPowderIndex = null;
-closeModal('powderModal');
-renderRankings();
-showToast(isEdit ? 'Matcha ranking updated' : 'Matcha ranking added');
+      editingPowderIndex = null;
+      closeModal('powderModal');
+      renderRankings();
+      showToast(isEdit ? 'Matcha ranking updated' : 'Matcha ranking added');
 
-const body = new URLSearchParams();
-body.append('payload', JSON.stringify({
-type: 'powder',
-action: isEdit ? 'update' : 'create',
-original_name: originalName,
-...entry
-}));
-fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
-}
+      const body = new URLSearchParams();
+      body.append('payload', JSON.stringify({
+        type: 'powder',
+        action: isEdit ? 'update' : 'create',
+        original_name: originalName,
+        ...entry
+      }));
+      fetch(API_URL, { method: 'POST', mode: 'no-cors', body }).catch(() => {});
+    }
 
-function mergeByName(baseList, incomingList, titleFn = x => x?.name) {
-if (!Array.isArray(incomingList) || !incomingList.length) return baseList;
-const cleanedIncoming = incomingList.filter(x => str(titleFn(x)).trim());
-if (!cleanedIncoming.length) return baseList;
-const seen = new Set(cleanedIncoming.map(x => str(titleFn(x)).toLowerCase().trim()));
-const kept = baseList.filter(x => !seen.has(str(titleFn(x)).toLowerCase().trim()));
-return [...cleanedIncoming, ...kept];
-}
+    function mergeByName(baseList, incomingList, titleFn = x => x?.name) {
+      if (!Array.isArray(incomingList) || !incomingList.length) return baseList;
+      const cleanedIncoming = incomingList.filter(x => str(titleFn(x)).trim());
+      if (!cleanedIncoming.length) return baseList;
+      const seen = new Set(cleanedIncoming.map(x => str(titleFn(x)).toLowerCase().trim()));
+      const kept = baseList.filter(x => !seen.has(str(titleFn(x)).toLowerCase().trim()));
+      return [...cleanedIncoming, ...kept];
+    }
 
-async function loadFromSheet() {
-const statusEl = document.getElementById('syncStatus');
-try {
-const res = await fetch(API_URL);
-const data = await res.json();
-if (data.recipes && data.recipes.length) {
-const sheetRecipes = [...data.recipes].map(normalizeRecipe).reverse();
-allRecipes = mergeByName(allRecipes, sheetRecipes, r => r?.name);
-}
-if (data.syrups && data.syrups.length) {
-const normalizedSyrups = data.syrups.map(normalizeSyrup);
-allSyrups = mergeByName(allSyrups, normalizedSyrups, getSyrupTitle);
-}
-if (data.powders && data.powders.length) {
-allPowders = mergeByName(allPowders, data.powders.map(normalizePowder), p => p?.name);
-} else if (data.rankings && data.rankings.length) {
-allPowders = mergeByName(allPowders, data.rankings.map(normalizePowder), p => p?.name);
-}
-statusEl.innerHTML = '<span class="sync-dot live"></span>Live Sheet Synced';
-} catch (_) {
-statusEl.innerHTML = '<span class="sync-dot"></span>Offline Mode';
-}
-renderRecipes();
-renderSyrups();
-renderRankings();
-}
+    async function loadFromSheet() {
+      const statusEl = document.getElementById('syncStatus');
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (data.recipes && data.recipes.length) {
+          const sheetRecipes = [...data.recipes].map(normalizeRecipe).reverse();
+          allRecipes = mergeByName(allRecipes, sheetRecipes, r => r?.name);
+        }
+        if (data.syrups && data.syrups.length) {
+          const normalizedSyrups = data.syrups.map(normalizeSyrup);
+          allSyrups = mergeByName(allSyrups, normalizedSyrups, getSyrupTitle);
+        }
+        if (data.powders && data.powders.length) {
+          allPowders = mergeByName(allPowders, data.powders.map(normalizePowder), p => p?.name);
+        } else if (data.rankings && data.rankings.length) {
+          allPowders = mergeByName(allPowders, data.rankings.map(normalizePowder), p => p?.name);
+        }
+        statusEl.innerHTML = '<span class="sync-dot live"></span>Live Sheet Synced';
+      } catch (_) {
+        statusEl.innerHTML = '<span class="sync-dot"></span>Offline Mode';
+      }
+      renderRecipes();
+      renderSyrups();
+      renderRankings();
+    }
 
-initTags();
-renderRecipes();
-renderSyrups();
-renderRankings();
-loadFromSheet();
-</script>
+    initTags();
+    renderRecipes();
+    renderSyrups();
+    renderRankings();
+    loadFromSheet();
+  </script>
 </body>
 </html>
