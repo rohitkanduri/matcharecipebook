@@ -2073,25 +2073,25 @@
       return h + (compact ? 24 : 32);
     }
 
-    function computeFallbackBoxHeight(mctx, r, matchedPowder, boxW, compact = false) {
-      const boxPad = compact ? 28 : 34;
+    function computeFallbackBoxHeight(mctx, r, matchedPowder, boxW, scale = 1) {
+      const boxPad = Math.round(34 * scale);
       const innerW = boxW - boxPad * 2;
-      const titleFont = compact ? '600 32px "Cormorant Garamond", Georgia, serif' : '600 36px "Cormorant Garamond", Georgia, serif';
-      const bodyFont = compact ? '400 23px "Cormorant Garamond", Georgia, serif' : '400 26px "Cormorant Garamond", Georgia, serif';
-      const bodyLine = compact ? 31 : 36;
+      const titleFont = `600 ${Math.round(36 * scale)}px "Cormorant Garamond", Georgia, serif`;
+      const bodyFont = `400 ${Math.round(26 * scale)}px "Cormorant Garamond", Georgia, serif`;
+      const bodyLine = Math.round(36 * scale);
       const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 5);
       const swapText = str(r.temp).toLowerCase().includes('iced')
         ? 'Swap: Try steamed milk for hot, or add a splash of oat milk.'
         : 'Swap: Pour over ice for a cold latte, or top with cold foam.';
 
-      let h = (compact ? 34 : 42) + (compact ? 34 : 40);
+      let h = Math.round(42 * scale) + Math.round(40 * scale);
       if (matchedPowder) {
         mctx.font = titleFont;
-        h += measureWrappedLines(mctx, `${matchedPowder.name}${matchedPowder.score ? ` • ${matchedPowder.score}` : ''}`, innerW, 2).length * (compact ? 38 : 44) + 6;
+        h += measureWrappedLines(mctx, `${matchedPowder.name}${matchedPowder.score ? ` • ${matchedPowder.score}` : ''}`, innerW, 2).length * Math.round(44 * scale) + 6;
         const meta = [matchedPowder.tea_type, matchedPowder.brand, matchedPowder.best_for ? `Best for ${matchedPowder.best_for}` : ''].filter(Boolean).join(' • ');
         if (meta) {
-          mctx.font = `italic ${compact ? 21 : 24}px "Cormorant Garamond", Georgia, serif`;
-          h += measureWrappedLines(mctx, meta, innerW, 2).length * (compact ? 28 : 32) + 8;
+          mctx.font = `italic ${Math.round(24 * scale)}px "Cormorant Garamond", Georgia, serif`;
+          h += measureWrappedLines(mctx, meta, innerW, 2).length * Math.round(32 * scale) + 8;
         }
         if (matchedPowder.note) {
           mctx.font = bodyFont;
@@ -2103,12 +2103,12 @@
       }
 
       if (tags.length) {
-        h += compact ? 64 : 74;
+        h += Math.round(74 * scale);
       }
 
-      mctx.font = `italic ${compact ? 22 : 25}px "Cormorant Garamond", Georgia, serif`;
-      h += measureWrappedLines(mctx, swapText, innerW, 2).length * (compact ? 30 : 34) + 12;
-      return h + (compact ? 24 : 30);
+      mctx.font = `italic ${Math.round(25 * scale)}px "Cormorant Garamond", Georgia, serif`;
+      h += measureWrappedLines(mctx, swapText, innerW, 2).length * Math.round(34 * scale) + 12;
+      return h + Math.round(30 * scale);
     }
 
     async function exportActiveRecipeCard(format = 'print') {
@@ -2163,46 +2163,57 @@
         }
 
         const marginX = isStory ? 64 : 72;
-        const contentX = isStory ? 116 : 144;
+        const contentX = isStory ? 116 : 136;
         const contentW = W - contentX * 2;
-        const photoFrameSide = isStory ? 440 : 560;
-        const titleFont = isStory ? '600 50px "Cormorant Garamond", Georgia, serif' : '600 58px "Cormorant Garamond", Georgia, serif';
-        const titleLine = isStory ? 58 : 68;
-        const metaFont = isStory ? 'italic 25px "Cormorant Garamond", Georgia, serif' : 'italic 29px "Cormorant Garamond", Georgia, serif';
-        const metaLine = isStory ? 33 : 39;
-        const bodyFont = isStory ? '400 27px "Cormorant Garamond", Georgia, serif' : '400 31px "Cormorant Garamond", Georgia, serif';
-        const bodyLine = isStory ? 38 : 44;
+        const boxX = isStory ? 104 : 118;
+        const boxW = W - boxX * 2;
         const metaText = [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  ');
 
-        let estY = customPhoto ? (196 + photoFrameSide + 48) : 460;
-        mctx.font = titleFont;
-        estY += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - marginX * 2 - 90, 2).length * titleLine;
-        mctx.font = metaFont;
-        estY += 16 + measureWrappedLines(mctx, metaText, W - marginX * 2 - 110, 2).length * metaLine;
-        estY += 110;
-        mctx.font = bodyFont;
-        ingredientItems.forEach(line => {
-          estY += measureWrappedLines(mctx, `• ${line}`, contentW, 3).length * bodyLine;
-        });
+        function measureLayout(scale) {
+          const photoFrameSide = isStory ? Math.round(440 * scale) : Math.round(500 * scale);
+          const titleFont = `600 ${Math.round((isStory ? 50 : 54) * scale)}px "Cormorant Garamond", Georgia, serif`;
+          const titleLine = Math.round((isStory ? 58 : 62) * scale);
+          const metaFont = `italic ${Math.round((isStory ? 25 : 27) * scale)}px "Cormorant Garamond", Georgia, serif`;
+          const metaLine = Math.round((isStory ? 33 : 35) * scale);
+          const bodyFont = `400 ${Math.round((isStory ? 27 : 28) * scale)}px "Cormorant Garamond", Georgia, serif`;
+          const bodyLine = Math.round((isStory ? 38 : 37) * scale);
 
-        estY += 94;
-        stepItems.forEach((line, idx) => {
-          estY += measureWrappedLines(mctx, `${idx + 1}. ${line}`, contentW, 4).length * bodyLine;
-        });
+          let y = customPhoto ? (marginX + Math.round(112 * scale) + photoFrameSide + Math.round(44 * scale)) : (marginX + Math.round(356 * scale));
+          mctx.font = titleFont;
+          y += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - marginX * 2 - 90, 2).length * titleLine;
+          mctx.font = metaFont;
+          y += Math.round(14 * scale) + measureWrappedLines(mctx, metaText, W - marginX * 2 - 110, 2).length * metaLine;
+          y += Math.round(96 * scale);
+          mctx.font = bodyFont;
+          ingredientItems.forEach(line => {
+            y += measureWrappedLines(mctx, `• ${line}`, contentW, 3).length * bodyLine;
+          });
+          y += Math.round(84 * scale);
+          stepItems.forEach((line, idx) => {
+            y += measureWrappedLines(mctx, `${idx + 1}. ${line}`, contentW, 4).length * bodyLine;
+          });
 
-        const boxX = isStory ? 104 : 124;
-        const boxW = W - boxX * 2;
-        let syrupBoxH = 0;
-        let fallbackBoxH = 0;
-        if (hasSyrup) {
-          syrupBoxH = computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW, isStory);
-          estY += 24 + syrupBoxH;
-        } else {
-          fallbackBoxH = computeFallbackBoxHeight(mctx, r, matchedPowder, boxW, isStory);
-          estY += 32 + fallbackBoxH + (isStory ? 185 : 64);
+          let syrupBoxH = 0;
+          let fallbackBoxH = 0;
+          if (hasSyrup) {
+            syrupBoxH = computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW, isStory);
+            y += Math.round(24 * scale) + syrupBoxH;
+          } else {
+            fallbackBoxH = computeFallbackBoxHeight(mctx, r, matchedPowder, boxW, scale);
+            y += Math.round(28 * scale) + fallbackBoxH + (isStory ? 132 : 40);
+          }
+
+          return { totalH: y + marginX + 20, photoFrameSide, titleFont, titleLine, metaFont, metaLine, bodyFont, bodyLine, syrupBoxH, fallbackBoxH };
         }
 
-        const H = Math.max(targetH, estY + 120);
+        let scale = 1;
+        let layout = measureLayout(scale);
+        if (!isStory && layout.totalH > targetH) {
+          scale = Math.max(0.74, (targetH - marginX - 24) / layout.totalH);
+          layout = measureLayout(scale);
+        }
+
+        const H = isStory ? Math.max(targetH, layout.totalH) : targetH;
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
@@ -2219,19 +2230,19 @@
         ctx.strokeRect(marginX + 12, marginX + 12, W - (marginX + 12) * 2, H - (marginX + 12) * 2);
 
         ctx.fillStyle = '#9A6434';
-        ctx.font = '600 18px Inter, sans-serif';
+        ctx.font = `600 ${Math.round(18 * scale)}px Inter, sans-serif`;
         ctx.textAlign = 'center';
         const headerLabel = isStory
           ? "SINDU'S MATCHA BOOK  •  STORY RECIPE (9×16)"
           : "SINDU'S MATCHA BOOK  •  PRINT RECIPE CARD (4×6)";
-        ctx.fillText(headerLabel, W / 2, marginX + 82);
+        ctx.fillText(headerLabel, W / 2, marginX + Math.round(74 * scale));
 
         let y;
         if (customPhoto) {
-          const px = (W - photoFrameSide) / 2;
-          const py = marginX + 116;
-          const pw = photoFrameSide;
-          const ph = photoFrameSide;
+          const px = (W - layout.photoFrameSide) / 2;
+          const py = marginX + Math.round(108 * scale);
+          const pw = layout.photoFrameSide;
+          const ph = layout.photoFrameSide;
           ctx.fillStyle = '#EFE5D6';
           ctx.fillRect(px, py, pw, ph);
           ctx.save();
@@ -2244,11 +2255,11 @@
           ctx.lineWidth = 2.5;
           ctx.strokeRect(px, py, pw, ph);
           ctx.fillStyle = '#2E1F16';
-          ctx.font = titleFont;
-          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, py + ph + 50, W - marginX * 2 - 90, titleLine, 2);
+          ctx.font = layout.titleFont;
+          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, py + ph + Math.round(46 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
         } else {
-          const cy = marginX + 206;
-          const radius = isStory ? 84 : 96;
+          const cy = marginX + Math.round(202 * scale);
+          const radius = Math.round((isStory ? 84 : 92) * scale);
           ctx.save();
           ctx.beginPath();
           ctx.arc(W / 2, cy, radius, 0, Math.PI * 2);
@@ -2261,62 +2272,62 @@
           ctx.arc(W / 2, cy, radius, 0, Math.PI * 2);
           ctx.stroke();
           ctx.fillStyle = '#2E1F16';
-          ctx.font = titleFont;
-          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, cy + radius + 62, W - marginX * 2 - 90, titleLine, 2);
+          ctx.font = layout.titleFont;
+          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, cy + radius + Math.round(58 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
         }
 
         ctx.fillStyle = '#4A6B3B';
-        ctx.font = metaFont;
-        y = wrapCanvasText(ctx, metaText, W / 2, y + 16, W - marginX * 2 - 110, metaLine, 2);
+        ctx.font = layout.metaFont;
+        y = wrapCanvasText(ctx, metaText, W / 2, y + Math.round(14 * scale), W - marginX * 2 - 110, layout.metaLine, 2);
 
         ctx.strokeStyle = '#D9C9B4';
         ctx.beginPath();
-        ctx.moveTo(contentX, y + 22);
-        ctx.lineTo(W - contentX, y + 22);
+        ctx.moveTo(contentX, y + Math.round(18 * scale));
+        ctx.lineTo(W - contentX, y + Math.round(18 * scale));
         ctx.stroke();
 
         ctx.textAlign = 'left';
         ctx.fillStyle = '#9A6434';
-        ctx.font = '600 17px Inter, sans-serif';
-        ctx.fillText('INGREDIENTS', contentX, y + 66);
+        ctx.font = `600 ${Math.round(17 * scale)}px Inter, sans-serif`;
+        ctx.fillText('INGREDIENTS', contentX, y + Math.round(56 * scale));
 
         ctx.fillStyle = '#4A3528';
-        ctx.font = bodyFont;
-        let iy = y + 108;
+        ctx.font = layout.bodyFont;
+        let iy = y + Math.round(94 * scale);
         ingredientItems.forEach(line => {
-          iy = wrapCanvasText(ctx, `• ${line}`, contentX, iy, contentW, bodyLine, 3);
+          iy = wrapCanvasText(ctx, `• ${line}`, contentX, iy, contentW, layout.bodyLine, 3);
         });
 
         ctx.strokeStyle = '#D9C9B4';
         ctx.beginPath();
-        ctx.moveTo(contentX, iy + 16);
-        ctx.lineTo(W - contentX, iy + 16);
+        ctx.moveTo(contentX, iy + Math.round(12 * scale));
+        ctx.lineTo(W - contentX, iy + Math.round(12 * scale));
         ctx.stroke();
         ctx.fillStyle = '#9A6434';
-        ctx.font = '600 17px Inter, sans-serif';
-        ctx.fillText('PREPARATION DIRECTIONS', contentX, iy + 56);
+        ctx.font = `600 ${Math.round(17 * scale)}px Inter, sans-serif`;
+        ctx.fillText('PREPARATION DIRECTIONS', contentX, iy + Math.round(48 * scale));
 
         ctx.fillStyle = '#4A3528';
-        ctx.font = bodyFont;
-        let pyStep = iy + 98;
+        ctx.font = layout.bodyFont;
+        let pyStep = iy + Math.round(86 * scale);
         if (stepItems.length) {
           stepItems.forEach((line, idx) => {
-            pyStep = wrapCanvasText(ctx, `${idx + 1}. ${line}`, contentX, pyStep, contentW, bodyLine, 4);
+            pyStep = wrapCanvasText(ctx, `${idx + 1}. ${line}`, contentX, pyStep, contentW, layout.bodyLine, 4);
           });
         } else {
-          pyStep = wrapCanvasText(ctx, '—', contentX, pyStep, contentW, bodyLine, 1);
+          pyStep = wrapCanvasText(ctx, '—', contentX, pyStep, contentW, layout.bodyLine, 1);
         }
 
         if (hasSyrup) {
-          const boxTop = pyStep + 24;
+          const boxTop = pyStep + Math.round(22 * scale);
           let sy = boxTop + (isStory ? 34 : 44);
 
           ctx.fillStyle = '#ECE1D1';
           ctx.strokeStyle = '#B89F82';
           ctx.lineWidth = 2;
 
-          ctx.fillRect(boxX, boxTop, boxW, syrupBoxH);
-          ctx.strokeRect(boxX, boxTop, boxW, syrupBoxH);
+          ctx.fillRect(boxX, boxTop, boxW, layout.syrupBoxH);
+          ctx.strokeRect(boxX, boxTop, boxW, layout.syrupBoxH);
 
           const boxPad = isStory ? 24 : 32;
           ctx.fillStyle = '#9A6434';
@@ -2358,94 +2369,87 @@
             });
           }
         } else {
-          const boxTop = pyStep + 32;
-          const boxPad = isStory ? 28 : 34;
+          const boxTop = pyStep + Math.round(26 * scale);
+          const boxPad = Math.round((isStory ? 28 : 34) * scale);
           const innerW = boxW - boxPad * 2;
-          let fy = boxTop + (isStory ? 34 : 42);
+          let fy = boxTop + Math.round((isStory ? 34 : 40) * scale);
 
           ctx.fillStyle = '#ECE1D1';
           ctx.strokeStyle = '#B89F82';
           ctx.lineWidth = 2;
-          ctx.fillRect(boxX, boxTop, boxW, fallbackBoxH);
-          ctx.strokeRect(boxX, boxTop, boxW, fallbackBoxH);
+          ctx.fillRect(boxX, boxTop, boxW, layout.fallbackBoxH);
+          ctx.strokeRect(boxX, boxTop, boxW, layout.fallbackBoxH);
 
           ctx.fillStyle = '#9A6434';
-          ctx.font = '600 15px Inter, sans-serif';
+          ctx.font = `600 ${Math.round(15 * scale)}px Inter, sans-serif`;
           ctx.fillText(matchedPowder ? 'TEA PAIRING & RANKING' : 'TASTING & PAIRING NOTES', boxX + boxPad, fy);
-          fy += isStory ? 34 : 40;
+          fy += Math.round((isStory ? 34 : 38) * scale);
 
           if (matchedPowder) {
             ctx.fillStyle = '#2E1F16';
-            ctx.font = isStory ? '600 32px "Cormorant Garamond", Georgia, serif' : '600 36px "Cormorant Garamond", Georgia, serif';
-            fy = wrapCanvasText(ctx, `${matchedPowder.name}${matchedPowder.score ? ` • ${matchedPowder.score}` : ''}`, boxX + boxPad, fy, innerW, isStory ? 38 : 44, 2);
+            ctx.font = `600 ${Math.round((isStory ? 32 : 35) * scale)}px "Cormorant Garamond", Georgia, serif`;
+            fy = wrapCanvasText(ctx, `${matchedPowder.name}${matchedPowder.score ? ` • ${matchedPowder.score}` : ''}`, boxX + boxPad, fy, innerW, Math.round((isStory ? 38 : 42) * scale), 2);
 
             const meta = [matchedPowder.tea_type, matchedPowder.brand, matchedPowder.best_for ? `Best for ${matchedPowder.best_for}` : ''].filter(Boolean).join(' • ');
             if (meta) {
               ctx.fillStyle = '#4A6B3B';
-              ctx.font = `italic ${isStory ? 21 : 24}px "Cormorant Garamond", Georgia, serif`;
-              fy = wrapCanvasText(ctx, meta, boxX + boxPad, fy + 6, innerW, isStory ? 28 : 32, 2);
+              ctx.font = `italic ${Math.round((isStory ? 21 : 23) * scale)}px "Cormorant Garamond", Georgia, serif`;
+              fy = wrapCanvasText(ctx, meta, boxX + boxPad, fy + 6, innerW, Math.round((isStory ? 28 : 30) * scale), 2);
             }
             if (matchedPowder.note) {
               ctx.fillStyle = '#4A3528';
-              ctx.font = `400 ${isStory ? 23 : 26}px "Cormorant Garamond", Georgia, serif`;
-              fy = wrapCanvasText(ctx, matchedPowder.note, boxX + boxPad, fy + 10, innerW, isStory ? 31 : 36, 3);
+              ctx.font = `400 ${Math.round((isStory ? 23 : 25) * scale)}px "Cormorant Garamond", Georgia, serif`;
+              fy = wrapCanvasText(ctx, matchedPowder.note, boxX + boxPad, fy + 10, innerW, Math.round((isStory ? 31 : 34) * scale), 3);
             }
           } else {
             ctx.fillStyle = '#4A3528';
-            ctx.font = `400 ${isStory ? 23 : 26}px "Cormorant Garamond", Georgia, serif`;
-            fy = wrapCanvasText(ctx, r.matcha_ratio || 'Whisked ceremonial tea served cleanly without syrup.', boxX + boxPad, fy, innerW, isStory ? 31 : 36, 2);
+            ctx.font = `400 ${Math.round((isStory ? 23 : 25) * scale)}px "Cormorant Garamond", Georgia, serif`;
+            fy = wrapCanvasText(ctx, r.matcha_ratio || 'Whisked ceremonial tea served cleanly without syrup.', boxX + boxPad, fy, innerW, Math.round((isStory ? 31 : 34) * scale), 2);
           }
 
           const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 5);
           if (tags.length) {
-            fy += 14;
+            fy += Math.round(14 * scale);
             let tx = boxX + boxPad;
-            ctx.font = '600 13px Inter, sans-serif';
+            ctx.font = `600 ${Math.round(13 * scale)}px Inter, sans-serif`;
             tags.forEach(tag => {
               const label = tag.toUpperCase();
-              const pillW = ctx.measureText(label).width + 24;
+              const pillW = ctx.measureText(label).width + Math.round(24 * scale);
               if (tx + pillW > boxX + boxW - boxPad) {
                 tx = boxX + boxPad;
-                fy += 42;
+                fy += Math.round(42 * scale);
               }
               ctx.fillStyle = '#FCF9F4';
               ctx.strokeStyle = '#B89F82';
               ctx.lineWidth = 1.4;
-              ctx.fillRect(tx, fy, pillW, 32);
-              ctx.strokeRect(tx, fy, pillW, 32);
+              ctx.fillRect(tx, fy, pillW, Math.round(32 * scale));
+              ctx.strokeRect(tx, fy, pillW, Math.round(32 * scale));
               ctx.fillStyle = '#4A3528';
-              ctx.fillText(label, tx + 12, fy + 21);
-              tx += pillW + 10;
+              ctx.fillText(label, tx + Math.round(12 * scale), fy + Math.round(21 * scale));
+              tx += pillW + Math.round(10 * scale);
             });
-            fy += 48;
+            fy += Math.round(48 * scale);
           }
 
           const swapText = str(r.temp).toLowerCase().includes('iced')
             ? 'Swap: Try steamed milk for hot, or add a splash of oat milk.'
             : 'Swap: Pour over ice for a cold latte, or top with cold foam.';
           ctx.fillStyle = '#735A48';
-          ctx.font = `italic ${isStory ? 22 : 25}px "Cormorant Garamond", Georgia, serif`;
-          wrapCanvasText(ctx, swapText, boxX + boxPad, fy + 8, innerW, isStory ? 30 : 34, 2);
+          ctx.font = `italic ${Math.round((isStory ? 22 : 24) * scale)}px "Cormorant Garamond", Georgia, serif`;
+          wrapCanvasText(ctx, swapText, boxX + boxPad, fy + 8, innerW, Math.round((isStory ? 30 : 32) * scale), 2);
 
-          if (isStory) {
-            const footerTop = Math.max(boxTop + fallbackBoxH + 34, H - marginX - 150);
+          if (isStory && sprigImg) {
+            const footerTop = Math.max(boxTop + layout.fallbackBoxH + 28, H - marginX - 116);
             ctx.strokeStyle = '#D9C9B4';
             ctx.beginPath();
             ctx.moveTo(contentX, footerTop);
             ctx.lineTo(W - contentX, footerTop);
             ctx.stroke();
 
-            if (sprigImg) {
-              ctx.save();
-              ctx.globalAlpha = 0.85;
-              drawImageCover(ctx, sprigImg, W / 2 - 36, footerTop + 16, 72, 72);
-              ctx.restore();
-            }
-            ctx.fillStyle = '#947B68';
-            ctx.font = '500 15px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('sindus-matcha-book.vercel.app', W / 2, footerTop + (sprigImg ? 112 : 42));
-            ctx.textAlign = 'left';
+            ctx.save();
+            ctx.globalAlpha = 0.85;
+            drawImageCover(ctx, sprigImg, W / 2 - 38, footerTop + 16, 76, 76);
+            ctx.restore();
           }
         }
 
