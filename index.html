@@ -312,7 +312,10 @@
     .card-body { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; }
     .card-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
     .card-index { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brass); }
+    .card-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
     .temp-badge { background: var(--bg-sidebar); border: 1px solid var(--border-strong); padding: 2px 8px; border-radius: 2px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-deep); }
+    .tea-type-badge { background: var(--matcha-soft); border: 1px solid var(--matcha-deep); padding: 2px 7px; border-radius: 2px; font-size: 9px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--matcha-deep); }
+    .tea-type-badge.hojicha { background: var(--amber-soft); border-color: var(--brass); color: var(--brass); }
 
     .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
     .card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.15; font-weight: 600; margin: 0; color: var(--ink-deep); flex: 1; min-width: 0; }
@@ -526,6 +529,8 @@
     .syrup-box { background: var(--bg-sidebar); border: 1px solid var(--border-strong); border-radius: 4px; padding: 16px; margin-top: 12px; }
     .syrup-recipe-block { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
 
+    .form-row-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    @media (min-width: 560px) { .form-row-2 { grid-template-columns: 1fr 1fr; } }
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; color: var(--ink-deep); }
     .form-control { width: 100%; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--bg-sidebar); color: var(--ink-deep); font-family: inherit; font-size: 15px; }
@@ -634,7 +639,7 @@
           <div>
             <div class="chapter-kicker">Chapter I &nbsp;•&nbsp; Compendium Archive</div>
             <h2 class="chapter-title">The <em>Drink</em> Index</h2>
-            <p class="chapter-subtitle">Browse every recorded latte, cloud, fizz, and saved inspiration.</p>
+            <p class="chapter-subtitle">Browse every recorded matcha or hojicha latte, cloud, fizz, and saved inspiration.</p>
           </div>
           <div class="header-actions">
             <button type="button" class="btn-editorial social" onclick="openSocialModal()">Import Social Link</button>
@@ -645,7 +650,7 @@
 
         <div class="search-wrap">
           <span class="search-icon">⌕</span>
-          <input type="text" id="searchInput" class="search-box" placeholder="Search by drink title, botanical, or syrup..." oninput="renderRecipes()" />
+          <input type="text" id="searchInput" class="search-box" placeholder="Search by drink title, hojicha, matcha, or syrup..." oninput="renderRecipes()" />
         </div>
 
         <section class="mood-panel">
@@ -735,7 +740,10 @@
   <div id="detailModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'detailModal')">
     <div class="modal-sheet">
       <div class="modal-top">
-        <span id="detailTemp" class="mini-sticker"></span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span id="detailTeaType" class="tea-type-badge"></span>
+          <span id="detailTemp" class="mini-sticker"></span>
+        </div>
         <div class="modal-top-actions">
           <button type="button" class="btn-editorial subtle" onclick="openEditRecipeModal()">Edit Entry</button>
           <button type="button" class="btn-editorial subtle" onclick="triggerRecipePhotoUpload()">Upload Photo</button>
@@ -756,7 +764,7 @@
         <button type="button" class="btn-close" onclick="closeModal('cardFormatModal')">✕</button>
       </div>
       <p class="confirm-body" style="margin-bottom:14px;">
-        Export this recipe card as a 4×6 print sheet or a 9×16 story post. Non-syrup drinks automatically feature a Tea Pairing &amp; Tasting Notes card with a watercolor sprig footer.
+        Export this <span id="exportCardKindLabel">matcha</span> recipe card as a 4×6 print sheet or a 9×16 story post. Cards show the photo, ingredients (including the tea used), steps, and the syrup recipe—or the tea’s ranking when no syrup is paired.
       </p>
       <div class="export-option-grid">
         <button type="button" id="exportPrintBtn" class="export-option-card" onclick="exportActiveRecipeCard('print')">
@@ -805,19 +813,33 @@
       </div>
       <form id="recipeForm" onsubmit="submitRecipe(event)">
         <div class="form-group"><label>Drink Title *</label><input type="text" id="fName" class="form-control" required /></div>
-        <div class="form-group"><label>Tags</label><div class="tag-row" id="formTagSelector"></div></div>
-        <div class="form-group">
-          <label>Serving Style *</label>
-          <select id="fTemp" class="form-control">
-            <option value="Iced">Iced</option>
-            <option value="Hot">Hot</option>
-            <option value="Hot / Iced">Hot / Iced</option>
-            <option value="Cloud / Foam">Cloud / Foam</option>
-            <option value="Fizzy">Fizzy</option>
-          </select>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Recipe Card / Tea Base *</label>
+            <select id="fTeaType" class="form-control" onchange="syncTeaPairingOptions()">
+              <option value="Matcha">Matcha Recipe Card</option>
+              <option value="Hojicha">Hojicha Recipe Card</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Serving Style *</label>
+            <select id="fTemp" class="form-control">
+              <option value="Iced">Iced</option>
+              <option value="Hot">Hot</option>
+              <option value="Hot / Iced">Hot / Iced</option>
+              <option value="Cloud / Foam">Cloud / Foam</option>
+              <option value="Fizzy">Fizzy</option>
+            </select>
+          </div>
         </div>
+        <div class="form-group">
+          <label>Matcha / Hojicha Powder Used</label>
+          <select id="fTeaPairing" class="form-control" onchange="toggleCustomTeaPairingInput()"></select>
+          <input type="text" id="fTeaPairingCustom" class="form-control" style="display:none;margin-top:8px;" placeholder="Type custom matcha or hojicha tin name..." />
+        </div>
+        <div class="form-group"><label>Tags</label><div class="tag-row" id="formTagSelector"></div></div>
         <div class="form-group"><label>Drink Photo (Optional)</label><input type="file" id="fPhoto" class="form-control" accept="image/*" /></div>
-        <div class="form-group"><label>Matcha Ratio &amp; Temperature</label><input type="text" id="fRatio" class="form-control" /></div>
+        <div class="form-group"><label>Tea Ratio &amp; Temperature</label><input type="text" id="fRatio" class="form-control" /></div>
         <div class="form-group"><label>Ingredients *</label><textarea id="fIngredients" class="form-control" required></textarea></div>
         <div class="form-group"><label>Method *</label><textarea id="fSteps" class="form-control" required></textarea></div>
         <div class="form-group"><label>Social Link (Optional)</label><input type="url" id="fSourceUrl" class="form-control" placeholder="https://..." /></div>
@@ -838,6 +860,13 @@
       </div>
       <form id="socialForm" onsubmit="submitSocialInspiration(event)">
         <div class="form-group"><label>Drink Title *</label><input type="text" id="socName" class="form-control" required placeholder="e.g., Pistachio Cream Matcha" /></div>
+        <div class="form-group">
+          <label>Recipe Card / Tea Base</label>
+          <select id="socTeaType" class="form-control">
+            <option value="Matcha">Matcha Recipe Card</option>
+            <option value="Hojicha">Hojicha Recipe Card</option>
+          </select>
+        </div>
         <div class="form-group"><label>Instagram / TikTok URL</label><input type="url" id="socUrl" class="form-control" placeholder="https://www.instagram.com/..." /></div>
         <div class="form-group"><label>Caption / Observed Ingredients</label><textarea id="socNotes" class="form-control" placeholder="Paste recipe notes or syrup ideas from the post..."></textarea></div>
         <button type="submit" class="btn-submit">Add to Drink Index</button>
@@ -913,12 +942,12 @@
     };
 
     const STARTER_RECIPES = [
-      { name: "Spiced Maple Pecan Matcha Cloud", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", syrup_name: "Maple Pecan Syrup", photo_url: "", card_crop: null },
-      { name: "Cookie Butter Matcha Latte", tags: "Fall, Winter, Hot / Iced, Sweet, Nutty", temp: "Hot / Iced", matcha_ratio: "3.5g matcha + 35ml water", ingredients: "• 3.5g matcha\n• 1 tbsp cookie butter\n• 140ml milk\n• Ice (if serving iced)", steps: "1. Swirl cookie butter into cup.\n2. Add milk (steamed for hot, chilled over ice for iced).\n3. Top with whisked matcha.", syrup_name: "Speculoos Reduction", photo_url: "", card_crop: null },
-      { name: "Lavender Honey Matcha", tags: "Spring, Iced, Herbal, Sweet", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 3g matcha\n• 15ml lavender honey syrup\n• 140ml milk", steps: "1. Whisk matcha.\n2. Stir syrup into milk.\n3. Combine over ice.", syrup_name: "Lavender Honey Syrup", photo_url: "", card_crop: null },
-      { name: "Strawberry Cloud Matcha", tags: "Spring, Summer, Iced, Cloud / Foam, Fruity", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• Strawberry purée\n• 120ml milk\n• 3g matcha", steps: "1. Spoon purée at base.\n2. Add ice and milk.\n3. Float matcha.", syrup_name: "Strawberry Compote", photo_url: "", card_crop: null },
-      { name: "Black Sesame Latte", tags: "Fall, Winter, Hot / Iced, Nutty, Umami", temp: "Hot / Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml milk\n• Ice (if serving iced)", steps: "1. Whisk sesame with milk.\n2. Fold in whisked matcha.", syrup_name: "Ginger-Cardamom-Cinnamon Syrup", photo_url: "", card_crop: null },
-      { name: "Yuzu Matcha Fizz", tags: "Summer, Fizzy, Tangy, Fruity", temp: "Fizzy", matcha_ratio: "2.5g matcha + 30ml water", ingredients: "• 15ml yuzu juice\n• Sparkling water\n• 2.5g matcha", steps: "1. Add yuzu and ice.\n2. Top with sparkling water.\n3. Float matcha.", syrup_name: "Blackberry Reduction", photo_url: "", card_crop: null }
+      { name: "Spiced Maple Pecan Matcha Cloud", tea_type: "Matcha", tea_pairing: "First-Harvest Samidori", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", syrup_name: "Maple Pecan Syrup", photo_url: "", card_crop: null },
+      { name: "Cookie Butter Matcha Latte", tea_type: "Matcha", tea_pairing: "Daily Whisk Tin", tags: "Fall, Winter, Hot / Iced, Sweet, Nutty", temp: "Hot / Iced", matcha_ratio: "3.5g matcha + 35ml water", ingredients: "• 3.5g matcha\n• 1 tbsp cookie butter\n• 140ml milk\n• Ice (if serving iced)", steps: "1. Swirl cookie butter into cup.\n2. Add milk (steamed for hot, chilled over ice for iced).\n3. Top with whisked matcha.", syrup_name: "Speculoos Reduction", photo_url: "", card_crop: null },
+      { name: "Lavender Honey Matcha", tea_type: "Matcha", tea_pairing: "Uji Ceremonial Lot", tags: "Spring, Iced, Herbal, Sweet", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• 3g matcha\n• 15ml lavender honey syrup\n• 140ml milk", steps: "1. Whisk matcha.\n2. Stir syrup into milk.\n3. Combine over ice.", syrup_name: "Lavender Honey Syrup", photo_url: "", card_crop: null },
+      { name: "Strawberry Cloud Matcha", tea_type: "Matcha", tea_pairing: "First-Harvest Samidori", tags: "Spring, Summer, Iced, Cloud / Foam, Fruity", temp: "Iced", matcha_ratio: "3g matcha + 35ml water", ingredients: "• Strawberry purée\n• 120ml milk\n• 3g matcha", steps: "1. Spoon purée at base.\n2. Add ice and milk.\n3. Float matcha.", syrup_name: "Strawberry Compote", photo_url: "", card_crop: null },
+      { name: "Black Sesame Latte", tea_type: "Hojicha", tea_pairing: "Roasted Houjicha Blend", tags: "Fall, Winter, Hot / Iced, Nutty, Umami", temp: "Hot / Iced", matcha_ratio: "3g hojicha + 35ml water", ingredients: "• 1 tbsp black sesame paste\n• 160ml milk\n• Ice (if serving iced)", steps: "1. Whisk sesame with milk.\n2. Fold in whisked hojicha.", syrup_name: "Ginger-Cardamom-Cinnamon Syrup", photo_url: "", card_crop: null },
+      { name: "Yuzu Matcha Fizz", tea_type: "Matcha", tea_pairing: "Daily Whisk Tin", tags: "Summer, Fizzy, Tangy, Fruity", temp: "Fizzy", matcha_ratio: "2.5g matcha + 30ml water", ingredients: "• 15ml yuzu juice\n• Sparkling water\n• 2.5g matcha", steps: "1. Add yuzu and ice.\n2. Top with sparkling water.\n3. Float matcha.", syrup_name: "Blackberry Reduction", photo_url: "", card_crop: null }
     ];
 
     const STARTER_SYRUPS = [
@@ -1038,6 +1067,16 @@
       return 'Matcha';
     }
 
+    function inferRecipeTeaType(raw) {
+      const explicit = str(raw?.tea_type || raw?.card_type || raw?.tea_base || raw?.base_tea).trim();
+      if (explicit) return normalizeTeaType(explicit);
+      const pairing = str(raw?.tea_pairing).toLowerCase();
+      if (pairing.includes('hojicha') || pairing.includes('houjicha')) return 'Hojicha';
+      const hay = `${str(raw?.name)} ${str(raw?.ingredients)} ${str(raw?.matcha_ratio)}`.toLowerCase();
+      if (hay.includes('hojicha') || hay.includes('houjicha')) return 'Hojicha';
+      return 'Matcha';
+    }
+
     function normalizeImageUrl(rawUrl) {
       const u = str(rawUrl).trim();
       if (!u) return '';
@@ -1112,14 +1151,17 @@
 
     function normalizeRecipe(raw) {
       if (!raw || typeof raw !== 'object') {
-        return { name: str(raw), tags: '', temp: 'Iced', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '', card_crop: null };
+        return { name: str(raw), tea_type: 'Matcha', tea_pairing: '', tags: '', temp: 'Iced', matcha_ratio: '', ingredients: '', steps: '', syrup_name: '', source_url: '', photo_url: '', card_crop: null };
       }
       const rawTemp = str(raw.temp).trim();
       const cleanTemp = (!rawTemp || /^\d+$/.test(rawTemp)) ? 'Iced' : rawTemp;
+      const teaPairing = str(raw.tea_pairing || raw.powder_name || '').trim();
       return {
         ...raw,
         id: str(raw.id),
         name: str(raw.name || raw.title),
+        tea_type: inferRecipeTeaType({ ...raw, tea_pairing: teaPairing }),
+        tea_pairing: teaPairing,
         tags: str(raw.tags),
         temp: cleanTemp,
         matcha_ratio: str(raw.matcha_ratio),
@@ -1162,6 +1204,58 @@
         best_for: str(raw.best_for),
         note: str(raw.note)
       };
+    }
+
+    function syncTeaPairingOptions(selectedValue = '') {
+      const selectEl = document.getElementById('fTeaPairing');
+      const customEl = document.getElementById('fTeaPairingCustom');
+      if (!selectEl) return;
+      const teaType = normalizeTeaType(document.getElementById('fTeaType')?.value);
+      const powders = allPowders.map(normalizePowder);
+      const matching = powders.filter(p => p.tea_type === teaType);
+      const other = powders.filter(p => p.tea_type !== teaType);
+      const ordered = [...matching, ...other];
+
+      const options = [
+        `<option value="">Auto-match from recipe / rankings</option>`,
+        ...ordered.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)} (${escapeHtml(p.tea_type)}${p.score ? ` • ${escapeHtml(p.score)}` : ''})</option>`),
+        `<option value="__custom__">Other / Type custom powder name...</option>`
+      ];
+      selectEl.innerHTML = options.join('');
+
+      const trimmed = str(selectedValue).trim();
+      if (!trimmed) {
+        selectEl.value = '';
+        if (customEl) { customEl.style.display = 'none'; customEl.value = ''; }
+        return;
+      }
+
+      const existsInList = ordered.some(p => p.name.toLowerCase() === trimmed.toLowerCase());
+      if (existsInList) {
+        const matched = ordered.find(p => p.name.toLowerCase() === trimmed.toLowerCase());
+        selectEl.value = matched.name;
+        if (customEl) { customEl.style.display = 'none'; customEl.value = ''; }
+      } else {
+        selectEl.value = '__custom__';
+        if (customEl) { customEl.style.display = 'block'; customEl.value = trimmed; }
+      }
+    }
+
+    function toggleCustomTeaPairingInput() {
+      const selectEl = document.getElementById('fTeaPairing');
+      const customEl = document.getElementById('fTeaPairingCustom');
+      if (!selectEl || !customEl) return;
+      const isCustom = selectEl.value === '__custom__';
+      customEl.style.display = isCustom ? 'block' : 'none';
+      if (isCustom) customEl.focus();
+    }
+
+    function getFormTeaPairingValue() {
+      const selectEl = document.getElementById('fTeaPairing');
+      const customEl = document.getElementById('fTeaPairingCustom');
+      if (!selectEl) return '';
+      if (selectEl.value === '__custom__') return str(customEl?.value).trim();
+      return str(selectEl.value).trim();
     }
 
     function loadStoredPhotos() {
@@ -1234,15 +1328,32 @@
     }
 
     function findMatchingPowder(recipe) {
+      const powders = allPowders.map(normalizePowder);
+      const explicitPairing = str(recipe?.tea_pairing).toLowerCase().trim();
+      if (explicitPairing) {
+        const pairedMatch = powders.find(p => p.name.toLowerCase() === explicitPairing)
+          || powders.find(p => p.name.toLowerCase().includes(explicitPairing) || explicitPairing.includes(p.name.toLowerCase()));
+        if (pairedMatch) return pairedMatch;
+      }
+
       const hay = `${str(recipe?.name)} ${str(recipe?.ingredients)} ${str(recipe?.matcha_ratio)}`.toLowerCase();
       if (!hay.trim()) return null;
-      const powders = allPowders.map(normalizePowder);
       const exact = powders.find(p => p.name && hay.includes(p.name.toLowerCase()));
       if (exact) return exact;
-      if (hay.includes('hojicha') || hay.includes('houjicha')) {
+      const teaType = inferRecipeTeaType(recipe);
+      if (teaType === 'Hojicha' || hay.includes('hojicha') || hay.includes('houjicha')) {
         return powders.find(p => p.tea_type === 'Hojicha') || null;
       }
       return null;
+    }
+
+    function buildCardIngredients(recipe, matchedPowder) {
+      const base = parseToItems(recipe?.ingredients);
+      const powderLabel = str(recipe?.tea_pairing).trim() || matchedPowder?.name || '';
+      if (!powderLabel) return base;
+      const lowerBase = base.join(' ').toLowerCase();
+      if (lowerBase.includes(powderLabel.toLowerCase())) return base;
+      return [`Tea / Powder: ${powderLabel}`, ...base];
     }
 
     function syncSyrupDatalist() {
@@ -1284,7 +1395,7 @@
       if (hay.includes('yuzu') || hay.includes('citrus') || hay.includes('tangy')) {
         return { top: [246, 204, 104], bottom: [244, 162, 128], rim: [224, 174, 72] };
       }
-      if (hay.includes('maple') || hay.includes('pecan') || hay.includes('cookie') || hay.includes('sesame') || hay.includes('nutty') || hay.includes('ginger')) {
+      if (inferRecipeTeaType(recipe) === 'Hojicha' || hay.includes('maple') || hay.includes('pecan') || hay.includes('cookie') || hay.includes('sesame') || hay.includes('nutty') || hay.includes('ginger')) {
         return { top: [216, 166, 134], bottom: [238, 204, 172], rim: [176, 122, 92] };
       }
       if (hay.includes('lavender') || hay.includes('herbal')) {
@@ -1329,7 +1440,7 @@
     }
 
     function getDrinkWatercolorDataUrl(recipe) {
-      const key = `${str(recipe.name)}|${str(recipe.temp)}|${str(recipe.tags)}|${str(recipe.syrup_name)}`;
+      const key = `${str(recipe.name)}|${inferRecipeTeaType(recipe)}|${str(recipe.temp)}|${str(recipe.tags)}|${str(recipe.syrup_name)}`;
       if (watercolorCache.has(key)) return watercolorCache.get(key);
 
       const W = 280, H = 280;
@@ -1682,30 +1793,36 @@
       const nonTempFilters = [...activeTags].filter(t => !TAG_GROUPS.temp.includes(t));
 
       const filtered = allRecipes.filter(r => {
+        const teaType = inferRecipeTeaType(r);
         const tagStr = str(r.tags).toLowerCase();
         const okOtherTags = nonTempFilters.every(t => tagStr.includes(str(t).toLowerCase()));
         const okTempTags = tempFilters.every(t => matchesTempFilter(r, t));
-        const okSearch = !q || `${str(r.name)} ${str(r.tags)} ${str(r.temp)} ${str(r.syrup_name)}`.toLowerCase().includes(q);
+        const okSearch = !q || `${str(r.name)} ${teaType} ${str(r.tea_pairing)} ${str(r.tags)} ${str(r.temp)} ${str(r.syrup_name)}`.toLowerCase().includes(q);
         return okOtherTags && okTempTags && okSearch;
       });
       window._currentFiltered = filtered;
       document.getElementById('recipeCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'Entry' : 'Entries'}`;
 
       document.getElementById('recipeGrid').innerHTML = filtered.map((r, idx) => {
+        const teaType = inferRecipeTeaType(r);
         const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
         const swatchSrc = getRecipePhoto(r) || getDrinkWatercolorDataUrl(r);
+        const defaultRatio = teaType === 'Hojicha' ? 'Roasted Hojicha Tea' : 'Ceremonial Grade Matcha';
         return `
           <article class="card" onclick="openRecipe(${idx})">
             <div class="card-body">
               <div class="card-top-row">
                 <span class="card-index">Plate No. ${String(idx + 1).padStart(2, '0')}</span>
-                <span class="temp-badge">${escapeHtml(r.temp || 'Matcha')}</span>
+                <div class="card-badges">
+                  <span class="tea-type-badge ${teaType === 'Hojicha' ? 'hojicha' : ''}">${escapeHtml(teaType)}</span>
+                  <span class="temp-badge">${escapeHtml(r.temp || teaType)}</span>
+                </div>
               </div>
               <div class="card-title-row">
                 <h3 class="card-title">${escapeHtml(r.name)}</h3>
                 <img class="card-swatch" src="${escapeHtml(swatchSrc)}" alt="" onerror="handleSwatchImgError(this, ${idx})" />
               </div>
-              <div class="card-ratio">${escapeHtml(r.matcha_ratio || 'Ceremonial Grade Matcha')}</div>
+              <div class="card-ratio">${escapeHtml(r.matcha_ratio || r.tea_pairing || defaultRatio)}</div>
               ${tags.length ? `<div class="card-tags">${tags.map(t => `<span class="mini-sticker">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
               ${r.syrup_name ? `<div class="syrup-indicator">${escapeHtml(r.syrup_name)}<span>Syrup</span></div>` : ''}
             </div>
@@ -1947,11 +2064,17 @@
     }
 
     function renderDetailContent(r) {
-      document.getElementById('detailTemp').textContent = str(r.temp) || 'Matcha';
+      const teaType = inferRecipeTeaType(r);
+      const teaBadgeEl = document.getElementById('detailTeaType');
+      teaBadgeEl.textContent = `${teaType} Card`;
+      teaBadgeEl.className = `tea-type-badge ${teaType === 'Hojicha' ? 'hojicha' : ''}`;
+      document.getElementById('detailTemp').textContent = str(r.temp) || teaType;
       const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean);
       const customPhoto = getRecipePhoto(r);
       const swatchSrc = customPhoto || getDrinkWatercolorDataUrl(r);
       const matchedSyrup = findMatchingSyrup(r.syrup_name);
+      const matchedPowder = findMatchingPowder(r);
+      const ingredientsForView = buildCardIngredients(r, matchedPowder).join('\n');
 
       const syrupSectionHtml = r.syrup_name ? `
         <div class="syrup-box">
@@ -1967,11 +2090,19 @@
             </div>
           ` : ''}
         </div>
-      ` : '';
+      ` : (matchedPowder ? `
+        <div class="syrup-box">
+          <div class="card-index">${escapeHtml(teaType)} Ranking</div>
+          <h4 style="margin:4px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;">${escapeHtml(matchedPowder.name)}${matchedPowder.score ? ` • ${escapeHtml(matchedPowder.score)}` : ''}</h4>
+          ${matchedPowder.note ? `<p class="detail-text" style="margin-top:8px;">${escapeHtml(matchedPowder.note)}</p>` : ''}
+        </div>
+      ` : '');
 
       const sourceLinkHtml = r.source_url
         ? `<div class="detail-section"><h4>Social Reference</h4><p class="detail-text"><a href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--matcha-deep);">${escapeHtml(r.source_url)}</a></p></div>`
         : '';
+
+      const pairingText = r.tea_pairing || matchedPowder?.name || (teaType === 'Hojicha' ? 'Roasted Hojicha Tea' : '3g ceremonial matcha + 35ml water');
 
       document.getElementById('detailContent').innerHTML = `
         <div class="detail-header">
@@ -1985,8 +2116,8 @@
           </div>
         </div>
         <div style="margin-bottom:14px;">${tags.map(t => `<span class="mini-sticker" style="margin-right:5px;margin-bottom:5px;">${escapeHtml(t)}</span>`).join('')}</div>
-        <div class="detail-section"><h4>Proportion &amp; Temperature</h4><p class="detail-text">${escapeHtml(r.matcha_ratio || '3g ceremonial matcha + 35ml water')}</p></div>
-        <div class="detail-section"><h4>Ingredients</h4>${renderList(r.ingredients, 'ul')}</div>
+        <div class="detail-section"><h4>${escapeHtml(teaType)} Pairing &amp; Proportion</h4><p class="detail-text"><strong>Tea:</strong> ${escapeHtml(pairingText)}${matchedPowder?.score ? ` (${escapeHtml(matchedPowder.score)})` : ''}${r.matcha_ratio ? `\n<strong>Ratio:</strong> ${escapeHtml(r.matcha_ratio)}` : ''}</p></div>
+        <div class="detail-section"><h4>Ingredients</h4>${renderList(ingredientsForView, 'ul')}</div>
         <div class="detail-section"><h4>Preparation Steps</h4>${renderList(r.steps, 'ol')}</div>
         ${sourceLinkHtml}
         ${syrupSectionHtml}
@@ -2003,6 +2134,9 @@
 
     function openCardFormatModal() {
       if (!activeDetailRecipe) return;
+      const teaType = inferRecipeTeaType(activeDetailRecipe);
+      const labelEl = document.getElementById('exportCardKindLabel');
+      if (labelEl) labelEl.textContent = teaType.toLowerCase();
       document.getElementById('cardFormatModal').classList.add('open');
     }
 
@@ -2074,6 +2208,7 @@
     }
 
     function computeFallbackBoxHeight(mctx, r, matchedPowder, boxW, scale = 1) {
+      const teaType = inferRecipeTeaType(r);
       const boxPad = Math.round(34 * scale);
       const innerW = boxW - boxPad * 2;
       const titleFont = `600 ${Math.round(36 * scale)}px "Cormorant Garamond", Georgia, serif`;
@@ -2098,8 +2233,11 @@
           h += measureWrappedLines(mctx, matchedPowder.note, innerW, 3).length * bodyLine + 10;
         }
       } else {
+        const fallbackNote = r.tea_pairing
+          ? `${r.tea_pairing} • ${r.matcha_ratio || `${teaType} preparation`}`
+          : (r.matcha_ratio || `Whisked ${teaType.toLowerCase()} served cleanly without syrup.`);
         mctx.font = bodyFont;
-        h += measureWrappedLines(mctx, r.matcha_ratio || 'Whisked ceremonial tea served cleanly without syrup.', innerW, 2).length * bodyLine + 8;
+        h += measureWrappedLines(mctx, fallbackNote, innerW, 2).length * bodyLine + 8;
       }
 
       if (tags.length) {
@@ -2115,6 +2253,7 @@
       const r = activeDetailRecipe;
       if (!r) return;
       const isStory = format === 'story';
+      const teaType = inferRecipeTeaType(r);
       const btn = document.getElementById('exportCardBtn');
       const printBtn = document.getElementById('exportPrintBtn');
       const storyBtn = document.getElementById('exportStoryBtn');
@@ -2128,8 +2267,8 @@
         const targetH = isStory ? 1920 : 1800;
         const matchedSyrup = findMatchingSyrup(r.syrup_name);
         const hasSyrup = Boolean(str(r.syrup_name).trim() || matchedSyrup);
-        const matchedPowder = !hasSyrup ? findMatchingPowder(r) : null;
-        const ingredientItems = parseToItems(r.ingredients);
+        const matchedPowder = findMatchingPowder(r);
+        const ingredientItems = buildCardIngredients(r, matchedPowder);
         const stepItems = parseToItems(r.steps);
         const syrupIngredientItems = matchedSyrup ? parseToItems(matchedSyrup.ingredients) : [];
         const syrupStepItems = matchedSyrup ? parseToItems(matchedSyrup.steps) : [];
@@ -2167,7 +2306,12 @@
         const contentW = W - contentX * 2;
         const boxX = isStory ? 104 : 118;
         const boxW = W - boxX * 2;
-        const metaText = [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  ');
+        const pairingSummary = matchedPowder?.score
+          ? `${r.tea_pairing || matchedPowder.name} (${matchedPowder.score})`
+          : r.tea_pairing;
+        const metaText = hasSyrup
+          ? [teaType, pairingSummary, r.temp, r.matcha_ratio, `Syrup: ${r.syrup_name}`].filter(Boolean).join('  •  ')
+          : [teaType, pairingSummary, r.temp, r.matcha_ratio].filter(Boolean).join('  •  ');
 
         function measureLayout(scale) {
           const photoFrameSide = isStory ? Math.round(440 * scale) : Math.round(500 * scale);
@@ -2180,7 +2324,7 @@
 
           let y = customPhoto ? (marginX + Math.round(112 * scale) + photoFrameSide + Math.round(44 * scale)) : (marginX + Math.round(356 * scale));
           mctx.font = titleFont;
-          y += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - marginX * 2 - 90, 2).length * titleLine;
+          y += measureWrappedLines(mctx, r.name || `${teaType} Drink`, W - marginX * 2 - 90, 2).length * titleLine;
           mctx.font = metaFont;
           y += Math.round(14 * scale) + measureWrappedLines(mctx, metaText, W - marginX * 2 - 110, 2).length * metaLine;
           y += Math.round(96 * scale);
@@ -2209,7 +2353,7 @@
         let scale = 1;
         let layout = measureLayout(scale);
         if (!isStory && layout.totalH > targetH) {
-          scale = Math.max(0.74, (targetH - marginX - 24) / layout.totalH);
+          scale = Math.max(0.68, (targetH - marginX - 24) / layout.totalH);
           layout = measureLayout(scale);
         }
 
@@ -2232,9 +2376,10 @@
         ctx.fillStyle = '#9A6434';
         ctx.font = `600 ${Math.round(18 * scale)}px Inter, sans-serif`;
         ctx.textAlign = 'center';
+        const cardKindUpper = teaType.toUpperCase();
         const headerLabel = isStory
-          ? "SINDU'S MATCHA BOOK  •  STORY RECIPE (9×16)"
-          : "SINDU'S MATCHA BOOK  •  PRINT RECIPE CARD (4×6)";
+          ? `SINDU'S MATCHA BOOK  •  ${cardKindUpper} STORY (9×16)`
+          : `SINDU'S MATCHA BOOK  •  ${cardKindUpper} CARD (4×6)`;
         ctx.fillText(headerLabel, W / 2, marginX + Math.round(74 * scale));
 
         let y;
@@ -2256,7 +2401,7 @@
           ctx.strokeRect(px, py, pw, ph);
           ctx.fillStyle = '#2E1F16';
           ctx.font = layout.titleFont;
-          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, py + ph + Math.round(46 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
+          y = wrapCanvasText(ctx, r.name || `${teaType} Drink`, W / 2, py + ph + Math.round(46 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
         } else {
           const cy = marginX + Math.round(202 * scale);
           const radius = Math.round((isStory ? 84 : 92) * scale);
@@ -2273,10 +2418,10 @@
           ctx.stroke();
           ctx.fillStyle = '#2E1F16';
           ctx.font = layout.titleFont;
-          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, cy + radius + Math.round(58 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
+          y = wrapCanvasText(ctx, r.name || `${teaType} Drink`, W / 2, cy + radius + Math.round(58 * scale), W - marginX * 2 - 90, layout.titleLine, 2);
         }
 
-        ctx.fillStyle = '#4A6B3B';
+        ctx.fillStyle = teaType === 'Hojicha' ? '#9A6434' : '#4A6B3B';
         ctx.font = layout.metaFont;
         y = wrapCanvasText(ctx, metaText, W / 2, y + Math.round(14 * scale), W - marginX * 2 - 110, layout.metaLine, 2);
 
@@ -2382,7 +2527,7 @@
 
           ctx.fillStyle = '#9A6434';
           ctx.font = `600 ${Math.round(15 * scale)}px Inter, sans-serif`;
-          ctx.fillText(matchedPowder ? 'TEA PAIRING & RANKING' : 'TASTING & PAIRING NOTES', boxX + boxPad, fy);
+          ctx.fillText(matchedPowder ? `${cardKindUpper} RANKING & PAIRING` : `${cardKindUpper} TASTING NOTES`, boxX + boxPad, fy);
           fy += Math.round((isStory ? 34 : 38) * scale);
 
           if (matchedPowder) {
@@ -2392,7 +2537,7 @@
 
             const meta = [matchedPowder.tea_type, matchedPowder.brand, matchedPowder.best_for ? `Best for ${matchedPowder.best_for}` : ''].filter(Boolean).join(' • ');
             if (meta) {
-              ctx.fillStyle = '#4A6B3B';
+              ctx.fillStyle = teaType === 'Hojicha' ? '#9A6434' : '#4A6B3B';
               ctx.font = `italic ${Math.round((isStory ? 21 : 23) * scale)}px "Cormorant Garamond", Georgia, serif`;
               fy = wrapCanvasText(ctx, meta, boxX + boxPad, fy + 6, innerW, Math.round((isStory ? 28 : 30) * scale), 2);
             }
@@ -2402,9 +2547,12 @@
               fy = wrapCanvasText(ctx, matchedPowder.note, boxX + boxPad, fy + 10, innerW, Math.round((isStory ? 31 : 34) * scale), 3);
             }
           } else {
+            const fallbackNote = r.tea_pairing
+              ? `${r.tea_pairing} • ${r.matcha_ratio || `${teaType} preparation`}`
+              : (r.matcha_ratio || `Whisked ${teaType.toLowerCase()} served cleanly without syrup.`);
             ctx.fillStyle = '#4A3528';
             ctx.font = `400 ${Math.round((isStory ? 23 : 25) * scale)}px "Cormorant Garamond", Georgia, serif`;
-            fy = wrapCanvasText(ctx, r.matcha_ratio || 'Whisked ceremonial tea served cleanly without syrup.', boxX + boxPad, fy, innerW, Math.round((isStory ? 31 : 34) * scale), 2);
+            fy = wrapCanvasText(ctx, fallbackNote, boxX + boxPad, fy, innerW, Math.round((isStory ? 31 : 34) * scale), 2);
           }
 
           const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 5);
@@ -2438,7 +2586,7 @@
           ctx.font = `italic ${Math.round((isStory ? 22 : 24) * scale)}px "Cormorant Garamond", Georgia, serif`;
           wrapCanvasText(ctx, swapText, boxX + boxPad, fy + 8, innerW, Math.round((isStory ? 30 : 32) * scale), 2);
 
-          if (isStory && sprigImg) {
+          if (isStory && sprigImg && (boxTop + layout.fallbackBoxH + 110 <= H - marginX)) {
             const footerTop = Math.max(boxTop + layout.fallbackBoxH + 28, H - marginX - 116);
             ctx.strokeStyle = '#D9C9B4';
             ctx.beginPath();
@@ -2453,8 +2601,9 @@
           }
         }
 
-        const slug = str(r.name || 'matcha-drink').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        const suffix = isStory ? 'story-9x16' : 'print-4x6';
+        const slug = str(r.name || `${teaType.toLowerCase()}-drink`).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const kindSlug = teaType.toLowerCase();
+        const suffix = isStory ? `${kindSlug}-story-9x16` : `${kindSlug}-print-4x6`;
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('Canvas export blocked');
         const url = URL.createObjectURL(blob);
@@ -2466,7 +2615,7 @@
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
         closeModal('cardFormatModal');
-        showToast(isStory ? 'Story card (9×16) downloaded' : 'Print card (4×6) downloaded');
+        showToast(isStory ? `${teaType} story card (9×16) downloaded` : `${teaType} print card (4×6) downloaded`);
       } catch (_) {
         showToast('Could not export card');
       } finally {
@@ -2485,6 +2634,8 @@
       syncSyrupDatalist();
       initTags();
       document.getElementById('recipeForm').reset();
+      document.getElementById('fTeaType').value = 'Matcha';
+      syncTeaPairingOptions('');
       document.getElementById('addModal').classList.add('open');
     }
 
@@ -2504,7 +2655,10 @@
       syncSyrupDatalist();
       initTags();
 
+      const teaType = inferRecipeTeaType(r);
       document.getElementById('fName').value = str(r.name);
+      document.getElementById('fTeaType').value = teaType;
+      syncTeaPairingOptions(str(r.tea_pairing));
       document.getElementById('fTemp').value = str(r.temp) || 'Iced';
       document.getElementById('fRatio').value = str(r.matcha_ratio);
       document.getElementById('fIngredients').value = str(r.ingredients);
@@ -2515,7 +2669,7 @@
       document.getElementById('addModal').classList.add('open');
     }
 
-    function openSocialModal() { document.getElementById('socialForm').reset(); document.getElementById('socialModal').classList.add('open'); }
+    function openSocialModal() { document.getElementById('socialForm').reset(); document.getElementById('socTeaType').value = 'Matcha'; document.getElementById('socialModal').classList.add('open'); }
 
     function openSyrupModal() {
       editingSyrupIndex = null;
@@ -2613,8 +2767,11 @@
         }
       }
 
+      const teaType = normalizeTeaType(document.getElementById('fTeaType').value);
       const entry = {
         name: document.getElementById('fName').value.trim(),
+        tea_type: teaType,
+        tea_pairing: getFormTeaPairingValue(),
         tags: [...formSelectedTags].join(', '),
         temp: document.getElementById('fTemp').value,
         matcha_ratio: document.getElementById('fRatio').value.trim(),
@@ -2659,13 +2816,16 @@
     async function submitSocialInspiration(e) {
       e.preventDefault();
       const notes = document.getElementById('socNotes').value.trim();
+      const teaType = normalizeTeaType(document.getElementById('socTeaType')?.value);
       const entry = {
         name: document.getElementById('socName').value.trim(),
+        tea_type: teaType,
+        tea_pairing: '',
         tags: 'Social Inspiration, Iced',
         temp: 'Iced',
         matcha_ratio: 'Saved from social link',
         ingredients: notes || '• See linked social post',
-        steps: '1. Review linked post.\n2. Whisk matcha and layer over ice.',
+        steps: `1. Review linked post.\n2. Whisk ${teaType.toLowerCase()} and layer over ice.`,
         syrup_name: '',
         source_url: document.getElementById('socUrl').value.trim(),
         photo_url: '',
