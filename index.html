@@ -209,7 +209,7 @@
     .temp-badge { background: var(--bg-sidebar); border: 1px solid var(--border-strong); padding: 2px 8px; border-radius: 2px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-deep); }
     .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
     .card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; line-height: 1.15; font-weight: 600; margin: 0; color: var(--ink-deep); flex: 1; min-width: 0; }
-    .card-swatch { width: 56px; height: 56px; flex-shrink: 0; border-radius: 4px; object-fit: cover; border: 1px solid var(--border); background: #EFE5D6; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #947B68; text-align: center; }
+    .card-swatch { width: 56px; height: 56px; flex-shrink: 0; border-radius: 4px; object-fit: cover; border: 1px solid var(--border); background: #EFE5D6; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #947B68; text-align: center; cursor: zoom-in; }
     .card-ratio { font-size: 12.5px; color: var(--ink-sage); line-height: 1.45; margin-bottom: 12px; }
     .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
     .syrup-indicator { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; font-weight: 500; color: var(--ink-deep); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -218,11 +218,16 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(46, 31, 22, 0.48); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
     .modal-backdrop.open { display: flex; }
     .modal-backdrop.confirm-layer { z-index: 80; background: rgba(46, 31, 22, 0.62); }
+    .modal-backdrop.lightbox-layer { z-index: 95; background: rgba(20, 14, 10, 0.86); align-items: center; padding: 18px; }
     .modal-sheet { background: var(--surface); width: 100%; max-width: 680px; max-height: 91svh; overflow-y: auto; border-top-left-radius: 12px; border-top-right-radius: 12px; padding: 22px 18px 32px; border: 1px solid var(--border-strong); }
     @media (min-width: 680px) { .modal-backdrop { align-items: center; padding: 24px; } .modal-sheet { border-radius: var(--radius); max-height: 88vh; padding: 26px 24px 36px; } }
     .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
     .modal-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .btn-close { background: transparent; border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 3px; cursor: pointer; color: var(--ink-deep); }
+
+    .lightbox-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); max-width: 720px; width: 100%; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .lightbox-img { width: 100%; max-height: 70svh; object-fit: contain; border-radius: 4px; background: #EFE5D6; }
+    .lightbox-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
     .export-format-bar {
       display: flex;
@@ -246,7 +251,7 @@
     .crop-controls-row input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--matcha-deep); }
 
     .detail-header { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-    .detail-hero { width: 104px; height: 104px; flex-shrink: 0; border-radius: 4px; object-fit: cover; border: 1px solid var(--border); background: #EFE5D6; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #735A48; text-align: center; padding: 6px; }
+    .detail-hero { width: 104px; height: 104px; flex-shrink: 0; border-radius: 4px; object-fit: cover; border: 1px solid var(--border); background: #EFE5D6; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #735A48; text-align: center; padding: 6px; cursor: zoom-in; }
     .detail-title { font-family: 'Cormorant Garamond', Georgia, serif; color: var(--ink-deep); margin: 0; font-size: 28px; font-weight: 600; line-height: 1.1; }
     .detail-section { padding: 14px 0; border-top: 1px solid var(--border); }
     .detail-section h4 { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass); }
@@ -260,7 +265,7 @@
     .form-control { width: 100%; padding: 10px 12px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--bg-sidebar); color: var(--ink-deep); font-family: inherit; font-size: 15px; }
     textarea.form-control { min-height: 82px; resize: vertical; }
     .btn-submit { width: 100%; background: var(--ink-deep); color: var(--surface); border: none; border-radius: 3px; padding: 13px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
-    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: var(--ink-deep); color: var(--surface); border: 1px solid var(--brass); padding: 10px 18px; border-radius: 3px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; z-index: 100; display: none; }
+    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: var(--ink-deep); color: var(--surface); border: 1px solid var(--brass); padding: 10px 18px; border-radius: 3px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; z-index: 120; display: none; }
   </style>
 </head>
 <body>
@@ -373,6 +378,23 @@
     </div>
   </div>
 
+  <div id="lightboxModal" class="modal-backdrop lightbox-layer" onclick="closeModalOnBg(event, 'lightboxModal')">
+    <div class="lightbox-card">
+      <div class="modal-top" style="margin-bottom:0;padding-bottom:10px;">
+        <h3 id="lightboxTitle" class="mood-title">Photo Preview</h3>
+        <button type="button" class="btn-close" onclick="closeModal('lightboxModal')">✕</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="" />
+      <div class="lightbox-actions">
+        <a id="lightboxDownloadLink" class="btn-editorial social" download="matcha-card.png" href="#">Save / Download Image</a>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-editorial subtle" onclick="closeModal('lightboxModal'); openCardCropModal();">Crop Photo</button>
+          <button type="button" class="btn-editorial primary" onclick="closeModal('lightboxModal')">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="cardCropModal" class="modal-backdrop confirm-layer" onclick="closeModalOnBg(event, 'cardCropModal')">
     <div class="modal-sheet">
       <div class="modal-top">
@@ -459,7 +481,6 @@
       const s = str(raw).trim();
       if (!s) return '';
       if (s.startsWith('data:image/') || s.startsWith('blob:') || s.startsWith('/')) return s;
-      // Normalize Google Drive share links into direct thumbnail URLs
       const driveFileMatch = s.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
       if (driveFileMatch) return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1200`;
       const driveOpenMatch = s.match(/[?&]id=([^&]+)/i);
@@ -476,12 +497,8 @@
       return '';
     }
 
-    function loadStoredPhotos() {
-      try { return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
-    }
-    function loadStoredCardCrops() {
-      try { return JSON.parse(localStorage.getItem(CARD_CROP_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
-    }
+    function loadStoredPhotos() { try { return JSON.parse(localStorage.getItem(PHOTO_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; } }
+    function loadStoredCardCrops() { try { return JSON.parse(localStorage.getItem(CARD_CROP_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; } }
 
     function openPhotoDb() {
       return new Promise((resolve, reject) => {
@@ -582,6 +599,35 @@
       }
     }
 
+    function openImageLightbox(src, title, downloadName = 'matcha-photo.jpg') {
+      if (!src) return;
+      const img = document.getElementById('lightboxImg');
+      const link = document.getElementById('lightboxDownloadLink');
+      document.getElementById('lightboxTitle').textContent = title || 'Photo Preview';
+      img.src = src;
+      img.alt = title || 'Drink photo';
+      link.href = src;
+      link.download = downloadName;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function openRecipePhotoLightbox(event, idx) {
+      if (event) event.stopPropagation();
+      const r = (window._currentFiltered || allRecipes)[idx];
+      if (!r) return;
+      activeDetailRecipe = r;
+      const photo = getRecipePhoto(r);
+      if (!photo || brokenPhotoUrls.has(photo)) return;
+      openImageLightbox(photo, r.name, `${getRecipeKey(r) || 'matcha'}-photo.jpg`);
+    }
+
+    function openDetailPhotoLightbox() {
+      if (!activeDetailRecipe) return;
+      const photo = getRecipePhoto(activeDetailRecipe);
+      if (!photo || brokenPhotoUrls.has(photo)) return;
+      openImageLightbox(photo, activeDetailRecipe.name, `${getRecipeKey(activeDetailRecipe) || 'matcha'}-photo.jpg`);
+    }
+
     function parseCropObject(raw) {
       if (!raw) return null;
       const obj = typeof raw === 'string' ? (() => { try { return JSON.parse(raw); } catch (_) { return null; } })() : raw;
@@ -606,7 +652,7 @@
     function switchChapter(id) { document.querySelectorAll('.chapter-view').forEach(s => s.classList.toggle('active', s.id === `chapter-${id}`)); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
-    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3400); }
+    function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3600); }
 
     function initTags() {
       const renderRow = (id, list, set, onToggle) => {
@@ -651,7 +697,7 @@
         const isBroken = photo && brokenPhotoUrls.has(photo);
         const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean).slice(0, 4);
         const thumbHtml = (photo && !isBroken)
-          ? `<img class="card-swatch" src="${escapeHtml(photo)}" alt="" onerror="markPhotoBroken('${escapeHtml(photo)}')" />`
+          ? `<img class="card-swatch" src="${escapeHtml(photo)}" alt="" onclick="openRecipePhotoLightbox(event, ${idx})" onerror="markPhotoBroken('${escapeHtml(photo)}')" />`
           : `<div class="card-swatch">${isBroken ? 'Link Error' : 'No Photo'}</div>`;
         return `
           <article class="card" onclick="openRecipe(${idx})">
@@ -704,12 +750,12 @@
       document.getElementById('export9x16Btn').disabled = !hasPhoto;
       document.getElementById('cropCardBtn').disabled = !hasPhoto;
       document.getElementById('exportRequirementHint').textContent = hasPhoto
-        ? 'No-syrup card exports (photo attached):'
+        ? 'No-syrup card exports (tap photo to inspect):'
         : (isBroken ? 'Saved image URL failed to load — upload a photo.' : 'Upload a drink photo first to unlock 4×6 & 9×16 exports.');
 
       const tags = str(r.tags).split(',').map(t => t.trim()).filter(Boolean);
       const heroHtml = hasPhoto
-        ? `<img class="detail-hero" src="${escapeHtml(photo)}" alt="${escapeHtml(r.name)}" onerror="markPhotoBroken('${escapeHtml(photo)}')" />`
+        ? `<img class="detail-hero" src="${escapeHtml(photo)}" alt="${escapeHtml(r.name)}" onclick="openDetailPhotoLightbox()" onerror="markPhotoBroken('${escapeHtml(photo)}')" />`
         : `<div class="detail-hero">${isBroken ? 'Image Failed to Load' : 'Photo Required'}</div>`;
 
       document.getElementById('detailContent').innerHTML = `
@@ -810,7 +856,7 @@
       const photo = activeDetailRecipe && getRecipePhoto(activeDetailRecipe);
       if (!photo) return showToast('Upload a photo first');
       try {
-        const img = await loadImageElement(photo, true);
+        const img = await loadImageElement(photo, false);
         const existing = getRecipeCardCrop(activeDetailRecipe);
         cropState = { img, zoom: existing.zoom, panX: existing.panX, panY: existing.panY, dragging: false, lastX: 0, lastY: 0 };
         document.getElementById('cropZoomSlider').value = String(existing.zoom);
@@ -889,33 +935,43 @@
       return y;
     }
 
-    function triggerCanvasDownload(canvas, filename) {
-      try {
-        canvas.toBlob((blob) => {
-          if (!blob) {
+    function triggerCanvasDownload(canvas, filename, title) {
+      let dataUrl = '';
+      try { dataUrl = canvas.toDataURL('image/png'); } catch (_) {}
+
+      const fallbackOpen = () => {
+        if (dataUrl) {
+          openImageLightbox(dataUrl, title, filename);
+          showToast('Tap "Save / Download Image" to save PNG');
+        } else {
+          showToast('Remote photo blocks canvas export — re-upload photo');
+        }
+      };
+
+      if (canvas.toBlob) {
+        try {
+          canvas.toBlob((blob) => {
+            if (!blob) return fallbackOpen();
+            if (navigator.msSaveOrOpenBlob) {
+              navigator.msSaveOrOpenBlob(blob, filename);
+              showToast(`Downloaded ${filename}`);
+              return;
+            }
+            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = canvas.toDataURL('image/png');
+            a.href = url;
             a.download = filename;
             document.body.appendChild(a);
             a.click();
             a.remove();
-            return;
-          }
-          if (navigator.msSaveOrOpenBlob) {
-            navigator.msSaveOrOpenBlob(blob, filename);
-            return;
-          }
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 4000);
-        }, 'image/png');
-      } catch (_) {
-        showToast('Canvas tainted by external image — re-upload photo');
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+            showToast(`Downloaded ${filename}`);
+          }, 'image/png');
+        } catch (_) {
+          fallbackOpen();
+        }
+      } else {
+        fallbackOpen();
       }
     }
 
@@ -929,7 +985,7 @@
       try {
         img = await loadImageElement(photo, true);
       } catch (_) {
-        return showToast('Image blocked by CORS — re-upload photo to export');
+        return showToast('Remote image blocked CORS — re-upload photo to export');
       }
 
       const isStory = format === '9x16';
@@ -1035,8 +1091,7 @@
       }
 
       const slug = getRecipeKey(r) || 'matcha-drink';
-      triggerCanvasDownload(canvas, `${slug}-${format}-no-syrup.png`);
-      showToast(`Downloaded ${format} card`);
+      triggerCanvasDownload(canvas, `${slug}-${format}-no-syrup.png`, `${r.name} (${format})`);
     }
 
     function openAddModal() {
