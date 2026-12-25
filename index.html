@@ -34,6 +34,8 @@
       --matcha-soft: #DCE7D5;
       --matcha-mid: #638752;
       --matcha-deep: #4A6B3B;
+      --hojicha-soft: #EADED3;
+      --hojicha-deep: #6B442A;
       --amber-soft: #F3E2C6;
       --rose-soft: #EEDBD5;
       --danger: #9B3B2E;
@@ -271,6 +273,74 @@
     .sticker-pill { border: 1px solid var(--border); background: var(--bg-sidebar); color: var(--ink-body); border-radius: 3px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
     .sticker-pill.active { background: var(--ink-deep); color: var(--surface); border-color: var(--ink-deep); }
 
+    .ranking-filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .ranking-filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .rank-filter-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-sidebar);
+      color: var(--ink-deep);
+      border-radius: 3px;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .rank-filter-pill.active {
+      background: var(--ink-deep);
+      color: var(--surface);
+      border-color: var(--ink-deep);
+    }
+    .rank-filter-pill.matcha.active {
+      background: var(--matcha-deep);
+      border-color: var(--matcha-deep);
+      color: var(--surface);
+    }
+    .rank-filter-pill.hojicha.active {
+      background: var(--hojicha-deep);
+      border-color: var(--hojicha-deep);
+      color: var(--surface);
+    }
+    .ranking-filter-count {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-sage);
+    }
+
+    .tea-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .tea-badge.matcha {
+      background: var(--matcha-soft);
+      border: 1px solid var(--matcha-deep);
+      color: var(--matcha-deep);
+    }
+    .tea-badge.hojicha {
+      background: var(--hojicha-soft);
+      border: 1px solid var(--hojicha-deep);
+      color: var(--hojicha-deep);
+    }
+
     .results-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border-strong); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-sage); font-weight: 600; }
     .sync-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--brass); margin-right: 6px; }
     .sync-dot.live { background: var(--matcha-deep); }
@@ -323,6 +393,7 @@
     .ranking-list { display: flex; flex-direction: column; gap: 14px; }
     .rank-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
     .rank-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .rank-top-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .rank-top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .rank-score { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20px; font-style: italic; font-weight: 600; color: var(--matcha-deep); white-space: nowrap; margin-right: 4px; }
     .rank-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 23px; font-weight: 600; color: var(--ink-deep); margin: 0; }
@@ -642,12 +713,20 @@
         <div class="chapter-header">
           <div>
             <div class="chapter-kicker">Chapter III &nbsp;•&nbsp; Personal Tea Leaderboard</div>
-            <h2 class="chapter-title">Matcha <em>Rankings</em></h2>
-            <p class="chapter-subtitle">Reorder tins with ↑ / ↓, update tasting notes, and track pairings.</p>
+            <h2 class="chapter-title">Matcha &amp; <em>Hojicha</em> Rankings</h2>
+            <p class="chapter-subtitle">Filter by tea type, reorder tins with ↑ / ↓, and track tasting notes.</p>
           </div>
           <div class="header-actions">
-            <button type="button" class="btn-editorial primary" onclick="openPowderModal()">+ Add Matcha</button>
+            <button type="button" class="btn-editorial primary" onclick="openPowderModal()">+ Add Tea Tin</button>
           </div>
+        </div>
+        <div class="ranking-filter-bar" id="rankingFilterBar">
+          <div class="ranking-filter-pills">
+            <button type="button" class="rank-filter-pill active" data-tea-filter="All" onclick="setRankingFilter('All')">All Tins</button>
+            <button type="button" class="rank-filter-pill matcha" data-tea-filter="Matcha" onclick="setRankingFilter('Matcha')">Matcha</button>
+            <button type="button" class="rank-filter-pill hojicha" data-tea-filter="Hojicha" onclick="setRankingFilter('Hojicha')">Hojicha</button>
+          </div>
+          <span id="rankingFilterCount" class="ranking-filter-count">0 Tins</span>
         </div>
         <div id="powderRankingList" class="ranking-list"></div>
       </section>
@@ -788,11 +867,18 @@
   <div id="powderModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'powderModal')">
     <div class="modal-sheet">
       <div class="modal-top">
-        <h2 id="powderModalTitle" class="mood-title">Add Matcha to Rankings</h2>
+        <h2 id="powderModalTitle" class="mood-title">Add Tea to Rankings</h2>
         <button type="button" class="btn-close" onclick="closeModal('powderModal')">✕</button>
       </div>
       <form id="powderForm" onsubmit="submitPowder(event)">
-        <div class="form-group"><label>Matcha / Cultivar Name *</label><input type="text" id="pwName" class="form-control" required /></div>
+        <div class="form-group">
+          <label>Tea Category *</label>
+          <select id="pwTeaType" class="form-control">
+            <option value="Matcha">Matcha</option>
+            <option value="Hojicha">Hojicha</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Cultivar / Tin Name *</label><input type="text" id="pwName" class="form-control" required /></div>
         <div class="form-group"><label>Brand / Origin</label><input type="text" id="pwBrand" class="form-control" placeholder="e.g., Uji / Kyoto" /></div>
         <div class="form-group"><label>Score</label><input type="text" id="pwScore" class="form-control" placeholder="9.4 / 10" /></div>
         <div class="form-group"><label>Best For</label><input type="text" id="pwBestFor" class="form-control" placeholder="Iced Lattes, Cold Foam" /></div>
@@ -884,10 +970,10 @@
     ];
 
     const STARTER_POWDERS = [
-      { name: "Uji Ceremonial Lot", brand: "Kyoto Reserve", score: "9.6 / 10", best_for: "Usucha & Iced Lattes", note: "Sweet umami finish, vivid jade color, minimal astringency." },
-      { name: "First-Harvest Samidori", brand: "House Tin", score: "9.2 / 10", best_for: "Cold Foam Clouds", note: "Creamy pistachio aroma that holds up against sweet reductions." },
-      { name: "Daily Whisk Tin", brand: "House Rotation", score: "8.8 / 10", best_for: "Spiced & Citrus Lattes", note: "Balanced in oat milk and sparkling yuzu without getting lost." },
-      { name: "Roasted Houjicha Blend", brand: "Evening Pantry", score: "8.5 / 10", best_for: "Hot Evening Cups", note: "Toasted cacao and warm wood notes; low caffeine." }
+      { tea_type: "Matcha", name: "Uji Ceremonial Lot", brand: "Kyoto Reserve", score: "9.6 / 10", best_for: "Usucha & Iced Lattes", note: "Sweet umami finish, vivid jade color, minimal astringency." },
+      { tea_type: "Matcha", name: "First-Harvest Samidori", brand: "House Tin", score: "9.2 / 10", best_for: "Cold Foam Clouds", note: "Creamy pistachio aroma that holds up against sweet reductions." },
+      { tea_type: "Matcha", name: "Daily Whisk Tin", brand: "House Rotation", score: "8.8 / 10", best_for: "Spiced & Citrus Lattes", note: "Balanced in oat milk and sparkling yuzu without getting lost." },
+      { tea_type: "Hojicha", name: "Roasted Houjicha Blend", brand: "Evening Pantry", score: "8.5 / 10", best_for: "Hot Evening Cups", note: "Toasted cacao and warm wood notes; low caffeine." }
     ];
 
     function loadDismissedStarters() {
@@ -923,6 +1009,7 @@
     let allPowders = STARTER_POWDERS.filter(p => !dismissedStarters.powder.has(p.name.toLowerCase()));
     let activeTags = new Set();
     let formSelectedTags = new Set();
+    let activeRankingFilter = 'All';
     let activeDetailRecipe = null;
     let pendingDeleteAction = null;
 
@@ -946,6 +1033,12 @@
 
     function str(v) {
       return v == null ? '' : String(v);
+    }
+
+    function normalizeTeaType(rawType, nameHint = '') {
+      const hay = `${str(rawType)} ${str(nameHint)}`.toLowerCase();
+      if (hay.includes('hojicha') || hay.includes('houjicha')) return 'Hojicha';
+      return 'Matcha';
     }
 
     function normalizeImageUrl(rawUrl) {
@@ -1056,11 +1149,13 @@
     }
 
     function normalizePowder(raw) {
-      if (!raw || typeof raw !== 'object') return { name: str(raw), brand: '', score: '', best_for: '', note: '' };
+      if (!raw || typeof raw !== 'object') return { tea_type: normalizeTeaType('', raw), name: str(raw), brand: '', score: '', best_for: '', note: '' };
+      const nameVal = str(raw.name);
       return {
         ...raw,
         id: str(raw.id),
-        name: str(raw.name),
+        tea_type: normalizeTeaType(raw.tea_type || raw.category || raw.type, nameVal),
+        name: nameVal,
         brand: str(raw.brand),
         score: str(raw.score),
         best_for: str(raw.best_for),
@@ -1648,24 +1743,59 @@
       }).join('');
     }
 
+    function setRankingFilter(teaType) {
+      activeRankingFilter = teaType;
+      document.querySelectorAll('.rank-filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.teaFilter === teaType);
+      });
+      renderRankings();
+    }
+
     function renderRankings() {
       const countEl = document.getElementById('tocPowderCount');
+      const filterCountEl = document.getElementById('rankingFilterCount');
       const listEl = document.getElementById('powderRankingList');
       if (countEl) countEl.textContent = allPowders.length;
       if (!listEl) return;
 
-      listEl.innerHTML = allPowders.map((rawP, i) => {
-        const p = normalizePowder(rawP);
+      const normalizedList = allPowders.map((rawP, originalIdx) => ({
+        powder: normalizePowder(rawP),
+        originalIdx
+      }));
+
+      const visibleList = normalizedList.filter(({ powder }) => {
+        if (activeRankingFilter === 'All') return true;
+        return powder.tea_type === activeRankingFilter;
+      });
+
+      if (filterCountEl) {
+        const label = activeRankingFilter === 'All' ? 'Tins' : `${activeRankingFilter} Tins`;
+        filterCountEl.textContent = `${visibleList.length} ${label}`;
+      }
+
+      if (!visibleList.length) {
+        listEl.innerHTML = `<article class="rank-card"><p class="rank-note">No ${escapeHtml(activeRankingFilter.toLowerCase())} tins ranked yet. Click “+ Add Tea Tin” to add one.</p></article>`;
+        return;
+      }
+
+      listEl.innerHTML = visibleList.map(({ powder: p, originalIdx }, displayIdx) => {
+        const teaClass = p.tea_type === 'Hojicha' ? 'hojicha' : 'matcha';
+        const prevVisible = displayIdx > 0 ? visibleList[displayIdx - 1].originalIdx : null;
+        const nextVisible = displayIdx < visibleList.length - 1 ? visibleList[displayIdx + 1].originalIdx : null;
+
         return `
         <article class="rank-card">
           <div class="rank-top">
-            <span class="card-index">#${i + 1} • ${escapeHtml(p.brand || 'Reserve')}</span>
+            <div class="rank-top-left">
+              <span class="card-index">#${displayIdx + 1} • ${escapeHtml(p.brand || 'Reserve')}</span>
+              <span class="tea-badge ${teaClass}">${escapeHtml(p.tea_type)}</span>
+            </div>
             <div class="rank-top-right">
               <span class="rank-score">${escapeHtml(p.score)}</span>
-              <button type="button" class="btn-edit-mini" ${i === 0 ? 'disabled' : ''} onclick="movePowder(${i}, -1)" aria-label="Move up">↑</button>
-              <button type="button" class="btn-edit-mini" ${i === allPowders.length - 1 ? 'disabled' : ''} onclick="movePowder(${i}, 1)" aria-label="Move down">↓</button>
-              <button type="button" class="btn-edit-mini" onclick="openEditPowderModal(${i})">Edit</button>
-              <button type="button" class="btn-edit-mini danger" onclick="requestDeletePowder(${i})">Delete</button>
+              <button type="button" class="btn-edit-mini" ${prevVisible === null ? 'disabled' : ''} onclick="movePowderTo(${originalIdx}, ${prevVisible})" aria-label="Move up">↑</button>
+              <button type="button" class="btn-edit-mini" ${nextVisible === null ? 'disabled' : ''} onclick="movePowderTo(${originalIdx}, ${nextVisible})" aria-label="Move down">↓</button>
+              <button type="button" class="btn-edit-mini" onclick="openEditPowderModal(${originalIdx})">Edit</button>
+              <button type="button" class="btn-edit-mini danger" onclick="requestDeletePowder(${originalIdx})">Delete</button>
             </div>
           </div>
           <h3 class="rank-title">${escapeHtml(p.name)}</h3>
@@ -1755,13 +1885,13 @@
       const title = str(p.name);
       openDeleteConfirmation({
         title: `Delete “${title}”?`,
-        message: 'This will permanently remove this matcha tin from your Matcha Rankings and your Google Sheet.',
+        message: 'This will permanently remove this tea tin from your Rankings and your Google Sheet.',
         onConfirm: () => {
           const targetName = title.toLowerCase().trim();
           allPowders = allPowders.filter(item => str(item.name).toLowerCase().trim() !== targetName);
           markStarterDismissed('powder', title);
           renderRankings();
-          showToast('Matcha ranking deleted');
+          showToast('Tea ranking deleted');
 
           const body = new URLSearchParams();
           body.append('payload', JSON.stringify({
@@ -1774,15 +1904,14 @@
       });
     }
 
-    function movePowder(idx, delta) {
-      const target = idx + delta;
-      if (target < 0 || target >= allPowders.length) return;
+    function movePowderTo(fromIdx, toIdx) {
+      if (toIdx === null || toIdx === undefined || fromIdx < 0 || toIdx < 0 || fromIdx >= allPowders.length || toIdx >= allPowders.length) return;
       const copy = [...allPowders];
-      const [moved] = copy.splice(idx, 1);
-      copy.splice(target, 0, moved);
+      const [moved] = copy.splice(fromIdx, 1);
+      copy.splice(toIdx, 0, moved);
       allPowders = copy;
       renderRankings();
-      showToast(`Moved ${moved.name} to #${target + 1}`);
+      showToast(`Reordered ${moved.name}`);
 
       const body = new URLSearchParams();
       body.append('payload', JSON.stringify({
@@ -2160,18 +2289,20 @@
 
     function openPowderModal() {
       editingPowderIndex = null;
-      document.getElementById('powderModalTitle').textContent = 'Add Matcha to Rankings';
+      document.getElementById('powderModalTitle').textContent = 'Add Tea to Rankings';
       document.getElementById('powderSubmitBtn').textContent = 'Save Ranking';
       document.getElementById('powderForm').reset();
+      document.getElementById('pwTeaType').value = activeRankingFilter === 'Hojicha' ? 'Hojicha' : 'Matcha';
       document.getElementById('powderModal').classList.add('open');
     }
 
     function openEditPowderModal(idx) {
-      const p = allPowders[idx];
+      const p = normalizePowder(allPowders[idx]);
       if (!p) return;
       editingPowderIndex = idx;
-      document.getElementById('powderModalTitle').textContent = 'Edit Matcha Ranking';
+      document.getElementById('powderModalTitle').textContent = 'Edit Tea Ranking';
       document.getElementById('powderSubmitBtn').textContent = 'Update Ranking';
+      document.getElementById('pwTeaType').value = p.tea_type;
       document.getElementById('pwName').value = str(p.name);
       document.getElementById('pwBrand').value = str(p.brand);
       document.getElementById('pwScore').value = str(p.score);
@@ -2333,6 +2464,7 @@
       const originalName = isEdit ? str(allPowders[editingPowderIndex].name) : '';
 
       const entry = {
+        tea_type: document.getElementById('pwTeaType').value || 'Matcha',
         name: document.getElementById('pwName').value.trim(),
         brand: document.getElementById('pwBrand').value.trim(),
         score: document.getElementById('pwScore').value.trim() || '9.0 / 10',
@@ -2349,7 +2481,7 @@
       editingPowderIndex = null;
       closeModal('powderModal');
       renderRankings();
-      showToast(isEdit ? 'Matcha ranking updated' : 'Matcha ranking added');
+      showToast(isEdit ? 'Tea ranking updated' : 'Tea ranking added');
 
       const body = new URLSearchParams();
       body.append('payload', JSON.stringify({
