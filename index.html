@@ -108,8 +108,8 @@
       right: clamp(14px, 3vw, 28px);
       bottom: clamp(14px, 3vw, 28px);
       z-index: 2;
-      width: clamp(82px, 18vw, 98px);
-      height: clamp(82px, 18vw, 98px);
+      width: clamp(84px, 18vw, 102px);
+      height: clamp(84px, 18vw, 102px);
       border-radius: 999px;
       border: 1.5px solid var(--brass);
       background: radial-gradient(circle at 35% 30%, #FCF9F4 0%, #EFE5D6 68%, #DFCEB7 100%);
@@ -155,7 +155,7 @@
     .toc-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
     @media (min-width: 900px) { .toc-nav { display: flex; flex-direction: column; } }
     .toc-item { width: 100%; text-align: left; background: rgba(252, 249, 244, 0.55); border: 1px solid var(--border); border-radius: 4px; padding: 9px 12px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; color: var(--ink-body); }
-    .toc-item.active { background: var(--surface); border-color: var(--border-strong); color: var(--ink-deep); }
+    .toc-item.active { background: var(--surface); border-color: var(--border-strong); color: var(--ink-deep); box-shadow: inset 3px 0 0 var(--matcha-deep); }
     .toc-item-left { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
     .toc-num { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; color: var(--brass); }
     .toc-label { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -214,6 +214,12 @@
     .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
     .syrup-indicator { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 11.5px; font-weight: 500; color: var(--ink-deep); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .syrup-indicator span { color: var(--matcha-deep); background: var(--matcha-soft); padding: 2px 6px; border-radius: 2px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+
+    .ledger-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 12px; }
+    .ledger-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+    .ledger-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 24px; font-weight: 600; color: var(--ink-deep); margin: 0; }
+    .ledger-meta { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); }
+    .ledger-copy { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-body); white-space: pre-line; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(46, 31, 22, 0.48); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
     .modal-backdrop.open { display: flex; }
@@ -287,9 +293,9 @@
         <span>Scroll to Open</span>
         <div class="scroll-thread"></div>
       </button>
-      <button type="button" class="creator-seal" onclick="openBookToPageOne()">
+      <button type="button" class="creator-seal" onclick="openNoteModal()">
         <span class="creator-seal-title">a note from<br>Rohit</span>
-        <span class="creator-seal-cta">Tap to open</span>
+        <span class="creator-seal-cta">Tap to read</span>
       </button>
     </div>
   </section>
@@ -307,9 +313,22 @@
             <span class="toc-item-left"><span class="toc-num">I.</span><span class="toc-label">Drink Index</span></span>
             <span id="tocDrinkCount" class="toc-count">0</span>
           </button>
+          <button type="button" class="toc-item" data-chapter="syrups" onclick="switchChapter('syrups')">
+            <span class="toc-item-left"><span class="toc-num">II.</span><span class="toc-label">Syrups &amp; Infusions</span></span>
+            <span id="tocSyrupCount" class="toc-count">3</span>
+          </button>
+          <button type="button" class="toc-item" data-chapter="tins" onclick="switchChapter('tins')">
+            <span class="toc-item-left"><span class="toc-num">III.</span><span class="toc-label">Tea Tins &amp; Powders</span></span>
+            <span id="tocTinCount" class="toc-count">3</span>
+          </button>
+          <button type="button" class="toc-item" data-chapter="notes" onclick="switchChapter('notes')">
+            <span class="toc-item-left"><span class="toc-num">IV.</span><span class="toc-label">Whisking Notes</span></span>
+            <span id="tocNoteCount" class="toc-count">3</span>
+          </button>
         </nav>
       </div>
       <div class="toc-footer">
+        <button type="button" class="btn-editorial subtle" style="width:100%;" onclick="openNoteModal()">Note from Rohit</button>
         <button type="button" class="btn-editorial primary" style="width:100%;" onclick="openAddModal()">+ Archive New Drink</button>
       </div>
     </aside>
@@ -320,9 +339,10 @@
           <div>
             <div class="chapter-kicker">Chapter I &nbsp;•&nbsp; Compendium Archive</div>
             <h2 class="chapter-title">The <em>Drink</em> Index</h2>
-            <p class="chapter-subtitle">Photo required to export 4×6 print or 9×16 Story cards.</p>
+            <p class="chapter-subtitle">Tap any photo to inspect; use 4×6 or 9×16 export for no-syrup cards.</p>
           </div>
           <div class="header-actions">
+            <button type="button" class="btn-editorial subtle" onclick="openNoteModal()">Note from Rohit</button>
             <button type="button" class="btn-editorial primary" onclick="openAddModal()">+ Archive New Drink</button>
           </div>
         </div>
@@ -351,7 +371,54 @@
 
         <div id="recipeGrid" class="grid"></div>
       </section>
+
+      <section id="chapter-syrups" class="chapter-view">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter II &nbsp;•&nbsp; Pantry Ledger</div>
+            <h2 class="chapter-title">Syrups &amp; <em>Infusions</em></h2>
+            <p class="chapter-subtitle">House-reduced sweeteners and botanical bases kept alongside the archive.</p>
+          </div>
+        </div>
+        <div id="syrupsList"></div>
+      </section>
+
+      <section id="chapter-tins" class="chapter-view">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter III &nbsp;•&nbsp; Tasting Log</div>
+            <h2 class="chapter-title">Tea Tins &amp; <em>Powders</em></h2>
+            <p class="chapter-subtitle">Ranked ceremonial matchas and roasted hojicha rotations.</p>
+          </div>
+        </div>
+        <div id="tinsList"></div>
+      </section>
+
+      <section id="chapter-notes" class="chapter-view">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-kicker">Chapter IV &nbsp;•&nbsp; Bench Notes</div>
+            <h2 class="chapter-title">Whisking <em>Notes</em></h2>
+            <p class="chapter-subtitle">Water temperatures, chasen care, and layering reminders.</p>
+          </div>
+        </div>
+        <div id="notesList"></div>
+      </section>
     </main>
+  </div>
+
+  <div id="noteModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'noteModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span class="mini-sticker">Marginalia</span>
+        <button type="button" class="btn-close" onclick="closeModal('noteModal')">✕</button>
+      </div>
+      <h2 class="detail-title" style="margin-bottom:10px;">A Note from Rohit</h2>
+      <p class="detail-text">Built this little book so your favorite whisks, hojicha pours, and syrup experiments stay in one place. Tap any drink photo to zoom in, crop the 1:1 card frame, and export clean 4×6 or 9×16 cards.</p>
+      <div style="margin-top:20px;display:flex;justify-content:flex-end;">
+        <button type="button" class="btn-editorial primary" onclick="closeModal('noteModal')">Close Note</button>
+      </div>
+    </div>
   </div>
 
   <div id="detailModal" class="modal-backdrop" onclick="closeModalOnBg(event, 'detailModal')">
@@ -457,6 +524,24 @@
       flavor: ["Sweet", "Savory", "Spicy", "Umami", "Tangy", "Fruity", "Nutty", "Herbal"]
     };
 
+    const SYRUP_ENTRIES = [
+      { title: "Maple Brown Sugar Reduction", meta: "Pantry • 1:1", copy: "Simmer dark maple with a pinch of muscovado and flaky salt until glossy; cool before bottling." },
+      { title: "Ginger Cardamom Cinnamon", meta: "Warm Spice", copy: "Steep crushed green cardamom pods, fresh ginger coins, and cinnamon stick in simple syrup." },
+      { title: "Blackberry Leaf Syrup", meta: "Summer", copy: "Crush ripe blackberries with sugar and strain fine so cold foam stays clean." }
+    ];
+
+    const TIN_ENTRIES = [
+      { title: "Nami Hojicha", meta: "Roasted", copy: "Toasty, cocoa-forward, and forgiving for both warm chawan pours and iced lattes." },
+      { title: "Uji Ceremonial First Harvest", meta: "Umami", copy: "Bright green liquor with sweet brothiness; best around 170°F–175°F." },
+      { title: "Black Sesame Blend", meta: "Nutty", copy: "Pairs well with oat or whole milk and a light salted-cream cap." }
+    ];
+
+    const NOTE_ENTRIES = [
+      { title: "Water Temperature", meta: "170°F–175°F", copy: "Avoid boiling water directly on ceremonial matcha to prevent bitterness." },
+      { title: "Chasen Care", meta: "Daily", copy: "Rinse tines in warm water immediately after whisking and air-dry prong-up." },
+      { title: "Layering Order", meta: "Iced Lattes", copy: "Sweetener and salt first, ice second, milk third, whisked tea floated on top." }
+    ];
+
     const STARTER_RECIPES = [
       { id: "maple-sea-salt-hojicha-latte", name: "Maple Sea Salt Hojicha Latte", tags: "Winter, Fall, Hot / Iced, Umami, Nutty", temp: "Hot / Iced", matcha_ratio: "Nami Hojicha • Iced or Warm", ingredients: "• Maple Syrup\n• Pinch of Sea Salt\n• Whole Milk\n• 2x Ice Cubes\n• Nami Hojicha", steps: "1. Pour maple syrup into glass and add a pinch of sea salt, then place 2 ice cubes on top.\n2. Whisk hojicha and pour over.", photo_url: "", card_crop: null },
       { id: "spiced-maple-pecan-matcha-cloud", name: "Spiced Maple Pecan Matcha Cloud", tags: "Fall, Winter, Iced, Cloud / Foam, Sweet, Nutty", temp: "Iced", matcha_ratio: "3.5g Uji ceremonial + 35ml water (175°F)", ingredients: "• 3.5g matcha\n• 35ml water\n• 110ml oat milk\n• 30ml cold cream", steps: "1. Whisk matcha.\n2. Froth cream.\n3. Layer over ice.", photo_url: "", card_crop: null }
@@ -482,11 +567,15 @@
       const s = str(raw).trim();
       if (!s) return '';
       if (s.startsWith('data:image/') || s.startsWith('blob:') || s.startsWith('/')) return s;
+      let resolved = s;
       const driveFileMatch = s.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
-      if (driveFileMatch) return `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1200`;
+      if (driveFileMatch) resolved = `https://drive.google.com/thumbnail?id=${driveFileMatch[1]}&sz=w1200`;
       const driveOpenMatch = s.match(/[?&]id=([^&]+)/i);
-      if (s.includes('drive.google.com') && driveOpenMatch) return `https://drive.google.com/thumbnail?id=${driveOpenMatch[1]}&sz=w1200`;
-      return s;
+      if (s.includes('drive.google.com') && driveOpenMatch) resolved = `https://drive.google.com/thumbnail?id=${driveOpenMatch[1]}&sz=w1200`;
+      if (/^https?:\/\//i.test(resolved)) {
+        return `/api/image-proxy?url=${encodeURIComponent(resolved)}`;
+      }
+      return resolved;
     }
 
     function resolveRecipeSheetPhoto(r) {
@@ -657,15 +746,41 @@
       try { localStorage.setItem(CARD_CROP_STORAGE_KEY, JSON.stringify(storedCardCrops)); } catch (_) {}
     }
 
-    function openBookToPageOne() { document.getElementById('bookInterior')?.scrollIntoView({ behavior: 'smooth' }); }
+    function openBookToPageOne() { switchChapter('drinks'); document.getElementById('bookInterior')?.scrollIntoView({ behavior: 'smooth' }); }
     function returnToCover() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    function switchChapter(id) { document.querySelectorAll('.chapter-view').forEach(s => s.classList.toggle('active', s.id === `chapter-${id}`)); }
+    function openNoteModal() { document.getElementById('noteModal').classList.add('open'); }
+    function switchChapter(id) {
+      document.querySelectorAll('.chapter-view').forEach(s => s.classList.toggle('active', s.id === `chapter-${id}`));
+      document.querySelectorAll('.toc-item').forEach(btn => btn.classList.toggle('active', btn.dataset.chapter === id));
+    }
     function closeModal(id) {
       if (id === 'lightboxModal') revokeLightboxBlob();
       document.getElementById(id).classList.remove('open');
     }
     function closeModalOnBg(e, id) { if (e.target.id === id) closeModal(id); }
     function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3400); }
+
+    function renderLedgerChapters() {
+      const renderCards = (targetId, items) => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        el.innerHTML = items.map(item => `
+          <article class="ledger-card">
+            <div class="ledger-top">
+              <h3 class="ledger-title">${escapeHtml(item.title)}</h3>
+              <span class="ledger-meta">${escapeHtml(item.meta)}</span>
+            </div>
+            <p class="ledger-copy">${escapeHtml(item.copy)}</p>
+          </article>
+        `).join('');
+      };
+      renderCards('syrupsList', SYRUP_ENTRIES);
+      renderCards('tinsList', TIN_ENTRIES);
+      renderCards('notesList', NOTE_ENTRIES);
+      document.getElementById('tocSyrupCount').textContent = SYRUP_ENTRIES.length;
+      document.getElementById('tocTinCount').textContent = TIN_ENTRIES.length;
+      document.getElementById('tocNoteCount').textContent = NOTE_ENTRIES.length;
+    }
 
     function initTags() {
       const renderRow = (id, list, set, onToggle) => {
@@ -844,7 +959,6 @@
         return loadImageFromUrl(src, null);
       }
 
-      // Attempt 1: CORS-enabled fetch -> same-origin object URL for clean canvas export
       try {
         const resp = await fetch(src, { mode: 'cors', credentials: 'omit' });
         if (resp.ok) {
@@ -862,12 +976,10 @@
         }
       } catch (_) {}
 
-      // Attempt 2: Direct crossOrigin image load
       try {
         return await loadImageFromUrl(src, 'anonymous');
       } catch (_) {}
 
-      // Attempt 3: Non-CORS image load (for preview/crop only; canvas export may be tainted)
       const fallback = await loadImageFromUrl(src, null);
       return { img: fallback.img, cleanup: null, tainted: true };
     }
@@ -1133,7 +1245,7 @@
 
       const slug = getRecipeKey(r) || 'matcha-drink';
       if (tainted) {
-        showToast('Remote photo blocks canvas export — re-upload photo');
+        showToast('Remote photo blocks canvas export — deploy /api/image-proxy');
       } else {
         triggerCanvasDownload(canvas, `${slug}-${format}-no-syrup.png`, `${r.name} (${format})`);
       }
@@ -1218,6 +1330,7 @@
       await hydratePhotosFromDb();
     }
 
+    renderLedgerChapters();
     initTags();
     renderRecipes();
     hydratePhotosFromDb();
