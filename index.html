@@ -2118,7 +2118,7 @@
         // Fixed 4x6 portrait (2:3 aspect ratio)
         const W = 1200;
         const H = 1800;
-        const outerMargin = 48;
+        const outerMargin = 44;
         const innerX = outerMargin;
         const innerY = outerMargin;
         const innerW = W - outerMargin * 2;
@@ -2167,14 +2167,14 @@
         ctx.strokeRect(innerX + 10, innerY + 10, innerW - 20, innerH - 20);
 
         // Matching "Sindu's Matcha Book" header lockup
-        drawBookHeaderLockup(ctx, W / 2, innerY + 66);
+        drawBookHeaderLockup(ctx, W / 2, innerY + 62);
 
         // Adaptive visual slot across all 4 layout combinations
         let yAfterVisual;
         if (hasPhoto) {
-          const frameSide = hasSyrup ? 420 : 540;
+          const frameSide = hasSyrup ? 420 : 640;
           const px = (W - frameSide) / 2;
-          const py = innerY + 96;
+          const py = innerY + 88;
           ctx.fillStyle = '#EFE5D6';
           ctx.fillRect(px, py, frameSide, frameSide);
           ctx.save();
@@ -2189,7 +2189,7 @@
           yAfterVisual = py + frameSide;
         } else {
           const radius = hasSyrup ? 94 : 118;
-          const cy = innerY + 98 + radius;
+          const cy = innerY + 96 + radius;
           ctx.save();
           ctx.beginPath();
           ctx.arc(W / 2, cy, radius, 0, Math.PI * 2);
@@ -2208,7 +2208,7 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = '#2E1F16';
         ctx.font = '600 54px "Cormorant Garamond", Georgia, serif';
-        const titleStartY = yAfterVisual + 56;
+        const titleStartY = yAfterVisual + 52;
         const yAfterTitle = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, titleStartY, innerW - 120, 60, 2);
 
         // Flavor / Season / Prep Tag Pills (replaces lone "Iced" text)
@@ -2217,16 +2217,16 @@
         const yAfterTags = drawCardTagPills(ctx, parsedTags, W / 2, yAfterTitle - 32, innerW - 140);
 
         // Optional ratio line if present
-        let dividerY = yAfterTags + 24;
+        let dividerY = yAfterTags + 20;
         if (str(r.matcha_ratio).trim()) {
           ctx.fillStyle = '#4A6B3B';
           ctx.font = 'italic 25px "Cormorant Garamond", Georgia, serif';
-          ctx.fillText(str(r.matcha_ratio).trim(), W / 2, yAfterTags + 34);
-          dividerY = yAfterTags + 54;
+          ctx.fillText(str(r.matcha_ratio).trim(), W / 2, yAfterTags + 32);
+          dividerY = yAfterTags + 50;
         }
 
-        const contentLeft = innerX + 54;
-        const contentRight = innerX + innerW - 54;
+        const contentLeft = innerX + 50;
+        const contentRight = innerX + innerW - 50;
         const contentW = contentRight - contentLeft;
 
         // Horizontal rule above two-column recipe block
@@ -2238,24 +2238,24 @@
         ctx.stroke();
 
         // Reserve bottom space for House Syrup box if present
-        const bottomSafeY = innerY + innerH - 42;
+        const bottomSafeY = innerY + innerH - 36;
         const syrupBoxH = hasSyrup ? (hasPhoto ? 340 : 410) : 0;
         const syrupBoxTop = hasSyrup ? (bottomSafeY - syrupBoxH) : bottomSafeY;
-        const columnsMaxY = hasSyrup ? (syrupBoxTop - 22) : bottomSafeY;
+        const columnsMaxY = hasSyrup ? (syrupBoxTop - 20) : bottomSafeY;
 
         // Two-Column Drink Recipe (38% Ingredients | 62% Preparation Directions)
-        const colGap = 44;
+        const colGap = 42;
         const leftColW = Math.round((contentW - colGap) * 0.38);
         const rightColX = contentLeft + leftColW + colGap;
         const rightColW = contentW - leftColW - colGap;
-        const colHeaderY = dividerY + 38;
+        const colHeaderY = dividerY + 34;
 
         // Vertical hairline divider between columns
         const vertDividerX = contentLeft + leftColW + colGap / 2;
         ctx.strokeStyle = '#E4D6C3';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(vertDividerX, dividerY + 14);
+        ctx.moveTo(vertDividerX, dividerY + 12);
         ctx.lineTo(vertDividerX, columnsMaxY);
         ctx.stroke();
 
@@ -2265,13 +2265,13 @@
         ctx.fillText('INGREDIENTS', contentLeft, colHeaderY);
         ctx.fillText('PREPARATION DIRECTIONS', rightColX, colHeaderY);
 
-        const bodyFontSize = hasSyrup ? 27 : 30;
-        const bodyLineH = hasSyrup ? 36 : 41;
+        const bodyFontSize = hasSyrup ? 27 : 29;
+        const bodyLineH = hasSyrup ? 36 : 39;
         ctx.fillStyle = '#4A3528';
         ctx.font = `400 ${bodyFontSize}px "Cormorant Garamond", Georgia, serif`;
 
-        drawListItemsInColumn(ctx, ingredientItems, contentLeft, colHeaderY + 42, leftColW, bodyLineH, columnsMaxY, false);
-        drawListItemsInColumn(ctx, stepItems.length ? stepItems : ['—'], rightColX, colHeaderY + 42, rightColW, bodyLineH, columnsMaxY, Boolean(stepItems.length));
+        drawListItemsInColumn(ctx, ingredientItems, contentLeft, colHeaderY + 40, leftColW, bodyLineH, columnsMaxY, false);
+        drawListItemsInColumn(ctx, stepItems.length ? stepItems : ['—'], rightColX, colHeaderY + 40, rightColW, bodyLineH, columnsMaxY, Boolean(stepItems.length));
 
         // Compact Two-Column House Syrup Box (Versions 1 & 3)
         if (hasSyrup) {
