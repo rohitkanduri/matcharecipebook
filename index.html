@@ -284,11 +284,10 @@
       border-radius: var(--radius);
     }
     .ranking-filter-hint {
-      font-size: 11px;
+      font-size: 15px;
       color: var(--ink-sage);
       font-style: italic;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 15px;
     }
 
     .results-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border-strong); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-sage); font-weight: 600; }
@@ -360,6 +359,31 @@
     .modal-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
     .modal-top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
     .btn-close { background: transparent; border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 3px; cursor: pointer; color: var(--ink-deep); }
+
+    .export-option-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (min-width: 520px) { .export-option-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .export-option-card {
+      text-align: left;
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--ink-deep);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease-editorial);
+    }
+    .export-option-card:hover:not(:disabled) {
+      border-color: var(--matcha-deep);
+      background: var(--surface);
+      transform: translateY(-1px);
+    }
+    .export-option-card:disabled { opacity: 0.55; cursor: not-allowed; }
+    .export-option-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: var(--ink-deep); }
+    .export-option-spec { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--matcha-deep); }
+    .export-option-desc { font-size: 12.5px; line-height: 1.45; color: var(--ink-sage); }
 
     .lightbox-backdrop {
       position: fixed;
@@ -716,12 +740,36 @@
           <button type="button" class="btn-editorial subtle" onclick="openEditRecipeModal()">Edit Entry</button>
           <button type="button" class="btn-editorial subtle" onclick="triggerRecipePhotoUpload()">Upload Photo</button>
           <button type="button" id="cropCardBtn" class="btn-editorial subtle" onclick="openCardCropModal()">Crop Card Photo</button>
-          <button type="button" id="exportCardBtn" class="btn-editorial social" onclick="exportActiveRecipeCard()">Download Card PNG</button>
+          <button type="button" id="exportCardBtn" class="btn-editorial social" onclick="openCardFormatModal()">Download Card PNG</button>
           <button type="button" class="btn-editorial danger" onclick="requestDeleteActiveRecipe()">Delete</button>
           <button type="button" class="btn-close" onclick="closeModal('detailModal')">✕</button>
         </div>
       </div>
       <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <div id="cardFormatModal" class="modal-backdrop confirm-layer" onclick="closeModalOnBg(event, 'cardFormatModal')">
+    <div class="modal-sheet confirm-sheet">
+      <div class="modal-top">
+        <h2 class="mood-title">Choose Card Format</h2>
+        <button type="button" class="btn-close" onclick="closeModal('cardFormatModal')">✕</button>
+      </div>
+      <p class="confirm-body" style="margin-bottom:14px;">
+        Export this recipe card as a 4×6 print sheet or a 9×16 story post using your current 1:1 crop and house syrup pairing.
+      </p>
+      <div class="export-option-grid">
+        <button type="button" id="exportPrintBtn" class="export-option-card" onclick="exportActiveRecipeCard('print')">
+          <span class="export-option-spec">4×6 • 1200×1800</span>
+          <span class="export-option-title">Print Option</span>
+          <span class="export-option-desc">Balanced 4:6 card layout for home printing or binder inserts.</span>
+        </button>
+        <button type="button" id="exportStoryBtn" class="export-option-card" onclick="exportActiveRecipeCard('story')">
+          <span class="export-option-spec">9×16 • 1080×1920</span>
+          <span class="export-option-title">Story Post Option</span>
+          <span class="export-option-desc">Tall vertical frame sized for Instagram or TikTok stories.</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1941,6 +1989,11 @@
       document.getElementById('detailModal').classList.add('open');
     }
 
+    function openCardFormatModal() {
+      if (!activeDetailRecipe) return;
+      document.getElementById('cardFormatModal').classList.add('open');
+    }
+
     function measureWrappedLines(ctx, text, maxWidth, maxLines = 6) {
       const words = str(text).split(/\s+/).filter(Boolean);
       const lines = [];
@@ -1979,39 +2032,50 @@
       ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
     }
 
-    function computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW) {
-      const innerW = boxW - 64;
-      let h = 44 + 46;
+    function computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW, compact = false) {
+      const innerW = boxW - (compact ? 48 : 64);
+      const padTop = compact ? 34 : 44;
+      const titleGap = compact ? 36 : 42;
+      const ratioFont = compact ? 'italic 22px "Cormorant Garamond", Georgia, serif' : 'italic 26px "Cormorant Garamond", Georgia, serif';
+      const bodyFont = compact ? '400 23px "Cormorant Garamond", Georgia, serif' : '400 27px "Cormorant Garamond", Georgia, serif';
+      const bodyLine = compact ? 32 : 38;
+      let h = padTop + titleGap;
       if (matchedSyrup?.ratio || matchedSyrup?.yield_note) {
-        mctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
-        h += measureWrappedLines(mctx, [matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '), innerW, 2).length * 34 + 6;
+        mctx.font = ratioFont;
+        h += measureWrappedLines(mctx, [matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '), innerW, 2).length * (compact ? 29 : 34) + 6;
       }
       if (syrupIngredientItems.length) {
-        h += 28 + 34;
-        mctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+        h += compact ? 24 + 28 : 28 + 34;
+        mctx.font = bodyFont;
         syrupIngredientItems.forEach(line => {
-          h += measureWrappedLines(mctx, `• ${line}`, innerW, 3).length * 38;
+          h += measureWrappedLines(mctx, `• ${line}`, innerW, 3).length * bodyLine;
         });
       }
       if (syrupStepItems.length) {
-        h += 28 + 34;
-        mctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+        h += compact ? 24 + 28 : 28 + 34;
+        mctx.font = bodyFont;
         syrupStepItems.forEach((line, idx) => {
-          h += measureWrappedLines(mctx, `${idx + 1}. ${line}`, innerW, 4).length * 38;
+          h += measureWrappedLines(mctx, `${idx + 1}. ${line}`, innerW, 4).length * bodyLine;
         });
       }
-      return h + 32;
+      return h + (compact ? 24 : 32);
     }
 
-    async function exportActiveRecipeCard() {
+    async function exportActiveRecipeCard(format = 'print') {
       const r = activeDetailRecipe;
       if (!r) return;
+      const isStory = format === 'story';
       const btn = document.getElementById('exportCardBtn');
+      const printBtn = document.getElementById('exportPrintBtn');
+      const storyBtn = document.getElementById('exportStoryBtn');
       const prev = btn.textContent;
       btn.disabled = true;
+      if (printBtn) printBtn.disabled = true;
+      if (storyBtn) storyBtn.disabled = true;
       btn.textContent = 'Rendering...';
       try {
-        const W = 1080;
+        const W = isStory ? 1080 : 1200;
+        const targetH = isStory ? 1920 : 1800;
         const matchedSyrup = findMatchingSyrup(r.syrup_name);
         const ingredientItems = parseToItems(r.ingredients);
         const stepItems = parseToItems(r.steps);
@@ -2037,45 +2101,72 @@
           artImg = await loadImageElement(getDrinkWatercolorDataUrl(r), false);
         }
 
-        const photoFrameSide = 540;
-        let estY = customPhoto ? (172 + photoFrameSide + 54) : 435;
-        mctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
-        estY += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - 180, 2).length * 66;
-        mctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
-        estY += 18 + measureWrappedLines(mctx, [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  '), W - 200, 2).length * 38;
-        estY += 120;
-        mctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
+        const marginX = isStory ? 64 : 72;
+        const contentX = isStory ? 116 : 144;
+        const contentW = W - contentX * 2;
+        const photoFrameSide = isStory ? 440 : 560;
+        const titleFont = isStory ? '600 50px "Cormorant Garamond", Georgia, serif' : '600 58px "Cormorant Garamond", Georgia, serif';
+        const titleLine = isStory ? 58 : 68;
+        const metaFont = isStory ? 'italic 25px "Cormorant Garamond", Georgia, serif' : 'italic 29px "Cormorant Garamond", Georgia, serif';
+        const metaLine = isStory ? 33 : 39;
+        const bodyFont = isStory ? '400 27px "Cormorant Garamond", Georgia, serif' : '400 31px "Cormorant Garamond", Georgia, serif';
+        const bodyLine = isStory ? 38 : 44;
+        const metaText = [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  ');
+
+        let estY = customPhoto ? (196 + photoFrameSide + 48) : 460;
+        mctx.font = titleFont;
+        estY += measureWrappedLines(mctx, r.name || 'Matcha Drink', W - marginX * 2 - 90, 2).length * titleLine;
+        mctx.font = metaFont;
+        estY += 16 + measureWrappedLines(mctx, metaText, W - marginX * 2 - 110, 2).length * metaLine;
+        estY += 110;
+        mctx.font = bodyFont;
         ingredientItems.forEach(line => {
-          estY += measureWrappedLines(mctx, `• ${line}`, W - 280, 3).length * 42;
+          estY += measureWrappedLines(mctx, `• ${line}`, contentW, 3).length * bodyLine;
         });
 
-        estY += 102;
-        mctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
+        estY += 94;
         stepItems.forEach((line, idx) => {
-          estY += measureWrappedLines(mctx, `${idx + 1}. ${line}`, W - 280, 4).length * 42;
+          estY += measureWrappedLines(mctx, `${idx + 1}. ${line}`, contentW, 4).length * bodyLine;
         });
 
-        const boxW = W - 240;
+        const boxX = isStory ? 104 : 124;
+        const boxW = W - boxX * 2;
         let syrupBoxH = 0;
         if (r.syrup_name || matchedSyrup) {
-          syrupBoxH = computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW);
-          estY += 26 + syrupBoxH;
+          syrupBoxH = computeSyrupBoxHeight(mctx, matchedSyrup, syrupIngredientItems, syrupStepItems, boxW, isStory);
+          estY += 24 + syrupBoxH;
         }
 
-        const H = Math.max(1350, estY + 140);
+        const H = Math.max(targetH, estY + 120);
         const canvas = document.createElement('canvas');
-        canvas.width = W; canvas.height = H;
+        canvas.width = W;
+        canvas.height = H;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#F6EFE4'; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#FCF9F4'; ctx.fillRect(54, 54, W - 108, H - 108);
-        ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108);
+        ctx.fillStyle = '#F6EFE4';
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#FCF9F4';
+        ctx.fillRect(marginX, marginX, W - marginX * 2, H - marginX * 2);
+        ctx.strokeStyle = '#B89F82';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(marginX, marginX, W - marginX * 2, H - marginX * 2);
+        ctx.strokeStyle = 'rgba(154, 100, 52, 0.42)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(marginX + 12, marginX + 12, W - (marginX + 12) * 2, H - (marginX + 12) * 2);
 
-        ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText("SINDU'S MATCHA BOOK  •  RECIPE CARD", W / 2, 134);
+        ctx.fillStyle = '#9A6434';
+        ctx.font = '600 18px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        const headerLabel = isStory
+          ? "SINDU'S MATCHA BOOK  •  STORY RECIPE (9×16)"
+          : "SINDU'S MATCHA BOOK  •  PRINT RECIPE CARD (4×6)";
+        ctx.fillText(headerLabel, W / 2, marginX + 82);
 
         let y;
         if (customPhoto) {
-          const px = (W - photoFrameSide) / 2, py = 172, pw = photoFrameSide, ph = photoFrameSide;
+          const px = (W - photoFrameSide) / 2;
+          const py = marginX + 116;
+          const pw = photoFrameSide;
+          const ph = photoFrameSide;
           ctx.fillStyle = '#EFE5D6';
           ctx.fillRect(px, py, pw, ph);
           ctx.save();
@@ -2084,55 +2175,76 @@
           ctx.clip();
           drawCroppedImageInBox(ctx, artImg, cardCrop, px + 6, py + 6, pw - 12, ph - 12);
           ctx.restore();
-          ctx.strokeStyle = '#B89F82'; ctx.lineWidth = 2.5;
+          ctx.strokeStyle = '#B89F82';
+          ctx.lineWidth = 2.5;
           ctx.strokeRect(px, py, pw, ph);
-          ctx.fillStyle = '#2E1F16'; ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
-          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, py + ph + 54, W - 180, 66, 2);
+          ctx.fillStyle = '#2E1F16';
+          ctx.font = titleFont;
+          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, py + ph + 50, W - marginX * 2 - 90, titleLine, 2);
         } else {
+          const cy = marginX + 206;
+          const radius = isStory ? 84 : 96;
           ctx.save();
           ctx.beginPath();
-          ctx.arc(W / 2, 265, 86, 0, Math.PI * 2);
+          ctx.arc(W / 2, cy, radius, 0, Math.PI * 2);
           ctx.clip();
-          drawImageCover(ctx, artImg, W / 2 - 86, 179, 172, 172);
+          drawImageCover(ctx, artImg, W / 2 - radius, cy - radius, radius * 2, radius * 2);
           ctx.restore();
-          ctx.strokeStyle = '#D9C9B4'; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.arc(W / 2, 265, 86, 0, Math.PI * 2); ctx.stroke();
-          ctx.fillStyle = '#2E1F16'; ctx.font = '600 56px "Cormorant Garamond", Georgia, serif';
-          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, 435, W - 180, 66, 2);
+          ctx.strokeStyle = '#D9C9B4';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(W / 2, cy, radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = '#2E1F16';
+          ctx.font = titleFont;
+          y = wrapCanvasText(ctx, r.name || 'Matcha Drink', W / 2, cy + radius + 62, W - marginX * 2 - 90, titleLine, 2);
         }
 
-        ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
-        y = wrapCanvasText(ctx, [r.temp, r.matcha_ratio, r.syrup_name ? `Syrup: ${r.syrup_name}` : ''].filter(Boolean).join('  •  '), W / 2, y + 18, W - 200, 38, 2);
+        ctx.fillStyle = '#4A6B3B';
+        ctx.font = metaFont;
+        y = wrapCanvasText(ctx, metaText, W / 2, y + 16, W - marginX * 2 - 110, metaLine, 2);
 
-        ctx.strokeStyle = '#D9C9B4'; ctx.beginPath(); ctx.moveTo(140, y + 24); ctx.lineTo(W - 140, y + 24); ctx.stroke();
+        ctx.strokeStyle = '#D9C9B4';
+        ctx.beginPath();
+        ctx.moveTo(contentX, y + 22);
+        ctx.lineTo(W - contentX, y + 22);
+        ctx.stroke();
 
-        ctx.textAlign = 'left'; ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif';
-        ctx.fillText('INGREDIENTS', 140, y + 74);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#9A6434';
+        ctx.font = '600 17px Inter, sans-serif';
+        ctx.fillText('INGREDIENTS', contentX, y + 66);
 
-        ctx.fillStyle = '#4A3528'; ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
-        let iy = y + 120;
+        ctx.fillStyle = '#4A3528';
+        ctx.font = bodyFont;
+        let iy = y + 108;
         ingredientItems.forEach(line => {
-          iy = wrapCanvasText(ctx, `• ${line}`, 140, iy, W - 280, 42, 3);
+          iy = wrapCanvasText(ctx, `• ${line}`, contentX, iy, contentW, bodyLine, 3);
         });
 
-        ctx.strokeStyle = '#D9C9B4'; ctx.beginPath(); ctx.moveTo(140, iy + 18); ctx.lineTo(W - 140, iy + 18); ctx.stroke();
-        ctx.fillStyle = '#9A6434'; ctx.font = '600 18px Inter, sans-serif';
-        ctx.fillText('PREPARATION DIRECTIONS', 140, iy + 62);
+        ctx.strokeStyle = '#D9C9B4';
+        ctx.beginPath();
+        ctx.moveTo(contentX, iy + 16);
+        ctx.lineTo(W - contentX, iy + 16);
+        ctx.stroke();
+        ctx.fillStyle = '#9A6434';
+        ctx.font = '600 17px Inter, sans-serif';
+        ctx.fillText('PREPARATION DIRECTIONS', contentX, iy + 56);
 
-        ctx.fillStyle = '#4A3528'; ctx.font = '400 30px "Cormorant Garamond", Georgia, serif';
-        let pyStep = iy + 106;
+        ctx.fillStyle = '#4A3528';
+        ctx.font = bodyFont;
+        let pyStep = iy + 98;
         if (stepItems.length) {
           stepItems.forEach((line, idx) => {
-            pyStep = wrapCanvasText(ctx, `${idx + 1}. ${line}`, 140, pyStep, W - 280, 42, 4);
+            pyStep = wrapCanvasText(ctx, `${idx + 1}. ${line}`, contentX, pyStep, contentW, bodyLine, 4);
           });
         } else {
-          pyStep = wrapCanvasText(ctx, '—', 140, pyStep, W - 280, 42, 1);
+          pyStep = wrapCanvasText(ctx, '—', contentX, pyStep, contentW, bodyLine, 1);
         }
 
         if (r.syrup_name || matchedSyrup) {
-          const boxTop = pyStep + 26;
-          const boxX = 120;
-          let sy = boxTop + 44;
+          const boxTop = pyStep + 24;
+          let sy = boxTop + (isStory ? 34 : 44);
 
           ctx.fillStyle = '#ECE1D1';
           ctx.strokeStyle = '#B89F82';
@@ -2141,52 +2253,68 @@
           ctx.fillRect(boxX, boxTop, boxW, syrupBoxH);
           ctx.strokeRect(boxX, boxTop, boxW, syrupBoxH);
 
-          ctx.fillStyle = '#9A6434'; ctx.font = '600 16px Inter, sans-serif';
-          ctx.fillText('HOUSE SYRUP RECIPE', boxX + 32, sy);
-          sy += 42;
+          const boxPad = isStory ? 24 : 32;
+          ctx.fillStyle = '#9A6434';
+          ctx.font = '600 15px Inter, sans-serif';
+          ctx.fillText('HOUSE SYRUP RECIPE', boxX + boxPad, sy);
+          sy += isStory ? 36 : 42;
 
-          ctx.fillStyle = '#2E1F16'; ctx.font = '600 38px "Cormorant Garamond", Georgia, serif';
-          sy = wrapCanvasText(ctx, getSyrupTitle(matchedSyrup || { name: r.syrup_name }), boxX + 32, sy, boxW - 64, 46, 2);
+          ctx.fillStyle = '#2E1F16';
+          ctx.font = isStory ? '600 33px "Cormorant Garamond", Georgia, serif' : '600 38px "Cormorant Garamond", Georgia, serif';
+          sy = wrapCanvasText(ctx, getSyrupTitle(matchedSyrup || { name: r.syrup_name }), boxX + boxPad, sy, boxW - boxPad * 2, isStory ? 40 : 46, 2);
 
           if (matchedSyrup?.ratio || matchedSyrup?.yield_note) {
-            ctx.fillStyle = '#4A6B3B'; ctx.font = 'italic 26px "Cormorant Garamond", Georgia, serif';
-            sy = wrapCanvasText(ctx, [matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '), boxX + 32, sy + 6, boxW - 64, 34, 2);
+            ctx.fillStyle = '#4A6B3B';
+            ctx.font = isStory ? 'italic 22px "Cormorant Garamond", Georgia, serif' : 'italic 26px "Cormorant Garamond", Georgia, serif';
+            sy = wrapCanvasText(ctx, [matchedSyrup.ratio, matchedSyrup.yield_note].filter(Boolean).join(' • '), boxX + boxPad, sy + 6, boxW - boxPad * 2, isStory ? 29 : 34, 2);
           }
 
           if (syrupIngredientItems.length) {
-            ctx.fillStyle = '#9A6434'; ctx.font = '600 15px Inter, sans-serif';
-            ctx.fillText('SYRUP INGREDIENTS', boxX + 32, sy + 28);
-            sy += 62;
-            ctx.fillStyle = '#4A3528'; ctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+            ctx.fillStyle = '#9A6434';
+            ctx.font = '600 14px Inter, sans-serif';
+            ctx.fillText('SYRUP INGREDIENTS', boxX + boxPad, sy + (isStory ? 24 : 28));
+            sy += isStory ? 52 : 62;
+            ctx.fillStyle = '#4A3528';
+            ctx.font = isStory ? '400 23px "Cormorant Garamond", Georgia, serif' : '400 27px "Cormorant Garamond", Georgia, serif';
             syrupIngredientItems.forEach(line => {
-              sy = wrapCanvasText(ctx, `• ${line}`, boxX + 32, sy, boxW - 64, 38, 3);
+              sy = wrapCanvasText(ctx, `• ${line}`, boxX + boxPad, sy, boxW - boxPad * 2, isStory ? 32 : 38, 3);
             });
           }
 
           if (syrupStepItems.length) {
-            ctx.fillStyle = '#9A6434'; ctx.font = '600 15px Inter, sans-serif';
-            ctx.fillText('SYRUP METHOD', boxX + 32, sy + 28);
-            sy += 62;
-            ctx.fillStyle = '#4A3528'; ctx.font = '400 27px "Cormorant Garamond", Georgia, serif';
+            ctx.fillStyle = '#9A6434';
+            ctx.font = '600 14px Inter, sans-serif';
+            ctx.fillText('SYRUP METHOD', boxX + boxPad, sy + (isStory ? 24 : 28));
+            sy += isStory ? 52 : 62;
+            ctx.fillStyle = '#4A3528';
+            ctx.font = isStory ? '400 23px "Cormorant Garamond", Georgia, serif' : '400 27px "Cormorant Garamond", Georgia, serif';
             syrupStepItems.forEach((line, idx) => {
-              sy = wrapCanvasText(ctx, `${idx + 1}. ${line}`, boxX + 32, sy, boxW - 64, 38, 4);
+              sy = wrapCanvasText(ctx, `${idx + 1}. ${line}`, boxX + boxPad, sy, boxW - boxPad * 2, isStory ? 32 : 38, 4);
             });
           }
         }
 
         const slug = str(r.name || 'matcha-drink').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const suffix = isStory ? 'story-9x16' : 'print-4x6';
         const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('Canvas export blocked');
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url; a.download = `${slug}-card.png`;
-        document.body.appendChild(a); a.click(); a.remove();
+        a.href = url;
+        a.download = `${slug}-${suffix}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast('Drink card downloaded');
+        closeModal('cardFormatModal');
+        showToast(isStory ? 'Story card (9×16) downloaded' : 'Print card (4×6) downloaded');
       } catch (_) {
         showToast('Could not export card');
       } finally {
-        btn.disabled = false; btn.textContent = prev;
+        btn.disabled = false;
+        if (printBtn) printBtn.disabled = false;
+        if (storyBtn) storyBtn.disabled = false;
+        btn.textContent = prev;
       }
     }
 
@@ -2290,6 +2418,10 @@
       if (e.key === 'Escape') {
         if (document.getElementById('photoLightboxModal').classList.contains('open')) {
           closeFullScreenPhoto();
+          return;
+        }
+        if (document.getElementById('cardFormatModal').classList.contains('open')) {
+          closeModal('cardFormatModal');
           return;
         }
         if (document.getElementById('cardCropModal').classList.contains('open')) {
