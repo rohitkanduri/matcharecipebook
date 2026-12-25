@@ -2350,12 +2350,10 @@
         const contentW = W - contentX * 2;
         const boxX = isStory ? 104 : 118;
         const boxW = W - boxX * 2;
-        const pairingSummary = matchedPowder?.score
-          ? `${r.tea_pairing || matchedPowder.name} (${matchedPowder.score})`
-          : r.tea_pairing;
+        const powderNameOnly = str(r.tea_pairing).trim() || matchedPowder?.name || '';
         const metaText = hasSyrup
-          ? [teaType, pairingSummary, r.temp, r.matcha_ratio, `Syrup: ${r.syrup_name}`].filter(Boolean).join('  •  ')
-          : [teaType, pairingSummary, r.temp, r.matcha_ratio].filter(Boolean).join('  •  ');
+          ? [teaType, powderNameOnly, r.temp, r.matcha_ratio, `Syrup: ${r.syrup_name}`].filter(Boolean).join('  •  ')
+          : [teaType, powderNameOnly, r.temp, r.matcha_ratio].filter(Boolean).join('  •  ');
 
         function measureLayout(scale) {
           const topHeaderBand = Math.round(92 * scale);
